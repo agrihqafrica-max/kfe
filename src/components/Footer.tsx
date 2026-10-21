@@ -16,7 +16,7 @@ export function Footer() {
               Kenya.
             </p>
             <div className="mt-6 flex flex-wrap gap-2">
-              {['Diagnose', 'Develop', 'Demonstrate', 'Connect', 'Verify'].map((step, i) => (
+              {['Diagnose', 'Develop', 'Demonstrate', 'Connect', 'Verify'].map((step) => (
                 <span
                   key={step}
                   className="rounded-full border border-ivory/15 bg-ivory/5 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-ivory/80"

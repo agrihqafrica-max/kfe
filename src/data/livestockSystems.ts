@@ -1,5 +1,5 @@
 import type { LucideIcon } from 'lucide-react';
-import { Milk, Beef, Grape, Bird, Pork } from 'lucide-react';
+import { Milk, Beef, Grape, Bird, Drumstick } from 'lucide-react';
 
 export interface LivestockSystem {
   slug: string;
@@ -140,7 +140,7 @@ export const LIVESTOCK_SYSTEMS: LivestockSystem[] = [
     slug: 'pigs',
     name: 'Pigs',
     shortName: 'Pigs',
-    icon: Pork,
+    icon: Drumstick,
     image: 'https://images.pexels.com/photos/20729021/pexels-photo-20729021.jpeg?auto=compress&cs=tinysrgb&h=800&w=1200',
     tagline: 'Pig production, cost management and growing market demand.',
     overview:

@@ -1,0 +1,154 @@
+import { TrendingUp, ClipboardCheck, ShieldCheck, AlertCircle } from 'lucide-react';
+import { PageHero, Section, Reveal, SectionHeading, CTASection } from '@/components/Section';
+
+export function ResultsPage() {
+  const milestones = [
+    { label: 'Before the event', desc: 'Baseline assessment and identified needs recorded for each participant.', status: 'Baseline' },
+    { label: 'Day 30', desc: 'Service delivery, initial implementation and referrals tracked.', status: 'Implementation' },
+    { label: 'Day 90', desc: 'Adoption, active businesses and early performance indicators reviewed.', status: 'Adoption' },
+    { label: 'Day 180', desc: 'Enterprise and commercial outcomes, production changes, lessons learned.', status: 'Outcomes' },
+    { label: 'Beyond 180 days', desc: 'Longer-term breeding and biological results where relevant.', status: 'Long-term' },
+  ];
+
+  const metrics = [
+    'Farmers and enterprises assessed',
+    'Technical services completed',
+    'Recommendations adopted',
+    'Youth enterprises launched and still operating',
+    'Commercial agreements fulfilled',
+    'Jobs and revenue documented',
+    'Production and cost changes measured',
+    'Follow-up coverage',
+    'Evidence verification status',
+  ];
+
+  const principles = [
+    { icon: ClipboardCheck, title: 'Baseline first', desc: 'We record the starting position before any intervention so change can be measured.' },
+    { icon: TrendingUp, title: 'Defined milestones', desc: 'Follow-up at Day 30, 90, 180 and beyond — not a single end-of-event survey.' },
+    { icon: ShieldCheck, title: 'Verified vs self-reported', desc: 'We clearly distinguish self-reported information from independently verified results.' },
+    { icon: AlertCircle, title: 'Honest about gaps', desc: 'We say when information is preliminary, incomplete or not yet available.' },
+  ];
+
+  return (
+    <>
+      <PageHero
+        eyebrow="Results & Evidence"
+        title="The Exhibition Ends. The Follow-Up Continues."
+        description="We measure what changes after each county event — and publish results only when evidence is ready. No invented statistics."
+        image="https://images.pexels.com/photos/4975400/pexels-photo-4975400.jpeg?auto=compress&cs=tinysrgb&h=900&w=1600"
+      />
+
+      {/* Measurement principles */}
+      <Section className="bg-ivory">
+        <SectionHeading
+          eyebrow="How We Measure"
+          title="Four principles behind our results."
+          description="Results are only useful if they are honest. These principles guide the 180-Day County Results Ledger."
+        />
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {principles.map((p, i) => {
+            const Icon = p.icon;
+            return (
+              <Reveal key={p.title} delay={i * 80}>
+                <div className="card h-full p-6">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-forest-50 text-forest-600">
+                    <Icon className="h-6 w-6" />
+                  </div>
+                  <h3 className="mt-4 font-display text-base font-bold text-dark-text">{p.title}</h3>
+                  <p className="mt-2 text-sm text-muted-text text-pretty">{p.desc}</p>
+                </div>
+              </Reveal>
+            );
+          })}
+        </div>
+      </Section>
+
+      {/* Timeline */}
+      <Section className="bg-white">
+        <SectionHeading
+          eyebrow="Follow-Up Timeline"
+          title="From baseline to beyond 180 days."
+        />
+        <div className="mt-10">
+          <div className="relative space-y-6 border-l-2 border-forest-100 pl-8">
+            {milestones.map((m, i) => (
+              <Reveal key={m.label} delay={i * 80}>
+                <div className="relative">
+                  <div className="absolute -left-[41px] flex h-10 w-10 items-center justify-center rounded-full border-2 border-forest-200 bg-white">
+                    <span className="font-display text-xs font-bold text-forest-700">{i + 1}</span>
+                  </div>
+                  <div className="card p-5">
+                    <div className="flex items-center justify-between">
+                      <h3 className="font-display text-base font-bold text-dark-text">{m.label}</h3>
+                      <span className="rounded-full bg-forest-50 px-3 py-1 text-xs font-semibold text-forest-700">{m.status}</span>
+                    </div>
+                    <p className="mt-2 text-sm text-muted-text text-pretty">{m.desc}</p>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </Section>
+
+      {/* Dashboard empty state */}
+      <Section className="bg-forest-50/60">
+        <SectionHeading
+          eyebrow="County Results Ledger"
+          title="Embu County — 2026."
+          description="Results will appear here after programme assessment and verification."
+          align="center"
+        />
+
+        <Reveal>
+          <div className="mx-auto mt-10 max-w-4xl card overflow-hidden p-6 sm:p-8">
+            <div className="flex items-center justify-between border-b border-gray-100 pb-4">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-muted-text">County Results Dashboard</p>
+                <p className="font-display text-lg font-bold text-dark-text">Embu County — Post-Event Follow-Up</p>
+              </div>
+              <span className="rounded-full bg-gold-100 px-3 py-1 text-xs font-semibold text-gold-700">Pending pilot data</span>
+            </div>
+
+            <div className="grid grid-cols-2 gap-4 py-6 sm:grid-cols-3">
+              {metrics.map((metric) => (
+                <div key={metric} className="rounded-xl border border-dashed border-gray-200 bg-gray-50/50 p-4 text-center">
+                  <p className="font-display text-2xl font-extrabold text-muted-text/40">—</p>
+                  <p className="mt-1 text-[11px] font-medium text-muted-text">{metric}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="rounded-xl bg-forest-50 p-4 text-center">
+              <p className="text-sm text-muted-text">
+                County results will be published here after programme assessment and verification.
+                Self-reported information is distinguished from verified results, and preliminary
+                findings are clearly labelled.
+              </p>
+            </div>
+          </div>
+        </Reveal>
+
+        <Reveal>
+          <div className="mx-auto mt-6 max-w-4xl rounded-2xl border border-gold-200 bg-gold-50/60 p-5">
+            <div className="flex items-start gap-3">
+              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-gold-600" />
+              <p className="text-sm text-dark-text/80">
+                <span className="font-semibold">We do not fabricate results.</span> Until reliable
+                pilot data exists, this dashboard honestly shows no numbers. When data arrives, every
+                figure will indicate whether it is self-reported or independently verified.
+              </p>
+            </div>
+          </div>
+        </Reveal>
+      </Section>
+
+      <CTASection
+        title="Want to see how your county could participate?"
+        description="Partner with us to host a county edition and build a results ledger for your farmers."
+        primary={{ label: 'Partner With Us', to: '/partner' }}
+        secondary={{ label: 'See the Programmes', to: '/programmes' }}
+      />
+    </>
+  );
+}

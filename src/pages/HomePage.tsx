@@ -1,6 +1,6 @@
 import { ArrowRight, Calendar, MapPin, Clock, Sparkles } from 'lucide-react';
 import { navigate } from '@/components/Router';
-import { Section, Reveal, SectionHeading, CTASection } from '@/components/Section';
+import { Section, Reveal, SectionHeading } from '@/components/Section';
 import { PROGRAMMES, CONNECT_STEPS, EMBU_EVENT } from '@/data/programmes';
 import { LIVESTOCK_SYSTEMS } from '@/data/livestockSystems';
 import { YOUTH_OPPORTUNITIES, PARTNER_CATEGORIES } from '@/data/partners';

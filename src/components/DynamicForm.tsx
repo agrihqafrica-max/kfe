@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import { Check, Loader2, AlertCircle, Send } from 'lucide-react';
 import { FORM_CONFIGS } from '@/data/forms';
 import type { FormSlug } from '@/data/forms';
@@ -22,11 +22,6 @@ export function DynamicForm({ slug, compact = false }: DynamicFormProps) {
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
-
-  const requiredFields = useMemo(
-    () => config.fields.filter((f) => f.required).map((f) => f.name),
-    [config]
-  );
 
   const validate = (): boolean => {
     const next: Record<string, string> = {};

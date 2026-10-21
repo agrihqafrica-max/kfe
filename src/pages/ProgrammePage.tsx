@@ -28,7 +28,6 @@ export function ProgrammePage({ slug }: ProgrammePageProps) {
     );
   }
 
-  const Icon = programme.icon;
   const formSlug = mapProgrammeToForm(programme.slug);
 
   return (
@@ -62,7 +61,7 @@ export function ProgrammePage({ slug }: ProgrammePageProps) {
                 The Problem
               </p>
               <h2 className="mt-4 font-display text-2xl font-extrabold text-dark-text sm:text-3xl text-balance">
-                Exhibitions alone don\u2019t change livestock outcomes.
+                Exhibitions alone don{"\u2019"}t change livestock outcomes.
               </h2>
               <p className="mt-4 text-muted-text text-pretty">
                 Farmers attend exhibitions, see products and hear promises — but too often there is

@@ -9,7 +9,6 @@ import {
   Lightbulb,
   Handshake,
   TrendingUp,
-  CalendarCheck,
 } from 'lucide-react';
 
 export interface ProgrammeStep {
