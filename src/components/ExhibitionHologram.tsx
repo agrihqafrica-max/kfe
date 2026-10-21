@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import { Building2, CircleDot, Cow, Users } from 'lucide-react';
+import { Building2, CircleDot, Sprout, Users } from 'lucide-react';
 
 export function ExhibitionHologram() {
   const id = useId().replace(/:/g, '');
@@ -27,7 +27,7 @@ export function ExhibitionHologram() {
         <Users className="h-3 w-3" />
       </div>
       <div className="absolute bottom-2 right-12 flex h-6 w-6 items-center justify-center rounded-full border border-gold-300/50 bg-forest-700/80 text-gold-300">
-        <Cow className="h-3 w-3" />
+        <Sprout className="h-3 w-3" />
       </div>
       <CircleDot className="absolute right-9 top-1 h-2.5 w-2.5 animate-ping text-gold-300/80" />
     </div>
