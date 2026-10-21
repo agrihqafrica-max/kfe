@@ -5,16 +5,14 @@ import { DynamicForm } from '@/components/DynamicForm';
 import { PARTNER_CATEGORIES } from '@/data/partners';
 
 const PARTNER_SHOWCASE = [
-  { name: 'Kenya Dairy Board', logo: 'https://cdn.simpleicons.org/kenyadairyboard/0B6B46' },
-  { name: 'KALRO', logo: 'https://cdn.simpleicons.org/kalro/0B6B46' },
-  { name: 'Equity', logo: 'https://cdn.simpleicons.org/equity/AD1F2D' },
-  { name: 'Safaricom', logo: 'https://cdn.simpleicons.org/safaricom/00A859' },
-  { name: 'KCB', logo: 'https://cdn.simpleicons.org/kcb/006B3F' },
-  { name: 'Bayer', logo: 'https://cdn.simpleicons.org/bayer/10384F' },
-  { name: 'AGRA', logo: 'https://cdn.simpleicons.org/agra/79A83B' },
-  { name: 'Shell', logo: 'https://cdn.simpleicons.org/shell/F5B700' },
-  { name: 'TechnoServe', logo: 'https://cdn.simpleicons.org/technoserve/1B5E20' },
-  { name: 'FAO', logo: 'https://cdn.simpleicons.org/fao/2E7D32' },
+  { name: 'Kenya Dairy Board', logo: 'https://agrarian.co.ke/wp-content/uploads/2025/02/Kenya-Dairy-Board-KDB.png' },
+  { name: 'KALRO', logo: 'https://www.star-idaz.net/wp-content/uploads/2024/07/kalro-logo.webp' },
+  { name: 'Equity Bank', logo: 'https://upload.wikimedia.org/wikipedia/commons/1/15/Equity_Group_Logo.png' },
+  { name: 'Safaricom', logo: 'https://www.safaricom.co.ke/images/SAF-MAIN-LOGO.png' },
+  { name: 'KCB Bank', logo: 'https://upload.wikimedia.org/wikipedia/en/d/de/KCB_Bank_Kenya_Limited_logo.png' },
+  { name: 'Bayer', logo: 'https://upload.wikimedia.org/wikipedia/commons/f/f7/Logo_Bayer.svg' },
+  { name: 'AGRA', logo: 'https://agra.org/wp-content/themes/agra/assets/img/footer-logo.png' },
+  { name: 'Shell', logo: 'https://logos-world.net/wp-content/uploads/2020/11/Shell-Logo.png' },
 ];
 
 export function PartnerPage() {
@@ -63,17 +61,17 @@ export function PartnerPage() {
               <span className="hidden h-px flex-1 bg-gold-300/50 sm:block" />
             </div>
 
-            <div className="mt-6 overflow-hidden rounded-2xl border border-forest-200/40 bg-white/95 px-3 sm:px-5">
-              <div className="grid grid-cols-2 sm:grid-cols-5">
+            <div className="mt-6 overflow-hidden rounded-2xl border border-forest-200/40 bg-white/95 px-3 py-5 sm:px-5">
+              <div className="grid grid-cols-2 gap-x-2 gap-y-5 sm:grid-cols-4 lg:grid-cols-8 lg:gap-x-0">
                 {PARTNER_SHOWCASE.map((partner, index) => (
                   <div
                     key={partner.name}
-                    className={`flex min-h-28 flex-col items-center justify-center gap-3 px-3 py-5 text-center sm:min-h-32 sm:px-4 ${
-                      index % 5 !== 4 ? 'sm:border-r sm:border-forest-100' : ''
-                    } ${index < 5 ? 'border-b border-forest-100' : ''} ${index % 2 === 0 ? 'border-r border-forest-100 sm:border-r' : 'sm:border-r-0'}`}
+                    className={`flex min-h-24 flex-col items-center justify-center gap-2.5 px-2 text-center ${
+                      index !== PARTNER_SHOWCASE.length - 1 ? 'lg:border-r lg:border-forest-100' : ''
+                    } ${index % 2 === 0 ? 'border-r border-forest-100 lg:border-r' : 'border-r-0 lg:border-r'}`}
                   >
-                    <img src={partner.logo} alt={`${partner.name} logo`} className="h-11 w-28 object-contain sm:h-12" loading="lazy" />
-                    <span className="text-[11px] font-semibold leading-tight text-dark-text/75 sm:text-xs">{partner.name}</span>
+                    <img src={partner.logo} alt={`${partner.name} logo`} className="h-10 w-24 object-contain sm:h-11" loading="lazy" />
+                    <span className="text-[11px] font-semibold leading-tight text-dark-text/70 sm:text-xs">{partner.name}</span>
                   </div>
                 ))}
               </div>
