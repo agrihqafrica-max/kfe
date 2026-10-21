@@ -199,12 +199,48 @@ export const CONNECT_STEPS = [
   { verb: 'Verify', icon: TrendingUp, description: 'Verify follow-through and learn from results.' },
 ];
 
-export const EMBU_EVENT = {
-  title: 'Nakuru Agricultural & Livestock Exhibition 2027',
-  date: 'Friday, 18 June 2027',
-  time: '9:00 AM \u2013 4:00 PM',
-  venue: 'Nakuru County',
-  county: 'Nakuru County',
+export interface CountyEvent {
+  title: string;
+  date: string;
+  time: string;
+  venue: string;
+  county: string;
+  theme: string;
+  status: string;
+  confirmed: boolean;
+}
+
+export const EMBU_EVENT: CountyEvent = {
+  title: 'Embu Agricultural & Livestock Exhibition 2026',
+  date: 'Friday, 18 December 2026',
+  time: '9:00 AM – 4:00 PM',
+  venue: 'Karau Grounds, Embu Town',
+  county: 'Embu County',
   theme: 'Empowering Farmers Through Knowledge, Innovation and Showcasing.',
+  status: 'Confirmed',
   confirmed: true,
 };
+
+export const NAKURU_EVENT: CountyEvent = {
+  title: 'Nakuru Agricultural & Livestock Exhibition 2027',
+  date: 'Friday, 18 June 2027',
+  time: '9:00 AM – 4:00 PM',
+  venue: 'Nakuru County — venue to be announced',
+  county: 'Nakuru County',
+  theme: 'Empowering Farmers Through Knowledge, Innovation and Showcasing.',
+  status: 'Date announced',
+  confirmed: true,
+};
+
+export const MURANGA_EVENT: CountyEvent = {
+  title: "Murang'a Agricultural & Livestock Exhibition 2027",
+  date: 'Friday, 17 December 2027',
+  time: '9:00 AM – 4:00 PM',
+  venue: "Murang'a County — venue to be announced",
+  county: "Murang'a County",
+  theme: 'Empowering Farmers Through Knowledge, Innovation and Showcasing.',
+  status: 'Date announced',
+  confirmed: true,
+};
+
+export const COUNTY_EVENTS = [EMBU_EVENT, NAKURU_EVENT, MURANGA_EVENT];

@@ -2,7 +2,7 @@ import { Calendar, Clock, MapPin, Sparkles, ArrowRight, Check } from 'lucide-rea
 import { navigate } from '@/components/Router';
 import { PageHero, Section, Reveal, CTASection } from '@/components/Section';
 import { DynamicForm } from '@/components/DynamicForm';
-import { EMBU_EVENT } from '@/data/programmes';
+import { COUNTY_EVENTS, EMBU_EVENT } from '@/data/programmes';
 
 export function EventsPage() {
   const agenda = [
@@ -68,6 +68,49 @@ export function EventsPage() {
         </div>
       </Section>
 
+      {/* Annual schedule */}
+      <Section className="bg-white">
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="eyebrow justify-center">
+            <span className="h-px w-6 bg-current opacity-40" />
+            County Exhibition Schedule
+          </p>
+          <h2 className="mt-4 font-display text-3xl font-extrabold text-dark-text sm:text-4xl text-balance">
+            Three confirmed dates across the exhibition cycle.
+          </h2>
+          <p className="mt-4 text-muted-text text-pretty">
+            Each county edition is followed by a structured 180-day results and follow-up cycle.
+            Venue details marked as pending will be published when confirmed.
+          </p>
+        </div>
+
+        <div className="mt-12 grid gap-5 lg:grid-cols-3">
+          {COUNTY_EVENTS.map((event, index) => (
+            <Reveal key={event.title} delay={index * 100}>
+              <div className={`card h-full overflow-hidden p-6 ${index === 0 ? 'border-forest-300 shadow-md' : ''}`}>
+                <div className="flex items-center justify-between gap-3">
+                  <span className="rounded-full bg-forest-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-forest-700">
+                    {event.county}
+                  </span>
+                  <span className={`rounded-full px-3 py-1 text-xs font-semibold ${event.confirmed && index === 0 ? 'bg-gold-100 text-gold-700' : 'bg-gray-100 text-muted-text'}`}>
+                    {event.status}
+                  </span>
+                </div>
+                <h3 className="mt-5 font-display text-xl font-extrabold text-dark-text text-balance">{event.title}</h3>
+                <div className="mt-5 space-y-3">
+                  <EventDetail icon={Calendar} label="Date" value={event.date} confirmed={event.confirmed} />
+                  <EventDetail icon={Clock} label="Time" value={event.time} confirmed={event.confirmed} />
+                  <EventDetail icon={MapPin} label="Where" value={event.venue} confirmed={event.confirmed && !event.venue.includes('to be announced')} />
+                </div>
+                <p className="mt-5 flex items-center gap-2 text-xs font-semibold text-forest-600">
+                  <Check className="h-3.5 w-3.5" /> 180-day follow-up after the edition
+                </p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </Section>
+
       {/* Registration form */}
       <Section className="bg-white">
         <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr]">
@@ -78,11 +121,11 @@ export function EventsPage() {
                 Register to attend
               </p>
               <h2 className="mt-4 font-display text-2xl font-extrabold text-dark-text sm:text-3xl text-balance">
-                Join us in Nakuru.
+                Join the next county exhibition.
               </h2>
               <p className="mt-4 text-muted-text text-pretty">
-                Register your interest in attending the Nakuru Agricultural & Livestock Exhibition 2027.
-                We will contact you with further details.
+                Register your interest in attending an upcoming county edition. We will contact you with
+                event details and participation information.
               </p>
 
               <div className="mt-6 rounded-xl border border-forest-100 bg-forest-50/50 p-4">
@@ -106,8 +149,8 @@ export function EventsPage() {
       </Section>
 
       <CTASection
-        title="Want to exhibit at the Nakuru event?"
-        description="Register as an exhibitor and showcase your products, services or demonstrations."
+        title="Want to exhibit at an upcoming county event?"
+        description="Register as an exhibitor and showcase your products, services or demonstrations at Embu, Nakuru or Murang’a."
         primary={{ label: 'Exhibitor Registration', to: '/get-involved' }}
         secondary={{ label: 'Partner With Us', to: '/partner' }}
       />
