@@ -200,11 +200,11 @@ export const CONNECT_STEPS = [
 ];
 
 export const EMBU_EVENT = {
-  title: 'Embu Agricultural & Livestock Exhibition 2026',
-  date: 'Friday, 18 December 2026',
+  title: 'Nakuru Agricultural & Livestock Exhibition 2027',
+  date: 'Friday, 18 June 2027',
   time: '9:00 AM \u2013 4:00 PM',
-  venue: 'Karau Grounds, Embu Town',
-  county: 'Embu County',
+  venue: 'Nakuru County',
+  county: 'Nakuru County',
   theme: 'Empowering Farmers Through Knowledge, Innovation and Showcasing.',
   confirmed: true,
 };

@@ -53,7 +53,7 @@ function Hero() {
         <div className="absolute inset-0 bg-gradient-to-br from-forest-900/90 via-forest-800/70 to-forest-700/30" />
       </div>
 
-      <div className="container-content relative grid min-h-[88vh] items-center gap-12 py-20 lg:grid-cols-[1.15fr_1fr] lg:py-24">
+      <div className="container-content relative grid min-h-[88vh] items-start gap-10 py-16 lg:grid-cols-[1.15fr_1fr] lg:gap-12 lg:py-20">
         {/* Left — headline & copy */}
         <div className="max-w-2xl">
           <Reveal>
@@ -85,26 +85,24 @@ function Hero() {
             </div>
           </Reveal>
 
-          <Reveal delay={400}>
-            <div className="mt-8 flex items-center gap-4 rounded-xl border border-white/10 bg-white/5 px-5 py-3.5 backdrop-blur-sm">
-              <Calendar className="h-5 w-5 shrink-0 text-gold-300" />
-              <p className="text-sm text-ivory/85">
-                <span className="font-semibold text-white">Two major editions every year — July and December</span> —
-                each followed by a 180-day results and follow-up cycle.
-              </p>
-            </div>
-          </Reveal>
         </div>
 
         {/* Right — exhibition visual */}
         <Reveal delay={350}>
-          <div className="relative">
+          <div className="relative flex flex-col">
             <img
               src="/images/exhibitions.png"
               alt="Livestock exhibition connected to real farm progress"
               className="block h-auto w-full object-contain"
               loading="eager"
             />
+            <div className="mt-6 flex items-center gap-4 rounded-xl border border-white/10 bg-white/5 px-5 py-3.5 backdrop-blur-sm">
+              <Calendar className="h-5 w-5 shrink-0 text-gold-300" />
+              <p className="text-sm text-ivory/85">
+                <span className="font-semibold text-white">Two major editions every year — June and December</span> —
+                each followed by a 180-day results and follow-up cycle.
+              </p>
+            </div>
           </div>
         </Reveal>
       </div>
@@ -477,19 +475,19 @@ function FollowUpSection() {
   );
 }
 
-/* ─── 6. SCHEDULE — July & December editions ─── */
+/* ─── 6. SCHEDULE — June & December editions ─── */
 
 const EDITIONS = [
   {
-    month: 'July',
-    title: 'July County Edition',
-    desc: 'The first major exhibition of the year. Farmers, exhibitors, buyers and service providers gather for a full day of programme sessions, demonstrations and connections — followed by 180 days of structured follow-up.',
+    month: 'June',
+    title: 'Nakuru County Edition — 18 June 2027',
+    desc: 'The first major exhibition of the year in Nakuru. Farmers, exhibitors, buyers and service providers gather for a full day of programme sessions, demonstrations and connections — followed by 180 days of structured follow-up.',
     status: 'Planning',
   },
   {
     month: 'December',
-    title: 'December County Edition',
-    desc: 'The second major exhibition of the year. Building on lessons from the July edition and its follow-up cycle, the December edition connects a new round of participants and continues the 180-day results ledger.',
+    title: "Murang'a County Edition — 17 December 2027",
+    desc: "The second major exhibition of the year in Murang'a. Building on lessons from the June edition and its follow-up cycle, the December edition connects a new round of participants and continues the 180-day results ledger.",
     status: 'Confirmed',
   },
 ];
@@ -500,7 +498,7 @@ function ScheduleSection() {
       <SectionHeading
         eyebrow="County Exhibition Schedule"
         title="Two major editions every year. Six months of follow-up."
-        description="July and December. Each edition is the starting point for a 180-day results and follow-up cycle — not a one-day event with no follow-through."
+        description="June and December. Each edition is the starting point for a 180-day results and follow-up cycle — not a one-day event with no follow-through."
         align="center"
       />
 

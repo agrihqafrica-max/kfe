@@ -19,7 +19,7 @@ export function EventsPage() {
       <PageHero
         eyebrow="Events & County Programmes"
         title="Two Major Editions Every Year. Six Months of Follow-Up."
-        description="July and December. Each edition starts a 180-day results and follow-up cycle. The physical exhibition is the starting point, not the end of the programme. Over the following six months, structured follow-up tracks progress, supports participating farmers and other programme participants, connects them to relevant opportunities, and measures outcomes for attendees and the wider communities reached through the programme."
+        description="June and December. Each edition starts a 180-day results and follow-up cycle. The physical exhibition is the starting point, not the end of the programme. Over the following six months, structured follow-up tracks progress, supports participating farmers and other programme participants, connects them to relevant opportunities, and measures outcomes for attendees and the wider communities reached through the programme."
         image="https://images.pexels.com/photos/28310859/pexels-photo-28310859.jpeg?auto=compress&cs=tinysrgb&h=900&w=1600"
       />
 
@@ -78,10 +78,10 @@ export function EventsPage() {
                 Register to attend
               </p>
               <h2 className="mt-4 font-display text-2xl font-extrabold text-dark-text sm:text-3xl text-balance">
-                Join us in Embu.
+                Join us in Nakuru.
               </h2>
               <p className="mt-4 text-muted-text text-pretty">
-                Register your interest in attending the Embu Agricultural & Livestock Exhibition 2026.
+                Register your interest in attending the Nakuru Agricultural & Livestock Exhibition 2027.
                 We will contact you with further details.
               </p>
 
@@ -106,7 +106,7 @@ export function EventsPage() {
       </Section>
 
       <CTASection
-        title="Want to exhibit at the Embu event?"
+        title="Want to exhibit at the Nakuru event?"
         description="Register as an exhibitor and showcase your products, services or demonstrations."
         primary={{ label: 'Exhibitor Registration', to: '/get-involved' }}
         secondary={{ label: 'Partner With Us', to: '/partner' }}
