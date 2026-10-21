@@ -1,20 +1,20 @@
-import { ArrowRight, Building2, Handshake, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Handshake } from 'lucide-react';
 import { navigate } from '@/components/Router';
 import { Section, Reveal, SectionHeading, CTASection } from '@/components/Section';
 import { DynamicForm } from '@/components/DynamicForm';
 import { PARTNER_CATEGORIES } from '@/data/partners';
 
 const PARTNER_SHOWCASE = [
-  { name: 'Co-operative Bank', mark: 'CO-OP', tone: 'bg-red-50 text-red-700' },
-  { name: 'Shell', mark: 'SHELL', tone: 'bg-red-50 text-red-700' },
-  { name: 'Kenya Dairy Board', mark: 'KDB', tone: 'bg-sky-50 text-sky-700' },
-  { name: 'KALRO', mark: 'KALRO', tone: 'bg-amber-50 text-amber-700' },
-  { name: 'County Governments', mark: 'COUNTIES', tone: 'bg-forest-50 text-forest-700' },
-  { name: 'AGRA', mark: 'AGRA', tone: 'bg-lime-50 text-lime-700' },
-  { name: 'FAO', mark: 'FAO', tone: 'bg-blue-50 text-blue-700' },
-  { name: 'Safaricom', mark: 'SAFARICOM', tone: 'bg-red-50 text-red-700' },
-  { name: 'KCB', mark: 'KCB', tone: 'bg-green-50 text-green-700' },
-  { name: 'Development & research partners', mark: 'PARTNERS', tone: 'bg-slate-50 text-slate-700' },
+  { name: 'Kenya Dairy Board', logo: 'https://cdn.simpleicons.org/kenyadairyboard/0B6B46' },
+  { name: 'KALRO', logo: 'https://cdn.simpleicons.org/kalro/0B6B46' },
+  { name: 'Equity', logo: 'https://cdn.simpleicons.org/equity/AD1F2D' },
+  { name: 'Safaricom', logo: 'https://cdn.simpleicons.org/safaricom/00A859' },
+  { name: 'KCB', logo: 'https://cdn.simpleicons.org/kcb/006B3F' },
+  { name: 'Bayer', logo: 'https://cdn.simpleicons.org/bayer/10384F' },
+  { name: 'AGRA', logo: 'https://cdn.simpleicons.org/agra/79A83B' },
+  { name: 'Shell', logo: 'https://cdn.simpleicons.org/shell/F5B700' },
+  { name: 'TechnoServe', logo: 'https://cdn.simpleicons.org/technoserve/1B5E20' },
+  { name: 'FAO', logo: 'https://cdn.simpleicons.org/fao/2E7D32' },
 ];
 
 export function PartnerPage() {
@@ -22,77 +22,66 @@ export function PartnerPage() {
     <>
       <section className="relative overflow-hidden bg-forest-700">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_85%_20%,rgba(230,185,67,0.18),transparent_32%),linear-gradient(135deg,#031f16_0%,#073a2b_58%,#0b2340_100%)]" />
-        <div className="container-content relative py-14 lg:py-20">
-          <div className="grid items-stretch gap-8 lg:grid-cols-[0.85fr_1.35fr]">
-            <Reveal>
-              <div className="flex h-full flex-col justify-center rounded-3xl border border-gold-300/25 bg-forest-900/55 p-7 shadow-2xl backdrop-blur-sm sm:p-10">
-                <p className="eyebrow-gold">
-                  <span className="h-px w-6 bg-current opacity-40" />
-                  Partner With Us
-                </p>
-                <h1 className="mt-5 font-display text-4xl font-extrabold leading-tight text-white sm:text-5xl text-balance">
-                  Partner with Kenya's livestock-sector platform.
-                </h1>
-                <p className="mt-5 text-lg leading-relaxed text-ivory/80 text-pretty">
-                  We work with county governments, research institutions, veterinary providers, feed
-                  businesses, technology companies, processors, finance providers and development
-                  organisations.
-                </p>
-                <button onClick={() => navigate('/get-involved')} className="btn-gold mt-8 self-start">
+        <div className="container-content relative py-16 lg:py-24">
+          <Reveal>
+            <div className="max-w-3xl">
+              <p className="eyebrow-gold">
+                <span className="h-px w-6 bg-current opacity-40" />
+                Partner With Us
+              </p>
+              <h1 className="mt-5 font-display text-4xl font-extrabold leading-tight text-white sm:text-5xl text-balance">
+                Partner with Kenya's livestock-sector platform.
+              </h1>
+              <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ivory/80 text-pretty">
+                We work with county governments, research institutions, veterinary providers, feed
+                businesses, technology companies, processors, finance providers and development
+                organisations.
+              </p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <button onClick={() => navigate('/get-involved')} className="btn-gold">
                   Submit a partner enquiry
                   <ArrowRight className="h-4 w-4" />
                 </button>
-                <div className="mt-8 flex items-start gap-3 border-t border-white/10 pt-5">
-                  <Handshake className="mt-0.5 h-5 w-5 shrink-0 text-gold-300" />
-                  <p className="text-sm text-ivory/65">
-                    Connect your organisation to farmers, enterprises, expertise, technology and
-                    markets — with follow-up after the exhibition.
-                  </p>
+                <div className="flex items-center gap-2 text-sm text-ivory/70">
+                  <Handshake className="h-4 w-4 text-gold-300" />
+                  Technical, commercial and development partnerships
                 </div>
               </div>
-            </Reveal>
+            </div>
+          </Reveal>
+        </div>
+      </section>
 
-            <Reveal delay={120}>
-              <div className="rounded-3xl border border-white/15 bg-ivory p-5 shadow-2xl sm:p-7">
-                <div className="flex flex-col justify-between gap-3 border-b border-forest-100 pb-5 sm:flex-row sm:items-end">
-                  <div>
-                    <p className="eyebrow">
-                      <span className="h-px w-6 bg-current opacity-40" />
-                      Partner ecosystem
-                    </p>
-                    <h2 className="mt-3 font-display text-2xl font-extrabold text-dark-text sm:text-3xl">
-                      Organisations that can help move livestock progress forward.
-                    </h2>
+      <section className="bg-forest-900 py-8 sm:py-10">
+        <div className="container-content">
+          <Reveal>
+            <div className="flex items-center justify-center gap-4 text-center">
+              <span className="hidden h-px flex-1 bg-gold-300/50 sm:block" />
+              <h2 className="font-display text-xl font-extrabold uppercase tracking-[0.12em] text-white sm:text-2xl">
+                Partners &amp; Sponsors
+              </h2>
+              <span className="hidden h-px flex-1 bg-gold-300/50 sm:block" />
+            </div>
+
+            <div className="mt-6 overflow-hidden rounded-2xl border border-forest-200/40 bg-white/95 px-3 sm:px-5">
+              <div className="grid grid-cols-2 sm:grid-cols-5">
+                {PARTNER_SHOWCASE.map((partner, index) => (
+                  <div
+                    key={partner.name}
+                    className={`flex min-h-28 flex-col items-center justify-center gap-3 px-3 py-5 text-center sm:min-h-32 sm:px-4 ${
+                      index % 5 !== 4 ? 'sm:border-r sm:border-forest-100' : ''
+                    } ${index < 5 ? 'border-b border-forest-100' : ''} ${index % 2 === 0 ? 'border-r border-forest-100 sm:border-r' : 'sm:border-r-0'}`}
+                  >
+                    <img src={partner.logo} alt={`${partner.name} logo`} className="h-11 w-28 object-contain sm:h-12" loading="lazy" />
+                    <span className="text-[11px] font-semibold leading-tight text-dark-text/75 sm:text-xs">{partner.name}</span>
                   </div>
-                  <Building2 className="hidden h-10 w-10 shrink-0 text-forest-200 sm:block" />
-                </div>
-
-                <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
-                  {PARTNER_SHOWCASE.map((partner) => (
-                    <div
-                      key={partner.name}
-                      className="group flex min-h-24 flex-col items-center justify-center rounded-2xl border border-forest-100/70 bg-white p-3 text-center transition-all hover:-translate-y-0.5 hover:border-gold-300 hover:shadow-md"
-                    >
-                      <span className={`flex h-10 min-w-16 items-center justify-center rounded-lg px-2 font-display text-xs font-extrabold tracking-tight ${partner.tone}`}>
-                        {partner.mark}
-                      </span>
-                      <span className="mt-2 text-[11px] font-semibold leading-tight text-dark-text/75">
-                        {partner.name}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="mt-6 flex items-start gap-2.5 rounded-xl border border-gold-200 bg-gold-50/70 p-3.5">
-                  <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-gold-600" />
-                  <p className="text-xs leading-relaxed text-dark-text/75">
-                    Illustrative partner prospects and ecosystem categories only. These organisations
-                    are not presented as confirmed sponsors, exhibitors or signed partners.
-                  </p>
-                </div>
+                ))}
               </div>
-            </Reveal>
-          </div>
+            </div>
+            <p className="mt-4 text-center text-xs text-ivory/55">
+              Illustrative partner prospects and ecosystem categories only. Confirmed sponsors and exhibitors will be identified separately.
+            </p>
+          </Reveal>
         </div>
       </section>
 
