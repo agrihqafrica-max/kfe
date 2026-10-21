@@ -30,7 +30,7 @@ export function GetInvolvedPage() {
         eyebrow="Get Involved"
         title="Choose how you want to take part."
         description="Whether you are a farmer, a young entrepreneur, a business, a county partner or simply curious — there is a route for you."
-        image="https://images.pexels.com/photos/38296537/pexels-photo-38296537.jpeg?auto=compress&cs=tinysrgb&h=900&w=1600"
+        image="https://images.pexels.com/photos/17749451/pexels-photo-17749451.jpeg?auto=compress&cs=tinysrgb&h=900&w=1600"
       />
 
       <Section className="bg-ivory">

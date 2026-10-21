@@ -18,7 +18,7 @@ export function YouthEnterprisePage() {
         eyebrow="Youth Livestock Enterprise Launchpad"
         title="The Next Generation of Livestock Businesses Starts Here."
         description="A practical enterprise programme that identifies livestock-sector opportunities and prepares young people to build viable businesses, provide services and create employment."
-        image="https://images.pexels.com/photos/32707546/pexels-photo-32707546.jpeg?auto=compress&cs=tinysrgb&h=900&w=1600"
+        image="https://images.pexels.com/photos/17749451/pexels-photo-17749451.jpeg?auto=compress&cs=tinysrgb&h=900&w=1600"
       >
         <div className="flex flex-col gap-3 sm:flex-row">
           <button onClick={() => navigate('/get-involved')} className="btn-gold">Apply for the Youth Programme</button>
@@ -97,7 +97,7 @@ export function YouthEnterprisePage() {
           </Reveal>
           <Reveal delay={120}>
             <img
-              src="https://images.pexels.com/photos/11588041/pexels-photo-11588041.jpeg?auto=compress&cs=tinysrgb&h=800&w=700"
+              src="https://images.pexels.com/photos/17749451/pexels-photo-17749451.jpeg?auto=compress&cs=tinysrgb&h=800&w=700"
               alt="Young person working in a green field"
               className="aspect-[4/5] w-full rounded-3xl object-cover shadow-2xl"
               loading="lazy"

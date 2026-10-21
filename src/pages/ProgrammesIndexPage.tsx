@@ -10,7 +10,7 @@ export function ProgrammesIndexPage() {
         eyebrow="The Five Programmes"
         title="Five connected programmes. One operating system for results."
         description="The heart of Kenyan Farmers & Exhibition. Five connected programmes that diagnose, develop, demonstrate, connect and verify — so July and December editions lead into measurable livestock-sector progress."
-        image="https://images.pexels.com/photos/19025044/pexels-photo-19025044.jpeg?auto=compress&cs=tinysrgb&h=900&w=1600"
+        image="https://images.pexels.com/photos/15835848/pexels-photo-15835848.jpeg?auto=compress&cs=tinysrgb&h=900&w=1600"
       >
         <div className="flex flex-col gap-3 sm:flex-row">
           <button onClick={() => navigate('/get-involved')} className="btn-gold">Get Involved</button>

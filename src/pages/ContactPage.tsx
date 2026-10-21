@@ -9,7 +9,7 @@ export function ContactPage() {
         eyebrow="Contact"
         title="Get in touch with the programme."
         description="Have a question, want to learn more, or ready to take part? Send us a message and we will respond using the details you provide."
-        image="https://images.pexels.com/photos/30255157/pexels-photo-30255157.jpeg?auto=compress&cs=tinysrgb&h=900&w=1600"
+        image="https://images.pexels.com/photos/16678079/pexels-photo-16678079.jpeg?auto=compress&cs=tinysrgb&h=900&w=1600"
       />
 
       <Section className="bg-ivory">

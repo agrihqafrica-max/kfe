@@ -1,15 +1,5 @@
 import type { LucideIcon } from 'lucide-react';
-import {
-  BookOpenCheck,
-  Rocket,
-  FlaskConical,
-  ArrowLeftRight,
-  LineChart,
-  ClipboardCheck,
-  Lightbulb,
-  Handshake,
-  TrendingUp,
-} from 'lucide-react';
+import { BookOpenCheck, Rocket, FlaskConical, ArrowLeftRight, ChartLine as LineChart, ClipboardCheck, Lightbulb, Handshake, TrendingUp } from 'lucide-react';
 
 export interface ProgrammeStep {
   title: string;
@@ -49,7 +39,7 @@ export const PROGRAMMES: Programme[] = [
     description:
       'A structured approach to understanding each participating farm\u2019s livestock, production practices, challenges and improvement goals, then connecting farmers to appropriate technical services and tracking subsequent progress. The programme connects information about breeding and genetics, animal health, nutrition, feeding costs, livestock management, production records and market requirements.',
     icon: BookOpenCheck,
-    image: 'https://images.pexels.com/photos/38117650/pexels-photo-38117650.jpeg?auto=compress&cs=tinysrgb&h=800&w=1200',
+    image: 'https://images.pexels.com/photos/15835848/pexels-photo-15835848.jpeg?auto=compress&cs=tinysrgb&h=800&w=1200',
     accentClass: 'forest',
     steps: [
       { title: 'Establish the starting position', description: 'Record the farm\u2019s current livestock, resources, management practices and production baseline.' },
@@ -80,7 +70,7 @@ export const PROGRAMMES: Programme[] = [
     description:
       'A practical enterprise-development programme that identifies livestock-sector opportunities and prepares young people to establish viable businesses, provide services and create employment across the livestock value chain.',
     icon: Rocket,
-    image: 'https://images.pexels.com/photos/32707546/pexels-photo-32707546.jpeg?auto=compress&cs=tinysrgb&h=800&w=1200',
+    image: 'https://images.pexels.com/photos/17749451/pexels-photo-17749451.jpeg?auto=compress&cs=tinysrgb&h=800&w=1200',
     accentClass: 'gold',
     steps: [
       { title: 'Discover a market need', description: 'Identify a real demand in the local livestock sector that a business could meet.' },
@@ -113,7 +103,7 @@ export const PROGRAMMES: Programme[] = [
     description:
       'A practical demonstration programme where farmers can learn about and compare livestock products, technologies and production methods against clearly stated objectives, costs and available evidence \u2014 distinguishing supplier claims from independently verified findings.',
     icon: FlaskConical,
-    image: 'https://images.pexels.com/photos/31110992/pexels-photo-31110992.jpeg?auto=compress&cs=tinysrgb&h=800&w=1200',
+    image: 'https://images.pexels.com/photos/16678079/pexels-photo-16678079.jpeg?auto=compress&cs=tinysrgb&h=800&w=1200',
     accentClass: 'navy',
     steps: [
       { title: 'Define the challenge', description: 'State the production or business problem a demonstration will address.' },
@@ -144,7 +134,7 @@ export const PROGRAMMES: Programme[] = [
     description:
       'A structured commercial-matching programme connecting farmers, cooperatives, buyers, processors, input suppliers, equipment businesses, service providers, technology companies and financing institutions \u2014 with transparent commercial status at every stage.',
     icon: ArrowLeftRight,
-    image: 'https://images.pexels.com/photos/12655650/pexels-photo-12655650.jpeg?auto=compress&cs=tinysrgb&h=800&w=1200',
+    image: 'https://images.pexels.com/photos/9956725/pexels-photo-9956725.jpeg?auto=compress&cs=tinysrgb&h=800&w=1200',
     accentClass: 'forest',
     steps: [
       { title: 'Submit a need or offer', description: 'A farmer, cooperative, buyer or supplier posts what they need or what they can provide.' },
@@ -177,7 +167,7 @@ export const PROGRAMMES: Programme[] = [
     description:
       'A monitoring and learning programme that follows participating farmers, young entrepreneurs and commercial connections after each county event, documenting implementation, barriers and measurable changes at defined milestones \u2014 from baseline to 180 days and beyond.',
     icon: LineChart,
-    image: 'https://images.pexels.com/photos/4975400/pexels-photo-4975400.jpeg?auto=compress&cs=tinysrgb&h=800&w=1200',
+    image: 'https://images.pexels.com/photos/33567125/pexels-photo-33567125.jpeg?auto=compress&cs=tinysrgb&h=800&w=1200',
     accentClass: 'navy',
     steps: [
       { title: 'Before the event', description: 'Baseline assessment and identified needs recorded for each participant.' },

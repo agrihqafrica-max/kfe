@@ -1,4 +1,4 @@
-import { TrendingUp, ClipboardCheck, ShieldCheck, AlertCircle } from 'lucide-react';
+import { TrendingUp, ClipboardCheck, ShieldCheck, CircleAlert as AlertCircle } from 'lucide-react';
 import { PageHero, Section, Reveal, SectionHeading, CTASection } from '@/components/Section';
 
 export function ResultsPage() {
@@ -35,7 +35,7 @@ export function ResultsPage() {
         eyebrow="Results & Evidence"
         title="The Exhibition Ends. The Follow-Up Continues."
         description="July and December editions each begin a structured 180-day cycle. We track commitments, referrals, opportunities, support and outcomes for attendees and the wider communities reached — and publish results only when evidence is ready."
-        image="https://images.pexels.com/photos/4975400/pexels-photo-4975400.jpeg?auto=compress&cs=tinysrgb&h=900&w=1600"
+        image="https://images.pexels.com/photos/33567125/pexels-photo-33567125.jpeg?auto=compress&cs=tinysrgb&h=900&w=1600"
       />
 
       {/* Measurement principles */}

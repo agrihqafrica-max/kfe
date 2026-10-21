@@ -61,8 +61,8 @@ export function Header() {
 
         <div className={`container-content ${scrolled ? 'text-dark-text' : 'text-white'}`}>
           <div className="flex min-h-[72px] items-center justify-between gap-4 lg:min-h-[78px]">
-            <div className={`shrink-0 rounded-xl p-1 ${scrolled ? 'bg-white/80' : 'bg-white/95'}`}>
-              <Logo variant={scrolled ? 'dark' : 'dark'} />
+            <div className="shrink-0 p-1">
+              <Logo variant={scrolled ? 'dark' : 'light'} />
             </div>
 
             <nav className="hidden min-w-0 flex-1 items-center justify-center gap-0.5 xl:flex" aria-label="Primary">

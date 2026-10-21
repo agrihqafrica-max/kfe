@@ -1,26 +1,4 @@
-import {
-  ArrowRight,
-  Calendar,
-  MapPin,
-  Clock,
-  Sparkles,
-  Users,
-  Dna,
-  Wheat,
-  Stethoscope,
-  Cpu,
-  Factory,
-  Banknote,
-  Building2,
-  GraduationCap,
-  FlaskConical,
-  Handshake,
-  Rocket,
-  ClipboardCheck,
-  TrendingUp,
-  AlertCircle,
-  Check,
-} from 'lucide-react';
+import { ArrowRight, Calendar, MapPin, Clock, Sparkles, Users, Dna, Wheat, Stethoscope, Cpu, Factory, Banknote, Building2, GraduationCap, FlaskConical, Handshake, Rocket, ClipboardCheck, TrendingUp, CircleAlert as AlertCircle, Check } from 'lucide-react';
 import { navigate } from '@/components/Router';
 import { Section, Reveal, SectionHeading } from '@/components/Section';
 import { EMBU_EVENT } from '@/data/programmes';
@@ -130,7 +108,7 @@ function Hero() {
           <div className="relative">
             <div className="relative overflow-hidden rounded-3xl border border-white/15 shadow-2xl">
               <img
-                src="https://images.pexels.com/photos/35767877/pexels-photo-35767877.jpeg?auto=compress&cs=tinysrgb&h=900&w=700"
+                src="https://images.pexels.com/photos/33567124/pexels-photo-33567124.jpeg?auto=compress&cs=tinysrgb&h=900&w=700"
                 alt="Rural livestock market scene with Ankole-Watusi cattle and people engaged in trade"
                 className="aspect-[4/5] w-full object-cover"
                 loading="eager"
@@ -628,7 +606,7 @@ function ScheduleSection() {
             </div>
             <div className="relative overflow-hidden rounded-2xl">
               <img
-                src="https://images.pexels.com/photos/38907970/pexels-photo-38907970.jpeg?auto=compress&cs=tinysrgb&h=600&w=800"
+                src="https://images.pexels.com/photos/28310859/pexels-photo-28310859.jpeg?auto=compress&cs=tinysrgb&h=600&w=800"
                 alt="Agricultural event showcasing equipment outdoors"
                 className="aspect-[4/3] w-full object-cover"
                 loading="lazy"
@@ -736,7 +714,7 @@ function FinalCTASection() {
     <section className="relative overflow-hidden bg-forest-800">
       <div className="absolute inset-0">
         <img
-          src="https://images.pexels.com/photos/38296529/pexels-photo-38296529.jpeg?auto=compress&cs=tinysrgb&h=900&w=1600"
+          src="https://images.pexels.com/photos/15835799/pexels-photo-15835799.jpeg?auto=compress&cs=tinysrgb&h=900&w=1600"
           alt="Cattle grazing in green hills"
           className="h-full w-full object-cover opacity-25"
           loading="lazy"

@@ -54,7 +54,7 @@ export const LIVESTOCK_SYSTEMS: LivestockSystem[] = [
     name: 'Beef Cattle',
     shortName: 'Beef Cattle',
     icon: Beef,
-    image: 'https://images.pexels.com/photos/29374206/pexels-photo-29374206.jpeg?auto=compress&cs=tinysrgb&h=800&w=1200',
+    image: 'https://images.pexels.com/photos/33567124/pexels-photo-33567124.jpeg?auto=compress&cs=tinysrgb&h=800&w=1200',
     tagline: 'Livestock finishing, weight gain, herd productivity and market readiness.',
     overview:
       'Beef cattle production in Kenya ranges from pastoral and ranch systems to structured finishing operations. Profitability depends on breed suitability, feeding, health, weight gain and access to reliable buyers.',
@@ -83,7 +83,7 @@ export const LIVESTOCK_SYSTEMS: LivestockSystem[] = [
     name: 'Dairy Goats',
     shortName: 'Dairy Goats',
     icon: Grape,
-    image: 'https://images.pexels.com/photos/5953800/pexels-photo-5953800.jpeg?auto=compress&cs=tinysrgb&h=800&w=1200',
+    image: 'https://images.pexels.com/photos/30372866/pexels-photo-30372866.jpeg?auto=compress&cs=tinysrgb&h=800&w=1200',
     tagline: 'Goat milk production, herd health and enterprise opportunity for smallholders.',
     overview:
       'Dairy goats offer a practical entry point for smallholders and youth enterprises, with lower land and capital requirements than cattle. Improving production depends on breeding, feeding, health and organised milk market access.',
@@ -112,7 +112,7 @@ export const LIVESTOCK_SYSTEMS: LivestockSystem[] = [
     name: 'Poultry',
     shortName: 'Poultry',
     icon: Bird,
-    image: 'https://images.pexels.com/photos/36660076/pexels-photo-36660076.jpeg?auto=compress&cs=tinysrgb&h=800&w=1200',
+    image: 'https://images.pexels.com/photos/3049057/pexels-photo-3049057.jpeg?auto=compress&cs=tinysrgb&h=800&w=1200',
     tagline: 'Layer and broiler systems, flock performance and fast enterprise entry.',
     overview:
       'Poultry production is one of the most accessible livestock enterprises in Kenya, particularly for young entrepreneurs. Layers, broilers and improved dual-purpose systems each have distinct management, cost and market profiles.',
@@ -141,7 +141,7 @@ export const LIVESTOCK_SYSTEMS: LivestockSystem[] = [
     name: 'Pigs',
     shortName: 'Pigs',
     icon: Drumstick,
-    image: 'https://images.pexels.com/photos/20729021/pexels-photo-20729021.jpeg?auto=compress&cs=tinysrgb&h=800&w=1200',
+    image: 'https://images.pexels.com/photos/19025057/pexels-photo-19025057.jpeg?auto=compress&cs=tinysrgb&h=800&w=1200',
     tagline: 'Pig production, cost management and growing market demand.',
     overview:
       'Pig production is a growing enterprise in Kenya, driven by rising demand for pork. Success depends on breed choice, feeding, health, reproduction and access to reliable buyers and processors.',
