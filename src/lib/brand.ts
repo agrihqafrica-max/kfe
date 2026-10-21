@@ -8,7 +8,7 @@ export const BRAND = {
   phone: '+254 700 000 000',
   whatsappUrl: 'https://wa.me/254700000000',
   location: 'Embu Town, Embu County, Kenya',
-  logoPath: '/Gemini_Generated_Image_65zmdi65zmdi65zm.jpeg',
+  logoPath: '/favicon.svg',
   schedule: {
     editions: 'July and December',
     headline: 'Two Major Editions Every Year. Six Months of Follow-Up.',

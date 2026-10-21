@@ -118,7 +118,7 @@ export function DynamicForm({ slug, compact = false }: DynamicFormProps) {
         </div>
       )}
 
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className={`grid ${compact ? 'gap-3' : 'gap-5'} sm:grid-cols-2`}>
         {config.fields.map((field) => {
           const isHalf = 'half' in field && field.half;
           const error = errors[field.name];
@@ -156,7 +156,7 @@ export function DynamicForm({ slug, compact = false }: DynamicFormProps) {
                   onChange={(e) => handleChange(field.name, e.target.value)}
                   placeholder={field.placeholder}
                   rows={4}
-                  className="input-field resize-y"
+                  className={`input-field resize-y ${compact ? 'px-3 py-2.5 text-xs' : ''}`}
                   aria-invalid={Boolean(error)}
                 />
               ) : field.type === 'select' ? (
@@ -164,7 +164,7 @@ export function DynamicForm({ slug, compact = false }: DynamicFormProps) {
                   id={field.name}
                   value={String(values[field.name] || '')}
                   onChange={(e) => handleChange(field.name, e.target.value)}
-                  className="input-field"
+                  className={`input-field ${compact ? 'px-3 py-2.5 text-xs' : ''}`}
                   aria-invalid={Boolean(error)}
                 >
                   <option value="">Select…</option>
@@ -181,7 +181,7 @@ export function DynamicForm({ slug, compact = false }: DynamicFormProps) {
                   value={String(values[field.name] || '')}
                   onChange={(e) => handleChange(field.name, e.target.value)}
                   placeholder={field.placeholder}
-                  className="input-field"
+                  className={`input-field ${compact ? 'px-3 py-2.5 text-xs' : ''}`}
                   aria-invalid={Boolean(error)}
                 />
               )}
@@ -192,7 +192,7 @@ export function DynamicForm({ slug, compact = false }: DynamicFormProps) {
         })}
       </div>
 
-      <div className="mt-6 rounded-xl border border-forest-100 bg-forest-50/50 p-4">
+      <div className={`${compact ? 'mt-4 p-3' : 'mt-6 p-4'} rounded-xl border border-forest-100 bg-forest-50/50`}>
         <label className="flex items-start gap-3 text-sm text-dark-text">
           <input
             type="checkbox"
@@ -212,7 +212,7 @@ export function DynamicForm({ slug, compact = false }: DynamicFormProps) {
         </div>
       )}
 
-      <button type="submit" disabled={status === 'submitting'} className="btn-primary mt-6 w-full sm:w-auto">
+      <button type="submit" disabled={status === 'submitting'} className={`btn-primary ${compact ? 'mt-4 px-4 py-2.5 text-xs' : 'mt-6'} w-full sm:w-auto`}>
         {status === 'submitting' ? (
           <>
             <Loader2 className="h-4 w-4 animate-spin" /> Submitting…

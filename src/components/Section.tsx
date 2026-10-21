@@ -11,7 +11,7 @@ interface SectionProps {
 
 export function Section({ children, className = '', id, containerClassName = '' }: SectionProps) {
   return (
-    <section id={id} className={`py-16 lg:py-24 ${className}`}>
+    <section id={id} className={`py-12 lg:py-16 ${className}`}>
       <div className={`container-content ${containerClassName}`}>{children}</div>
     </section>
   );
@@ -94,7 +94,7 @@ export function PageHero({ eyebrow, title, description, image, align = 'left', c
         />
         <div className="absolute inset-0 bg-gradient-to-r from-forest-900/90 via-forest-800/70 to-forest-700/40" />
       </div>
-      <div className="container-content relative py-20 lg:py-28">
+      <div className="container-content relative py-16 lg:py-20">
         <div className={align === 'center' ? 'mx-auto max-w-3xl text-center' : 'max-w-3xl'}>
           {eyebrow && (
             <p className="eyebrow-gold">

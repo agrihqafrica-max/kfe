@@ -15,7 +15,7 @@ export function Logo({ variant = 'dark', className = '' }: LogoProps) {
       <img
         src={BRAND.logoPath}
         alt={`${BRAND.name} logo`}
-        className="h-12 w-12 shrink-0 rounded-full object-contain sm:h-14 sm:w-14"
+        className="h-11 w-11 shrink-0 object-contain sm:h-12 sm:w-12"
       />
       <span className="hidden min-w-0 flex-col leading-tight sm:flex">
         <span className={`font-display text-[15px] font-extrabold tracking-tight ${textColor}`}>

@@ -7,18 +7,14 @@ import { BRAND, SOCIAL_PROFILES } from '@/lib/brand';
 export function Footer() {
   return (
     <footer className="bg-forest-700 text-ivory">
-      <div className="container-content py-16 lg:py-20">
-        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+      <div className="container-content py-12 lg:py-16">
+        <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
             <Logo variant="light" />
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-ivory/70">
               A livestock exhibition and enterprise development initiative connecting farmers,
               young entrepreneurs, genetics, technology and markets to measurable results across Kenya.
             </p>
-            <p className="mt-4 text-sm font-semibold text-gold-300">July and December editions · Six months of follow-up after each edition.</p>
-            <div className="mt-6 flex flex-wrap gap-2">
-              {['Diagnose', 'Develop', 'Demonstrate', 'Connect', 'Verify'].map((step) => <span key={step} className="rounded-full border border-ivory/15 bg-ivory/5 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-ivory/80">{step}</span>)}
-            </div>
           </div>
 
           <div>
@@ -55,7 +51,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 border-t border-ivory/10 pt-6">
+        <div className="mt-10 border-t border-ivory/10 pt-6">
           <div className="flex flex-col items-start justify-between gap-4 text-xs text-ivory/50 sm:flex-row sm:items-center">
             <p>© {new Date().getFullYear()} {BRAND.name}. All rights reserved.</p>
             <p>From livestock exhibitions to lasting livestock results.</p>
