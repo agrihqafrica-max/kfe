@@ -18,8 +18,8 @@ export function EventsPage() {
     <>
       <PageHero
         eyebrow="Events & County Programmes"
-        title="Two major county editions. Year-round follow-up."
-        description="The physical exhibition is one part of the programme. What follows — the 180-day results ledger — is where exhibitions become results."
+        title="Two Major Editions Every Year. Six Months of Follow-Up."
+        description="July and December. Each edition starts a 180-day results and follow-up cycle. The physical exhibition is the starting point, not the end of the programme. Over the following six months, structured follow-up tracks progress, supports participating farmers and other programme participants, connects them to relevant opportunities, and measures outcomes for attendees and the wider communities reached through the programme."
         image="https://images.pexels.com/photos/38907970/pexels-photo-38907970.jpeg?auto=compress&cs=tinysrgb&h=900&w=1600"
       />
 

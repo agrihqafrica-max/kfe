@@ -4,6 +4,7 @@ import { Footer } from '@/components/Footer';
 import { ScrollToTop } from '@/components/ScrollToTop';
 import { useRoute } from '@/components/Router';
 import { HomePage } from '@/pages/HomePage';
+import { BRAND } from '@/lib/brand';
 
 const ProgrammesIndexPage = lazy(() => import('@/pages/ProgrammesIndexPage').then((m) => ({ default: m.ProgrammesIndexPage })));
 const ProgrammePage = lazy(() => import('@/pages/ProgrammePage').then((m) => ({ default: m.ProgrammePage })));
@@ -65,17 +66,17 @@ function App() {
 
 function pageTitle(path: string): string {
   const map: Record<string, string> = {
-    '/': 'Kenyan Farmers Exhibition | Beyond the Exhibition. Into Real Livestock Progress.',
-    '/programmes': 'Five Programmes | Kenyan Farmers Exhibition',
-    '/livestock-systems': 'Livestock Systems | Kenyan Farmers Exhibition',
-    '/youth-enterprise': 'Youth Livestock Enterprise Launchpad | Kenyan Farmers Exhibition',
-    '/events': 'Events & County Programmes | Kenyan Farmers Exhibition',
-    '/results': 'Results & Evidence | Kenyan Farmers Exhibition',
-    '/partner': 'Partner With Us | Kenyan Farmers Exhibition',
-    '/contact': 'Contact | Kenyan Farmers Exhibition',
-    '/get-involved': 'Get Involved | Kenyan Farmers Exhibition',
+    '/': `${BRAND.name} | Beyond the Exhibition. Into Real Livestock Progress.`,
+    '/programmes': `Five Programmes | ${BRAND.name}`,
+    '/livestock-systems': `Livestock Systems | ${BRAND.name}`,
+    '/youth-enterprise': `Youth Livestock Enterprise Launchpad | ${BRAND.name}`,
+    '/events': `Events & County Programmes | ${BRAND.name}`,
+    '/results': `Results & Evidence | ${BRAND.name}`,
+    '/partner': `Partner With Us | ${BRAND.name}`,
+    '/contact': `Contact | ${BRAND.name}`,
+    '/get-involved': `Get Involved | ${BRAND.name}`,
   };
-  return map[path] ?? 'Kenyan Farmers Exhibition';
+  return map[path] ?? BRAND.name;
 }
 
 export default App;

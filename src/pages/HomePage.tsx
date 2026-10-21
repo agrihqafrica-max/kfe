@@ -41,7 +41,7 @@ function Hero() {
           <Reveal>
             <div className="inline-flex items-center gap-2 rounded-full border border-gold-300/30 bg-gold-300/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-gold-300 backdrop-blur-sm">
               <Sparkles className="h-3.5 w-3.5" />
-              Kenyan Farmers Exhibition — Self Help Group
+              Kenyan Farmers & Exhibition
             </div>
           </Reveal>
 
@@ -77,8 +77,8 @@ function Hero() {
             <div className="mt-10 flex items-center gap-4 rounded-xl border border-white/10 bg-white/5 px-5 py-3.5 backdrop-blur-sm">
               <Calendar className="h-5 w-5 shrink-0 text-gold-300" />
               <p className="text-sm text-ivory/85">
-                <span className="font-semibold text-white">Two major county editions annually</span> —
-                with year-round follow-up to track real results.
+                <span className="font-semibold text-white">July and December editions</span> —
+                each followed by a structured 180-day cycle tracking support, commitments, referrals and results for participants and wider communities.
               </p>
             </div>
           </Reveal>
@@ -472,8 +472,7 @@ function ResultsPreviewSection() {
               Results will be measured — and published when evidence is ready.
             </h2>
             <p className="mt-5 text-lg text-muted-text text-pretty">
-              The 180-Day County Results Ledger follows participants after each event and documents
-              implementation, adoption, enterprise outcomes and production changes. Until verified
+              The 180-Day County Results Ledger follows each July and December edition, documenting commitments, referrals, opportunities, implementation, adoption, enterprise outcomes and production changes for attendees and wider communities reached. Until verified
               pilot data exists, we show an honest empty state rather than invented statistics.
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">

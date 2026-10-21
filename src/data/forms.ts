@@ -16,7 +16,7 @@ export const FORM_CONFIGS: Record<string, FormConfig> = {
     title: 'Farmer & Livestock Enterprise Registration',
     subtitle: 'Register your farm or livestock enterprise to participate in the Performance Passport and county programmes.',
     consentText:
-      'I consent to the information provided being used by Kenyan Farmers Exhibition to contact me about relevant programme activities. My farm-level information will not be shared publicly without separate consent.',
+      'I consent to the information provided being used by Kenyan Farmers & Exhibition to contact me about relevant programme activities. My farm-level information will not be shared publicly without separate consent.',
     fields: [
       { name: 'fullName', label: 'Full name', type: 'text', required: true, placeholder: 'Jane Wanjiru', half: true },
       { name: 'phone', label: 'Phone number', type: 'tel', required: true, placeholder: '+254 700 000 000', half: true },
@@ -85,7 +85,7 @@ export const FORM_CONFIGS: Record<string, FormConfig> = {
   'exhibitor-registration': {
     slug: 'exhibitor-registration',
     title: 'Exhibitor Registration',
-    subtitle: 'Register to exhibit at an upcoming Kenyan Farmers Exhibition county edition.',
+    subtitle: 'Register to exhibit at an upcoming Kenyan Farmers & Exhibition county edition.',
     consentText:
       'I consent to being contacted about exhibition participation. I understand exhibition space is subject to availability and programme review.',
     fields: [
@@ -101,7 +101,7 @@ export const FORM_CONFIGS: Record<string, FormConfig> = {
   'partner-enquiry': {
     slug: 'partner-enquiry',
     title: 'Partner & Sponsor Enquiry',
-    subtitle: 'Explore partnering with or sponsoring the Kenyan Farmers Exhibition programme.',
+    subtitle: 'Explore partnering with or sponsoring the Kenyan Farmers & Exhibition programme.',
     consentText:
       'I consent to being contacted about partnership opportunities. I understand partnership arrangements are confirmed only through a separate written agreement.',
     fields: [

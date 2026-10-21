@@ -34,7 +34,7 @@ export function ResultsPage() {
       <PageHero
         eyebrow="Results & Evidence"
         title="The Exhibition Ends. The Follow-Up Continues."
-        description="We measure what changes after each county event — and publish results only when evidence is ready. No invented statistics."
+        description="July and December editions each begin a structured 180-day cycle. We track commitments, referrals, opportunities, support and outcomes for attendees and the wider communities reached — and publish results only when evidence is ready."
         image="https://images.pexels.com/photos/4975400/pexels-photo-4975400.jpeg?auto=compress&cs=tinysrgb&h=900&w=1600"
       />
 
@@ -43,7 +43,7 @@ export function ResultsPage() {
         <SectionHeading
           eyebrow="How We Measure"
           title="Four principles behind our results."
-          description="Results are only useful if they are honest. These principles guide the 180-Day County Results Ledger."
+          description="Results are only useful if they are honest. These principles guide the 180-Day County Results Ledger after every July and December edition."
         />
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {principles.map((p, i) => {
@@ -67,7 +67,7 @@ export function ResultsPage() {
       <Section className="bg-white">
         <SectionHeading
           eyebrow="Follow-Up Timeline"
-          title="From baseline to beyond 180 days."
+          title="From each edition's baseline to beyond 180 days."
         />
         <div className="mt-10">
           <div className="relative space-y-6 border-l-2 border-forest-100 pl-8">
@@ -96,7 +96,7 @@ export function ResultsPage() {
         <SectionHeading
           eyebrow="County Results Ledger"
           title="Embu County — 2026."
-          description="Results will appear here after programme assessment and verification."
+          description="Results will appear here after the July or December programme cycle has been assessed and verified."
           align="center"
         />
 
