@@ -57,14 +57,7 @@ function Hero() {
         {/* Left — headline & copy */}
         <div className="max-w-2xl">
           <Reveal>
-            <div className="inline-flex items-center gap-2 rounded-full border border-gold-300/30 bg-gold-300/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-gold-300 backdrop-blur-sm">
-              <Sparkles className="h-3.5 w-3.5" />
-              Kenyan Farmers Exhibition
-            </div>
-          </Reveal>
-
-          <Reveal delay={100}>
-            <h1 className="mt-6 font-display text-4xl font-extrabold leading-[1.08] text-white sm:text-5xl lg:text-[3.4rem] lg:leading-[1.05] text-balance">
+            <h1 className="mt-0 font-display text-4xl font-extrabold leading-[1.08] text-white sm:text-5xl lg:text-[3.4rem] lg:leading-[1.05] text-balance">
               Beyond the Exhibition.
               <br />
               <span className="text-gold-300">Into Real Livestock Progress.</span>
@@ -108,8 +101,8 @@ function Hero() {
           <div className="relative">
             <div className="relative overflow-hidden rounded-3xl border border-white/15 shadow-2xl">
               <img
-                src="https://images.pexels.com/photos/33567124/pexels-photo-33567124.jpeg?auto=compress&cs=tinysrgb&h=900&w=700"
-                alt="Rural livestock market scene with Ankole-Watusi cattle and people engaged in trade"
+                src="/images/exhibitions.png"
+                alt="Livestock exhibition connected to real farm progress"
                 className="aspect-[4/5] w-full object-cover"
                 loading="eager"
               />
