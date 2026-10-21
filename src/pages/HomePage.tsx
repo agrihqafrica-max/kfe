@@ -96,57 +96,15 @@ function Hero() {
           </Reveal>
         </div>
 
-        {/* Right — needs vs providers visual */}
+        {/* Right — exhibition visual */}
         <Reveal delay={350}>
           <div className="relative">
-            <div className="relative overflow-hidden rounded-3xl border border-white/15 shadow-2xl">
-              <img
-                src="/images/exhibitions.png"
-                alt="Livestock exhibition connected to real farm progress"
-                className="aspect-[4/5] w-full object-cover"
-                loading="eager"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-forest-900/95 via-forest-900/40 to-transparent" />
-            </div>
-
-            {/* Floating matching panel */}
-            <div className="absolute inset-x-3 bottom-3 sm:inset-x-4 sm:bottom-4">
-              <div className="grid gap-3 rounded-2xl border border-gold-300/25 bg-forest-900/85 p-4 backdrop-blur-md sm:grid-cols-[1fr_auto_1fr] sm:gap-2 sm:p-5">
-                <div className="rounded-xl bg-white/5 p-3">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-gold-300">
-                    Farmers Need
-                  </p>
-                  <ul className="mt-2 space-y-1.5">
-                    {FARMER_NEEDS.map((need) => (
-                      <li key={need} className="flex items-start gap-1.5 text-[11px] leading-snug text-ivory/90">
-                        <span className="mt-0.5 h-1 w-1 shrink-0 rounded-full bg-gold-300" />
-                        {need}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="flex items-center justify-center sm:flex-col">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-full border border-gold-300/40 bg-forest-700/80 text-gold-300">
-                    <ArrowRight className="h-4 w-4 sm:rotate-90" />
-                  </div>
-                </div>
-
-                <div className="rounded-xl bg-white/5 p-3">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-gold-300">
-                    Exhibitors Provide
-                  </p>
-                  <ul className="mt-2 space-y-1.5">
-                    {EXHIBITOR_PROVIDES.map((prov) => (
-                      <li key={prov} className="flex items-start gap-1.5 text-[11px] leading-snug text-ivory/90">
-                        <span className="mt-0.5 h-1 w-1 shrink-0 rounded-full bg-forest-200" />
-                        {prov}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </div>
+            <img
+              src="/images/exhibitions.png"
+              alt="Livestock exhibition connected to real farm progress"
+              className="block h-auto w-full object-contain"
+              loading="eager"
+            />
           </div>
         </Reveal>
       </div>
