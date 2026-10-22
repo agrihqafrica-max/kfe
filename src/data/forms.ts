@@ -7,7 +7,7 @@ export interface FormConfig {
 }
 
 export type FormField =
-  | { name: string; label: string; type: 'text' | 'email' | 'tel' | 'textarea' | 'select' | 'date'; required?: boolean; placeholder?: string; options?: string[]; helpText?: string; half?: boolean }
+  | { name: string; label: string; type: 'text' | 'email' | 'tel' | 'textarea' | 'select' | 'date' | 'number'; required?: boolean; placeholder?: string; options?: string[]; helpText?: string; half?: boolean; maxLength?: number; min?: number; max?: number }
   | { name: string; label: string; type: 'checkbox'; required?: boolean; helpText?: string };
 
 export const FORM_CONFIGS: Record<string, FormConfig> = {
@@ -37,7 +37,7 @@ export const FORM_CONFIGS: Record<string, FormConfig> = {
       'I confirm the information provided is accurate. I understand that applying does not guarantee a place, financing, or business success, and that my information will be used only for programme review and follow-up.',
     fields: [
       { name: 'fullName', label: 'Full name', type: 'text', required: true, placeholder: 'Brian Otieno', half: true },
-      { name: 'age', label: 'Age', type: 'text', required: true, placeholder: '24', half: true },
+      { name: 'age', label: 'Age', type: 'number', required: true, placeholder: '24', min: 16, max: 70, maxLength: 2, half: true },
       { name: 'phone', label: 'Phone number', type: 'tel', required: true, placeholder: '+254 700 000 000', half: true },
       { name: 'email', label: 'Email address', type: 'email', placeholder: 'brian@example.com', half: true },
       { name: 'county', label: 'County', type: 'text', required: true, placeholder: 'Embu', half: true },
