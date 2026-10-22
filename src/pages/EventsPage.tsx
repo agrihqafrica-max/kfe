@@ -84,35 +84,84 @@ export function EventsPage() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-forest-900 text-ivory">
-        <div className="container-content grid gap-8 py-10 lg:grid-cols-[1fr_0.82fr] lg:items-center lg:gap-14 lg:py-14">
+      {/* ── Two-panel landing: information left, event poster right ── */}
+      <section className="bg-forest-900 text-ivory">
+        <div className="container-content grid gap-10 py-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-start lg:gap-16 lg:py-16">
+          {/* Left: information panel */}
           <Reveal>
-            <div className="max-w-2xl">
-              <p className="eyebrow-gold"><span className="h-px w-6 bg-current opacity-40" /> Events &amp; County Programmes</p>
+            <div>
+              <p className="eyebrow-gold">
+                <span className="h-px w-6 bg-current opacity-40" />
+                Events &amp; County Programmes
+              </p>
               <h1 className="mt-5 font-display text-4xl font-extrabold leading-[1.08] text-white sm:text-5xl lg:text-[3.4rem] text-balance">
                 A one-day exhibition designed for 180 days of progress.
               </h1>
               <p className="mt-5 text-lg leading-relaxed text-ivory/80 text-pretty">
-                Haki Navigator brings the practical energy of Kenya’s agricultural exhibitions into a structured county programme: livestock demonstrations, farmer knowledge, youth enterprise, value-chain connections and measured follow-up.
+                The Kenyan Farmers &amp; Exhibition programme brings the practical energy of Kenya's
+                agricultural exhibitions into a structured county format: livestock demonstrations,
+                farmer knowledge, youth enterprise, value-chain connections and measured follow-up.
               </p>
-              <div className="mt-7 grid max-w-xl gap-3 sm:grid-cols-3">
+
+              <div className="mt-7 grid gap-3 sm:grid-cols-3">
                 <EventFact icon={Calendar} label="Date" value={nextEvent.date.replace('Friday, ', '')} />
                 <EventFact icon={Clock} label="Time" value={nextEvent.time} />
                 <EventFact icon={MapPin} label="County" value={nextEvent.county} />
               </div>
+
               <button onClick={() => navigate('/get-involved')} className="btn-gold mt-7">
                 Register your interest <ArrowRight className="h-4 w-4" />
               </button>
             </div>
           </Reveal>
 
+          {/* Right: standalone poster card — no text overlaid on image */}
           <Reveal delay={120}>
-            <div className="relative mx-auto w-full max-w-[430px] overflow-hidden rounded-[1.75rem] border border-gold-300/35 bg-white shadow-2xl shadow-black/30">
-              <img src="/images/exhibitions.png" alt="Embu Agricultural and Livestock Exhibition poster" className="block h-auto max-h-[620px] w-full object-contain" />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-forest-950/90 via-forest-950/35 to-transparent px-5 pb-5 pt-16">
-                <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold-300">Upcoming event</p>
-                <p className="mt-1 font-display text-xl font-bold text-white">{nextEvent.title}</p>
-                <p className="mt-1 text-sm text-ivory/80">{nextEvent.date} · {nextEvent.venue}</p>
+            <div className="mx-auto w-full max-w-[440px] overflow-hidden rounded-[1.75rem] bg-white shadow-2xl shadow-black/40">
+              {/* Poster image — clean, no overlay */}
+              <div className="bg-forest-50">
+                <img
+                  src="/images/exhibitions.png"
+                  alt="Embu Agricultural and Livestock Exhibition poster"
+                  className="block max-h-[560px] w-full object-contain"
+                />
+              </div>
+
+              {/* Event details below the image, in their own section */}
+              <div className="border-t border-forest-100 p-6">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-gold-100 px-3 py-1 text-xs font-bold uppercase tracking-wider text-gold-800">
+                  <span className="h-1.5 w-1.5 rounded-full bg-gold-500" />
+                  Upcoming Event
+                </span>
+                <h2 className="mt-3 font-display text-xl font-extrabold leading-snug text-dark-text text-balance">
+                  {nextEvent.title}
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-muted-text">{nextEvent.theme}</p>
+
+                <dl className="mt-5 space-y-3 border-t border-forest-50 pt-4">
+                  <div className="flex items-center gap-3">
+                    <Calendar className="h-4 w-4 shrink-0 text-forest-600" />
+                    <dt className="text-xs font-bold uppercase tracking-wider text-muted-text">Date</dt>
+                    <dd className="ml-auto text-sm font-semibold text-dark-text">{nextEvent.date}</dd>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Clock className="h-4 w-4 shrink-0 text-forest-600" />
+                    <dt className="text-xs font-bold uppercase tracking-wider text-muted-text">Time</dt>
+                    <dd className="ml-auto text-sm font-semibold text-dark-text">{nextEvent.time}</dd>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <MapPin className="h-4 w-4 shrink-0 text-forest-600" />
+                    <dt className="text-xs font-bold uppercase tracking-wider text-muted-text">Venue</dt>
+                    <dd className="ml-auto text-sm font-semibold text-dark-text">{nextEvent.venue}</dd>
+                  </div>
+                </dl>
+
+                <button
+                  onClick={() => navigate('/get-involved')}
+                  className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-forest-700 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-forest-600"
+                >
+                  Register for this event <ArrowRight className="h-4 w-4" />
+                </button>
               </div>
             </div>
           </Reveal>
@@ -145,7 +194,7 @@ export function EventsPage() {
         <div className="mx-auto max-w-3xl text-center">
           <p className="eyebrow justify-center"><span className="h-px w-6 bg-current opacity-40" /> The atmosphere we are building</p>
           <h2 className="mt-4 font-display text-3xl font-extrabold text-dark-text sm:text-4xl text-balance">A serious agricultural event should feel useful from the first conversation.</h2>
-          <p className="mt-4 text-muted-text text-pretty">These reference visuals show the kind of farmer-centred atmosphere, livestock learning and value-chain energy the county editions are designed to create. They are not presented as past Haki event photos.</p>
+          <p className="mt-4 text-muted-text text-pretty">These reference visuals show the kind of farmer-centred atmosphere, livestock learning and value-chain energy the county editions are designed to create.</p>
         </div>
         <div className="mt-12 grid gap-5 lg:grid-cols-3">
           {EVENT_STORIES.map((story, index) => {
@@ -161,7 +210,7 @@ export function EventsPage() {
             <div>
               <p className="eyebrow"><span className="h-px w-6 bg-current opacity-40" /> Event film · 01:00</p>
               <h2 className="mt-4 font-display text-3xl font-extrabold text-dark-text sm:text-4xl text-balance">A motion poster for the work beyond the show.</h2>
-              <p className="mt-4 text-muted-text text-pretty">This one-minute preview turns the exhibition message into a simple story: gather, learn, connect and track what changes. It is a vision of the programme, not a claim that previous Haki events have already happened.</p>
+              <p className="mt-4 text-muted-text text-pretty">This one-minute preview turns the exhibition message into a simple story: gather, learn, connect and track what changes.</p>
               <div className="mt-6 flex items-center gap-3 text-sm font-semibold text-forest-700"><Film className="h-5 w-5 text-gold-500" /> Built from the exhibition story and programme themes</div>
             </div>
           </Reveal>
@@ -192,7 +241,7 @@ export function EventsPage() {
         <div className="mx-auto max-w-3xl text-center">
           <p className="eyebrow-gold"><span className="h-px w-6 bg-current opacity-40" /> What success will look like</p>
           <h2 className="mt-4 font-display text-3xl font-extrabold text-white sm:text-4xl text-balance">People should be able to see progress, not just attendance.</h2>
-          <p className="mt-4 text-ivory/75 text-pretty">Haki Navigator has not completed a previous exhibition yet, so these are the outcomes the programme is designed to track honestly from its first edition.</p>
+          <p className="mt-4 text-ivory/75 text-pretty">These are the outcomes the programme is designed to track honestly from its first edition.</p>
         </div>
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <ImpactCard icon={Users} title="Better connections" text="Relevant introductions between farmers, providers, buyers and partners." />
