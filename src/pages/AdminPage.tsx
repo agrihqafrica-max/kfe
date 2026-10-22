@@ -1,11 +1,12 @@
 import { useEffect, useState, useCallback } from 'react';
 import {
   Calendar, Users, Wheat, Handshake, ArrowLeftRight, Rocket, Save, Plus, Trash2,
-  LogOut, Edit3, X, ChevronDown, Inbox, LayoutDashboard,
+  LogOut, Edit3, X, ChevronDown, Inbox, LayoutDashboard, ImagePlus, XCircle,
 } from 'lucide-react';
 import { useAuth } from '@/lib/useAuth';
 import { navigate } from '@/components/Router';
 import { supabase } from '@/lib/supabase';
+import { uploadEventImage } from '@/lib/uploadImage';
 import { BRAND } from '@/lib/brand';
 
 type Tab = 'overview' | 'events' | 'programmes' | 'livestock' | 'partners' | 'opportunities' | 'youth' | 'submissions';
@@ -244,13 +245,35 @@ function SaveButton({ onClick, busy }: { onClick: () => void; busy?: boolean }) 
 interface EventRow {
   id: string; title: string; date: string; time: string; venue: string;
   county: string; theme: string; status: string; confirmed: boolean; sort_order: number;
+  poster_url: string | null;
 }
+interface GalleryImage { id: string; event_id: string; image_url: string; caption: string; sort_order: number; }
+
 function EventsPanel() {
   const { rows, loading, save, remove } = useTable<EventRow>('events');
   const [editing, setEditing] = useState<EventRow | null>(null);
   const [busy, setBusy] = useState(false);
+  const [gallery, setGallery] = useState<GalleryImage[]>([]);
+  const [galleryLoading, setGalleryLoading] = useState(false);
+  const [galleryCaption, setGalleryCaption] = useState('');
+  const [uploadingPoster, setUploadingPoster] = useState(false);
+  const [uploadingGallery, setUploadingGallery] = useState(false);
 
-  const blank = (): EventRow => ({ id: '', title: '', date: '', time: '', venue: '', county: '', theme: '', status: 'Date announced', confirmed: false, sort_order: rows.length + 1 });
+  const blank = (): EventRow => ({ id: '', title: '', date: '', time: '', venue: '', county: '', theme: '', status: 'Date announced', confirmed: false, sort_order: rows.length + 1, poster_url: null });
+
+  const loadGallery = useCallback(async (eventId: string) => {
+    if (!supabase || !eventId) return;
+    setGalleryLoading(true);
+    const { data } = await supabase.from('event_gallery').select('*').eq('event_id', eventId).order('sort_order', { ascending: true });
+    setGallery((data ?? []) as GalleryImage[]);
+    setGalleryLoading(false);
+  }, []);
+
+  const handleEdit = (row: EventRow) => {
+    setEditing(row);
+    setGallery([]);
+    if (row.id) loadGallery(row.id);
+  };
 
   const handleSave = async () => {
     if (!editing) return;
@@ -260,13 +283,42 @@ function EventsPanel() {
     setEditing(null);
   };
 
+  const handlePosterUpload = async (file: File) => {
+    if (!editing) return;
+    setUploadingPoster(true);
+    const url = await uploadEventImage(file, 'posters');
+    setUploadingPoster(false);
+    if (url) setEditing({ ...editing, poster_url: url });
+  };
+
+  const handleGalleryUpload = async (file: File) => {
+    if (!editing?.id) return;
+    setUploadingGallery(true);
+    const url = await uploadEventImage(file, 'gallery');
+    setUploadingGallery(false);
+    if (!url || !supabase) return;
+    const { data } = await supabase.from('event_gallery').insert({ event_id: editing.id, image_url: url, caption: galleryCaption, sort_order: gallery.length + 1 }).select().single();
+    if (data) {
+      setGallery([...gallery, data as GalleryImage]);
+      setGalleryCaption('');
+    }
+  };
+
+  const removeGalleryImage = async (id: string) => {
+    if (!supabase) return;
+    await supabase.from('event_gallery').delete().eq('id', id);
+    setGallery(gallery.filter((g) => g.id !== id));
+  };
+
   return (
     <div>
-      <PanelHeader title="Events" desc="Manage county exhibition events." onAdd={() => setEditing(blank())} />
+      <PanelHeader title="Events" desc="Manage county exhibition events, posters and galleries." onAdd={() => { setEditing(blank()); setGallery([]); }} />
       {loading ? <p className="text-muted-text">Loading…</p> : (
         <div className="space-y-3">
           {rows.map((r) => (
-            <RowCard key={r.id} title={r.title} subtitle={`${r.county} · ${r.date}`} onEdit={() => setEditing(r)} onDelete={() => remove(r.id)} />
+            <RowCard key={r.id} title={r.title} subtitle={`${r.county} · ${r.date}`} onEdit={() => handleEdit(r)} onDelete={() => remove(r.id)}>
+              {r.poster_url && <img src={r.poster_url} alt={r.title} className="mt-3 h-24 w-auto rounded-lg object-cover" />}
+            </RowCard>
           ))}
           {rows.length === 0 && <p className="text-sm text-muted-text">No events yet. Click "Add new" to create one.</p>}
         </div>
@@ -290,6 +342,52 @@ function EventsPanel() {
               <input type="checkbox" checked={editing.confirmed} onChange={(e) => setEditing({ ...editing, confirmed: e.target.checked })} />
               Confirmed
             </label>
+
+            {/* Poster upload */}
+            <div className="rounded-xl border border-forest-100 bg-forest-50/50 p-4">
+              <p className="mb-2 text-xs font-bold uppercase tracking-wider text-muted-text">Event Poster</p>
+              {editing.poster_url ? (
+                <div className="relative inline-block">
+                  <img src={editing.poster_url} alt="Poster preview" className="max-h-48 rounded-lg object-contain" />
+                  <button onClick={() => setEditing({ ...editing, poster_url: null })} className="absolute -right-2 -top-2 rounded-full bg-red-500 p-1 text-white shadow-lg"><XCircle className="h-4 w-4" /></button>
+                </div>
+              ) : (
+                <label className="flex cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-forest-200 bg-white px-4 py-8 text-center transition-colors hover:border-forest-400">
+                  <ImagePlus className="h-6 w-6 text-forest-400" />
+                  <span className="mt-2 text-sm font-semibold text-forest-600">{uploadingPoster ? 'Uploading…' : 'Click to upload poster'}</span>
+                  <span className="mt-0.5 text-xs text-muted-text">PNG, JPG up to 5MB</span>
+                  <input type="file" accept="image/*" className="hidden" disabled={uploadingPoster || !editing.id} onChange={(e) => { const f = e.target.files?.[0]; if (f) handlePosterUpload(f); }} />
+                </label>
+              )}
+              {!editing.id && <p className="mt-2 text-xs text-gold-700">Save the event first, then upload a poster.</p>}
+            </div>
+
+            {/* Gallery management */}
+            {editing.id && (
+              <div className="rounded-xl border border-forest-100 bg-forest-50/50 p-4">
+                <p className="mb-2 text-xs font-bold uppercase tracking-wider text-muted-text">Event Gallery</p>
+                {galleryLoading ? <p className="text-sm text-muted-text">Loading gallery…</p> : (
+                  <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
+                    {gallery.map((g) => (
+                      <div key={g.id} className="group relative">
+                        <img src={g.image_url} alt={g.caption || 'Gallery image'} className="aspect-square w-full rounded-lg object-cover" />
+                        {g.caption && <p className="mt-1 truncate text-xs text-muted-text">{g.caption}</p>}
+                        <button onClick={() => removeGalleryImage(g.id)} className="absolute right-1 top-1 rounded-full bg-red-500 p-1 text-white opacity-0 transition-opacity group-hover:opacity-100"><XCircle className="h-3.5 w-3.5" /></button>
+                      </div>
+                    ))}
+                    <label className="flex aspect-square cursor-pointer items-center justify-center rounded-lg border-2 border-dashed border-forest-200 bg-white text-center transition-colors hover:border-forest-400">
+                      <div>
+                        <ImagePlus className="mx-auto h-5 w-5 text-forest-400" />
+                        <span className="mt-1 block text-[10px] font-semibold text-forest-600">{uploadingGallery ? 'Uploading…' : 'Add photo'}</span>
+                      </div>
+                      <input type="file" accept="image/*" className="hidden" disabled={uploadingGallery} onChange={(e) => { const f = e.target.files?.[0]; if (f) handleGalleryUpload(f); }} />
+                    </label>
+                  </div>
+                )}
+                <input className={inputClass + ' mt-3'} placeholder="Caption for next uploaded photo (optional)" value={galleryCaption} onChange={(e) => setGalleryCaption(e.target.value)} />
+              </div>
+            )}
+
             <div className="flex justify-end gap-3 pt-2">
               <button onClick={() => setEditing(null)} className="rounded-xl bg-forest-50 px-4 py-2.5 text-sm font-semibold text-forest-700 hover:bg-forest-100">Cancel</button>
               <SaveButton onClick={handleSave} busy={busy} />

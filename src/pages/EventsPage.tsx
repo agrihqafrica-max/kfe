@@ -19,6 +19,10 @@ import { navigate } from '@/components/Router';
 import { CTASection, Reveal, Section } from '@/components/Section';
 import { DynamicForm } from '@/components/DynamicForm';
 import { COUNTY_EVENTS, type CountyEvent } from '@/data/programmes';
+import { supabase } from '@/lib/supabase';
+
+interface DbEvent extends CountyEvent { id: string; poster_url: string | null; }
+interface GalleryImage { id: string; image_url: string; caption: string; }
 
 const EVENT_IMAGES = {
   livestock: 'https://images.pexels.com/photos/33706301/pexels-photo-33706301.jpeg?auto=compress&cs=tinysrgb&h=900&w=1400',
@@ -64,11 +68,34 @@ const MOTION_SCENES = [
 ];
 
 export function EventsPage() {
+  const [dbEvents, setDbEvents] = useState<DbEvent[]>([]);
+  const [galleries, setGalleries] = useState<Record<string, GalleryImage[]>>({});
+  const [useDb, setUseDb] = useState(false);
+
+  useEffect(() => {
+    if (!supabase) return;
+    supabase.from('events').select('*').order('sort_order', { ascending: true }).then(async ({ data }) => {
+      if (data && data.length > 0) {
+        const events = data as DbEvent[];
+        setDbEvents(events);
+        setUseDb(true);
+        const galleryMap: Record<string, GalleryImage[]> = {};
+        await Promise.all(events.map(async (e) => {
+          const { data: g } = await supabase.from('event_gallery').select('id, image_url, caption').eq('event_id', e.id).order('sort_order', { ascending: true });
+          if (g && g.length > 0) galleryMap[e.id] = g as GalleryImage[];
+        }));
+        setGalleries(galleryMap);
+      }
+    });
+  }, []);
+
+  const allEvents: CountyEvent[] = useDb ? dbEvents : COUNTY_EVENTS;
   const chronologicalEvents = useMemo(
-    () => [...COUNTY_EVENTS].sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime()),
-    [],
+    () => [...allEvents].sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime()),
+    [allEvents],
   );
   const nextEvent = chronologicalEvents[0];
+  const nextEventPoster = useDb ? (dbEvents.find((e) => e.title === nextEvent.title)?.poster_url) : null;
   const [isPlaying, setIsPlaying] = useState(true);
   const [elapsed, setElapsed] = useState(0);
   const sceneIndex = Math.min(MOTION_SCENES.length - 1, Math.floor(elapsed / 15));
@@ -121,8 +148,8 @@ export function EventsPage() {
               {/* Poster image — clean, no overlay */}
               <div className="bg-forest-50">
                 <img
-                  src="/images/exhibitions.png"
-                  alt="Embu Agricultural and Livestock Exhibition poster"
+                  src={nextEventPoster || '/images/exhibitions.png'}
+                  alt={`${nextEvent.title} poster`}
                   className="block max-h-[560px] w-full object-contain"
                 />
               </div>
@@ -260,7 +287,11 @@ export function EventsPage() {
         <div className="relative mx-auto mt-12 max-w-5xl">
           <div className="absolute bottom-8 left-5 top-8 w-px bg-forest-200 sm:left-1/2" />
           <div className="space-y-8">
-            {chronologicalEvents.map((event, index) => <TimelineEvent key={event.title} event={event} index={index} />)}
+            {chronologicalEvents.map((event, index) => {
+              const eventId = useDb ? (dbEvents.find((e) => e.title === event.title)?.id) : null;
+              const eventGallery = eventId ? galleries[eventId] ?? [] : [];
+              return <TimelineEvent key={event.title} event={event} index={index} gallery={eventGallery} />;
+            })}
           </div>
         </div>
       </Section>
@@ -291,7 +322,8 @@ function ImpactCard({ icon: Icon, title, text }: { icon: typeof Users; title: st
   return <div className="rounded-2xl border border-white/10 bg-white/5 p-5"><Icon className="h-5 w-5 text-gold-300" /><h3 className="mt-4 font-display text-base font-bold text-white">{title}</h3><p className="mt-2 text-sm leading-relaxed text-ivory/70">{text}</p></div>;
 }
 
-function TimelineEvent({ event, index }: { event: CountyEvent; index: number }) {
+function TimelineEvent({ event, index, gallery }: { event: CountyEvent; index: number; gallery: GalleryImage[] }) {
   const isLeft = index % 2 === 0;
-  return <Reveal delay={index * 100}><div className={`relative flex items-start gap-5 sm:grid sm:grid-cols-2 sm:gap-12 ${isLeft ? '' : 'sm:text-right'}`}><div className={isLeft ? 'sm:pr-12' : 'sm:order-2 sm:pl-12'}><div className="rounded-2xl border border-forest-100 bg-white p-5 shadow-sm sm:p-6"><div className={`flex items-center gap-3 ${isLeft ? '' : 'sm:justify-end'}`}><span className="rounded-full bg-forest-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-forest-700">{event.county}</span><span className="text-xs font-semibold text-gold-700">{event.status}</span></div><h3 className="mt-4 font-display text-xl font-extrabold text-dark-text">{event.title}</h3><p className="mt-2 text-sm text-muted-text">{event.date} · {event.venue}</p><p className="mt-4 flex items-center gap-2 text-xs font-semibold text-forest-600 sm:justify-start"><Check className="h-3.5 w-3.5" /> 180-day follow-up cycle</p></div></div><div className={`absolute left-2.5 top-6 z-10 h-5 w-5 rounded-full border-4 border-ivory bg-gold-300 sm:left-auto sm:right-[-10px] ${isLeft ? '' : 'sm:left-[-10px] sm:right-auto'}`} /></div></Reveal>;
+  const [lightbox, setLightbox] = useState<string | null>(null);
+  return <Reveal delay={index * 100}><div className={`relative flex items-start gap-5 sm:grid sm:grid-cols-2 sm:gap-12 ${isLeft ? '' : 'sm:text-right'}`}><div className={isLeft ? 'sm:pr-12' : 'sm:order-2 sm:pl-12'}><div className="rounded-2xl border border-forest-100 bg-white p-5 shadow-sm sm:p-6"><div className={`flex items-center gap-3 ${isLeft ? '' : 'sm:justify-end'}`}><span className="rounded-full bg-forest-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-forest-700">{event.county}</span><span className="text-xs font-semibold text-gold-700">{event.status}</span></div><h3 className="mt-4 font-display text-xl font-extrabold text-dark-text">{event.title}</h3><p className="mt-2 text-sm text-muted-text">{event.date} · {event.venue}</p><p className="mt-4 flex items-center gap-2 text-xs font-semibold text-forest-600 sm:justify-start"><Check className="h-3.5 w-3.5" /> 180-day follow-up cycle</p>{gallery.length > 0 && <div className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-4">{gallery.slice(0, 8).map((g) => <button key={g.id} onClick={() => setLightbox(g.image_url)} className="overflow-hidden rounded-lg"><img src={g.image_url} alt={g.caption || ''} className="aspect-square w-full object-cover transition-transform hover:scale-105" /></button>)}</div>}</div></div><div className={`absolute left-2.5 top-6 z-10 h-5 w-5 rounded-full border-4 border-ivory bg-gold-300 sm:left-auto sm:right-[-10px] ${isLeft ? '' : 'sm:left-[-10px] sm:right-auto'}`} /></div>{lightbox && <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4" onClick={() => setLightbox(null)}><img src={lightbox} alt="" className="max-h-[85vh] max-w-full rounded-xl" /></div>}</Reveal>;
 }
