@@ -74,7 +74,7 @@ export function Header() {
                   className="relative"
                   onMouseEnter={() => {
                     if (closeTimeout.current) window.clearTimeout(closeTimeout.current);
-                    if (link.children) setOpenDropdown(link.path);
+                    setOpenDropdown(link.children ? link.path : null);
                   }}
                   onMouseLeave={() => {
                     if (link.children) closeTimeout.current = window.setTimeout(() => setOpenDropdown(null), 150);
