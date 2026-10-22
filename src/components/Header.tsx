@@ -100,7 +100,7 @@ export function Header() {
               ))}
             </nav>
 
-            <button onClick={() => navigate('/get-involved')} className="hidden shrink-0 rounded-lg bg-gold-300 px-4 py-2.5 text-sm font-bold text-forest-800 shadow-sm transition-all hover:bg-gold-200 hover:shadow-md xl:block">
+            <button onClick={() => navigate('/get-involved', { openRegistration: false })} className="hidden shrink-0 rounded-lg bg-gold-300 px-4 py-2.5 text-sm font-bold text-forest-800 shadow-sm transition-all hover:bg-gold-200 hover:shadow-md xl:block">
               Get Involved
             </button>
             <button className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg xl:hidden ${scrolled ? 'text-forest-700 hover:bg-forest-50' : 'text-white hover:bg-white/10'}`} onClick={() => setMobileOpen((v) => !v)} aria-label={mobileOpen ? 'Close menu' : 'Open menu'} aria-expanded={mobileOpen}>
@@ -127,7 +127,7 @@ export function Header() {
               {link.children && <div className="ml-3 mt-1 border-l border-forest-100 pl-3">{link.children.map((child) => <Link key={child.path} to={child.path} className="block rounded-lg px-3 py-2 text-[13px] font-medium text-muted-text hover:bg-forest-50/60 hover:text-forest-700">{child.label}</Link>)}</div>}
             </div>
           ))}
-          <button onClick={() => { setMobileOpen(false); navigate('/get-involved'); }} className="btn-gold mt-4 w-full">Get Involved</button>
+          <button onClick={() => { setMobileOpen(false); navigate('/get-involved', { openRegistration: false }); }} className="btn-gold mt-4 w-full">Get Involved</button>
         </nav>
       </div>
     </>

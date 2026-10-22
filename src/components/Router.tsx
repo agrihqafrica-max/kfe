@@ -17,9 +17,9 @@ function notify() {
   listeners.forEach((fn) => fn(state));
 }
 
-export function navigate(to: string, opts: { replace?: boolean } = {}) {
+export function navigate(to: string, opts: { replace?: boolean; openRegistration?: boolean } = {}) {
   const normalized = normalizePath(to);
-  if (normalized === '/get-involved') {
+  if (normalized === '/get-involved' && opts.openRegistration !== false) {
     window.dispatchEvent(new CustomEvent('open-registration-panel', { detail: 'farmer-registration' }));
     return;
   }
