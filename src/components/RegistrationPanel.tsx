@@ -1,9 +1,20 @@
 import { useEffect, useState } from 'react';
-import { X } from 'lucide-react';
+import { X, ArrowRight, Sparkles } from 'lucide-react';
 import { DynamicForm } from '@/components/DynamicForm';
 import type { FormSlug } from '@/data/forms';
+import { FORM_CONFIGS } from '@/data/forms';
 
 const PANEL_EVENT = 'open-registration-panel';
+
+const FORM_OPTIONS: { slug: FormSlug; label: string }[] = [
+  { slug: 'farmer-registration', label: 'Farmer' },
+  { slug: 'youth-application', label: 'Youth' },
+  { slug: 'solution-submission', label: 'Solution' },
+  { slug: 'opportunity-listing', label: 'Opportunity' },
+  { slug: 'exhibitor-registration', label: 'Exhibitor' },
+  { slug: 'partner-enquiry', label: 'Partner' },
+  { slug: 'general-contact', label: 'General' },
+];
 
 export function openRegistrationPanel(slug: FormSlug = 'farmer-registration') {
   window.dispatchEvent(new CustomEvent<FormSlug>(PANEL_EVENT, { detail: slug }));
@@ -40,37 +51,89 @@ export function RegistrationPanel() {
 
   if (!slug) return null;
 
+  const config = FORM_CONFIGS[slug];
+
   return (
-    <div className="fixed inset-0 z-[70] flex items-end justify-center" role="presentation">
+    <div className="fixed inset-0 z-[70] flex items-center justify-center p-0 sm:p-4" role="presentation">
       <button
         type="button"
-        className="absolute inset-0 bg-forest-900/60 backdrop-blur-sm"
+        className="absolute inset-0 bg-forest-950/70 backdrop-blur-sm animate-fade-in"
         onClick={() => setSlug(null)}
         aria-label="Close registration panel"
       />
+
       <section
         role="dialog"
         aria-modal="true"
         aria-label="Registration form"
-        className="relative max-h-[92vh] w-full overflow-y-auto rounded-t-3xl border-t border-forest-200 bg-ivory shadow-2xl animate-slide-in"
+        className="relative flex max-h-[100vh] w-full max-w-4xl flex-col overflow-hidden rounded-none border-forest-200 bg-ivory shadow-2xl animate-scale-in sm:max-h-[90vh] sm:rounded-3xl sm:border"
       >
-        <div className="mx-auto max-w-5xl px-5 pb-8 pt-5 sm:px-8 sm:pt-6">
-          <div className="mb-5 flex items-start justify-between gap-5 border-b border-forest-100 pb-4">
-            <div>
-              <p className="eyebrow">Take part</p>
-              <h2 className="mt-1 font-display text-2xl font-extrabold text-dark-text sm:text-3xl">Start your registration</h2>
-              <p className="mt-1 text-sm text-muted-text">Complete the form without leaving this page.</p>
-            </div>
+        {/* Header bar */}
+        <div className="flex items-center justify-between gap-4 border-b border-forest-100 bg-gradient-to-r from-forest-700 to-forest-600 px-5 py-4 sm:px-7 sm:py-5">
+          <div className="min-w-0">
+            <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-gold-300">
+              <Sparkles className="h-3 w-3" /> Take part
+            </p>
+            <h2 className="mt-1 truncate font-display text-lg font-extrabold text-white sm:text-xl">
+              {config.title}
+            </h2>
+          </div>
+          <button
+            type="button"
+            onClick={() => setSlug(null)}
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
+            aria-label="Close registration panel"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+
+        {/* Form type selector */}
+        <div className="flex gap-1 overflow-x-auto border-b border-forest-100 bg-white px-3 py-2.5 sm:px-5">
+          {FORM_OPTIONS.map((option) => {
+            const active = option.slug === slug;
+            return (
+              <button
+                key={option.slug}
+                type="button"
+                onClick={() => setSlug(option.slug)}
+                className={`shrink-0 rounded-lg px-3.5 py-1.5 text-xs font-bold transition-all ${
+                  active
+                    ? 'bg-forest-600 text-white shadow-sm'
+                    : 'text-muted-text hover:bg-forest-50 hover:text-forest-700'
+                }`}
+              >
+                {option.label}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Form body */}
+        <div className="min-h-0 flex-1 overflow-y-auto">
+          <div className="mx-auto max-w-3xl px-5 py-6 sm:px-8 sm:py-7">
+            <p className="mb-5 text-sm leading-relaxed text-muted-text">{config.subtitle}</p>
+            <DynamicForm key={slug} slug={slug} compact />
+          </div>
+        </div>
+
+        {/* Footer */}
+        <div className="border-t border-forest-100 bg-forest-50/60 px-5 py-3 text-center sm:px-8">
+          <p className="text-xs text-muted-text">
+            Prefer the full page?{' '}
             <button
               type="button"
-              onClick={() => setSlug(null)}
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-forest-100 text-forest-700 transition-colors hover:bg-forest-50"
-              aria-label="Close registration panel"
+              onClick={() => {
+                setSlug(null);
+                window.dispatchEvent(new PopStateEvent('popstate'));
+                window.history.pushState({}, '', '/get-involved');
+                window.dispatchEvent(new PopStateEvent('popstate'));
+              }}
+              className="font-semibold text-forest-700 underline decoration-gold-400 underline-offset-2 hover:text-forest-800"
             >
-              <X className="h-5 w-5" />
+              Open the Get Involved page <ArrowRight className="inline h-3 w-3" />
             </button>
-          </div>
-          <DynamicForm key={slug} slug={slug} />
+          </p>
         </div>
       </section>
     </div>

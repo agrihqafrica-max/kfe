@@ -19,7 +19,7 @@ function notify() {
 
 export function navigate(to: string, opts: { replace?: boolean; openRegistration?: boolean } = {}) {
   const normalized = normalizePath(to);
-  if (normalized === '/get-involved' && opts.openRegistration !== false) {
+  if (normalized === '/get-involved' && opts.openRegistration === true) {
     window.dispatchEvent(new CustomEvent('open-registration-panel', { detail: 'farmer-registration' }));
     return;
   }

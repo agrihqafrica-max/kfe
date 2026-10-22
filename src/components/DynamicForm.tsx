@@ -38,7 +38,7 @@ function validateField(field: FormField, value: string | boolean): string | null
 
   if (field.type === 'tel') {
     const digits = text.replace(/\D/g, '');
-    if (!/^[+]?[[\d\s().-]+$/.test(text) || digits.length < 7 || digits.length > 15) {
+    if (!/^[+]?[\d\s().-]+$/.test(text) || digits.length < 7 || digits.length > 15) {
       return 'Please enter a valid phone number.';
     }
   }

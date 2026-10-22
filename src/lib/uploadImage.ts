@@ -1,11 +1,19 @@
 import { supabase } from '@/lib/supabase';
 
-/**
- * Uploads an image file to the event-images storage bucket.
- * Returns the public URL of the uploaded file, or null on failure.
- */
+const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+const MAX_FILE_SIZE = 5 * 1024 * 1024;
+
+export class UploadError extends Error {}
+
 export async function uploadEventImage(file: File, folder: string): Promise<string | null> {
   if (!supabase) return null;
+
+  if (!ALLOWED_TYPES.includes(file.type)) {
+    throw new UploadError('Please upload a JPEG, PNG, WebP or GIF image.');
+  }
+  if (file.size > MAX_FILE_SIZE) {
+    throw new UploadError('Image must be 5 MB or smaller.');
+  }
 
   const ext = file.name.split('.').pop()?.toLowerCase() ?? 'jpg';
   const fileName = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;

@@ -4,7 +4,7 @@ import { Facebook, Instagram, Linkedin, Music2, Twitter, Youtube } from 'lucide-
 export const BRAND = {
   name: 'Kenyan Farmers & Exhibition',
   shortName: 'Kenyan Farmers & Exhibition',
-  email: 'info@kenyanfarmersexhibition.org',
+  email: 'info@kfexhibitions.co.ke',
   phone: '0700000000',
   whatsappUrl: 'https://wa.me/254700000000',
   location: 'Embu Town, Embu County, Kenya',

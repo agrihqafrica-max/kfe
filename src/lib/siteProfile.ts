@@ -33,7 +33,7 @@ export const DEFAULT_PROFILE: SiteProfile = {
   about: 'Kenyan Farmers & Exhibition connects farmers, exhibitors, young entrepreneurs, buyers, experts and institutions around practical agricultural and livestock opportunities.',
   vision: 'A thriving agricultural sector where every farmer can access knowledge, opportunity, markets and practical support to grow.',
   mission: 'To convene useful exhibitions, connect the agricultural ecosystem and follow progress beyond the event day.',
-  email: 'info@kenyanfarmersexhibition.org',
+  email: 'info@kfexhibitions.co.ke',
   phone: '0700000000',
   location: 'Embu Town, Embu County, Kenya',
   whatsapp_url: 'https://wa.me/254700000000',
