@@ -21,7 +21,7 @@ import { DynamicForm } from '@/components/DynamicForm';
 import { COUNTY_EVENTS, type CountyEvent } from '@/data/programmes';
 
 const EVENT_IMAGES = {
-  livestock: 'https://images.pexels.com/photos/28310859/pexels-photo-28310859.jpeg?auto=compress&cs=tinysrgb&h=900&w=1400',
+  livestock: 'https://images.pexels.com/photos/33706301/pexels-photo-33706301.jpeg?auto=compress&cs=tinysrgb&h=900&w=1400',
   farmers: 'https://images.pexels.com/photos/15835801/pexels-photo-15835801.jpeg?auto=compress&cs=tinysrgb&h=900&w=1400',
   dairy: 'https://images.pexels.com/photos/15835848/pexels-photo-15835848.jpeg?auto=compress&cs=tinysrgb&h=900&w=1400',
 };
