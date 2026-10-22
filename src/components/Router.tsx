@@ -19,6 +19,10 @@ function notify() {
 
 export function navigate(to: string, opts: { replace?: boolean } = {}) {
   const normalized = normalizePath(to);
+  if (normalized === '/get-involved') {
+    window.dispatchEvent(new CustomEvent('open-registration-panel', { detail: 'farmer-registration' }));
+    return;
+  }
   if (normalized === currentPath) {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     return;

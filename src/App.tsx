@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect } from 'react';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { ScrollToTop } from '@/components/ScrollToTop';
+import { RegistrationPanel } from '@/components/RegistrationPanel';
 import { useRoute } from '@/components/Router';
 import { HomePage } from '@/pages/HomePage';
 import { BRAND } from '@/lib/brand';
@@ -60,6 +61,7 @@ function App() {
       </main>
       <Footer />
       <ScrollToTop />
+      <RegistrationPanel />
     </div>
   );
 }
