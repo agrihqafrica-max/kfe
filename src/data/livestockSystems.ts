@@ -141,7 +141,7 @@ export const LIVESTOCK_SYSTEMS: LivestockSystem[] = [
     name: 'Pigs',
     shortName: 'Pigs',
     icon: Drumstick,
-    image: 'https://images.pexels.com/photos/13347782/pexels-photo-13347782.jpeg?auto=compress&cs=tinysrgb&h=800&w=1200',
+    image: '/images/pigs.webp',
     tagline: 'Pig production, cost management and growing market demand.',
     overview:
       'Pig production is a growing enterprise in Kenya, driven by rising demand for pork. Success depends on breed choice, feeding, health, reproduction and access to reliable buyers and processors.',
