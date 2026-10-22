@@ -5,6 +5,7 @@ import { ScrollToTop } from '@/components/ScrollToTop';
 import { RegistrationPanel } from '@/components/RegistrationPanel';
 import { useRoute } from '@/components/Router';
 import { HomePage } from '@/pages/HomePage';
+import { AboutPage } from '@/pages/AboutPage';
 import { BRAND } from '@/lib/brand';
 
 const ProgrammesIndexPage = lazy(() => import('@/pages/ProgrammesIndexPage').then((m) => ({ default: m.ProgrammesIndexPage })));
@@ -31,6 +32,8 @@ function PageLoader() {
 
 function renderPage(path: string) {
   if (path === '/') return <HomePage />;
+
+  if (path === '/about') return <AboutPage />;
 
   if (path === '/programmes') return <ProgrammesIndexPage />;
   if (path.startsWith('/programmes/')) return <ProgrammePage slug={path.split('/')[2]} />;
@@ -73,6 +76,7 @@ function App() {
 function pageTitle(path: string): string {
   const map: Record<string, string> = {
     '/': `${BRAND.name} | Beyond the Exhibition. Into Real Livestock Progress.`,
+    '/about': `About KFE | ${BRAND.name}`,
     '/programmes': `Five Programmes | ${BRAND.name}`,
     '/livestock-systems': `Livestock Systems | ${BRAND.name}`,
     '/youth-enterprise': `Youth Livestock Enterprise Launchpad | ${BRAND.name}`,

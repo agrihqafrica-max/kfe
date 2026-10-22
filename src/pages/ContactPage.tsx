@@ -1,8 +1,11 @@
 import { Mail, Phone, MapPin, Clock } from 'lucide-react';
 import { PageHero, Section, Reveal } from '@/components/Section';
 import { DynamicForm } from '@/components/DynamicForm';
+import { useSiteProfile } from '@/lib/siteProfile';
 
 export function ContactPage() {
+  const profile = useSiteProfile();
+
   return (
     <>
       <PageHero
@@ -25,9 +28,9 @@ export function ContactPage() {
               </p>
 
               <div className="mt-8 space-y-5">
-                <ContactItem icon={MapPin} label="Location" value="Embu Town, Embu County, Kenya" />
-                <ContactItem icon={Mail} label="Email" value="info@kenyanfarmersexhibition.org" href="mailto:info@kenyanfarmersexhibition.org" />
-                <ContactItem icon={Phone} label="Phone" value="+254 700 000 000" />
+                <ContactItem icon={MapPin} label="Location" value={profile.location} />
+                <ContactItem icon={Mail} label="Email" value={profile.email} href={`mailto:${profile.email}`} />
+                <ContactItem icon={Phone} label="Phone" value={profile.phone} href={`tel:${profile.phone}`} />
                 <ContactItem icon={Clock} label="Programme office hours" value="Monday – Friday, 9:00 AM – 5:00 PM EAT" />
               </div>
 

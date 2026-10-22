@@ -8,11 +8,13 @@ import { navigate } from '@/components/Router';
 import { supabase } from '@/lib/supabase';
 import { uploadEventImage } from '@/lib/uploadImage';
 import { BRAND } from '@/lib/brand';
+import { DEFAULT_PROFILE, type SiteProfile } from '@/lib/siteProfile';
 
-type Tab = 'overview' | 'events' | 'programmes' | 'livestock' | 'partners' | 'opportunities' | 'youth' | 'submissions';
+type Tab = 'overview' | 'profile' | 'events' | 'programmes' | 'livestock' | 'partners' | 'opportunities' | 'youth' | 'submissions';
 
 const TABS: { id: Tab; label: string; icon: typeof Calendar }[] = [
   { id: 'overview', label: 'Overview', icon: LayoutDashboard },
+  { id: 'profile', label: 'KFE Profile', icon: ImagePlus },
   { id: 'events', label: 'Events', icon: Calendar },
   { id: 'programmes', label: 'Programmes', icon: Rocket },
   { id: 'livestock', label: 'Livestock Systems', icon: Wheat },
@@ -82,6 +84,7 @@ export function AdminPage() {
         {/* Main content */}
         <div className="min-w-0 flex-1">
           {tab === 'overview' && <OverviewPanel onNavigate={setTab} />}
+          {tab === 'profile' && <ProfilePanel />}
           {tab === 'events' && <EventsPanel />}
           {tab === 'programmes' && <ProgrammesPanel />}
           {tab === 'livestock' && <LivestockPanel />}
@@ -132,6 +135,83 @@ function OverviewPanel({ onNavigate }: { onNavigate: (t: Tab) => void }) {
             <p className="mt-1 text-sm font-semibold text-muted-text">{c.label}</p>
           </button>
         ))}
+      </div>
+    </div>
+  );
+}
+
+// ── KFE Profile ──
+function ProfilePanel() {
+  const [profile, setProfile] = useState<SiteProfile>(DEFAULT_PROFILE);
+  const [loading, setLoading] = useState(true);
+  const [busy, setBusy] = useState(false);
+  const [uploadingLogo, setUploadingLogo] = useState(false);
+
+  useEffect(() => {
+    if (!supabase) return;
+    supabase.from('site_profile').select('*').limit(1).maybeSingle().then(({ data }) => {
+      if (data) setProfile(data as SiteProfile);
+      setLoading(false);
+    });
+  }, []);
+
+  const update = (field: keyof SiteProfile, value: string | null) => setProfile((current) => ({ ...current, [field]: value }));
+
+  const saveProfile = async () => {
+    if (!supabase) return;
+    setBusy(true);
+    const { id, updated_at, ...values } = profile;
+    await supabase.from('site_profile').update({ ...values, updated_at: new Date().toISOString() }).eq('id', id);
+    setBusy(false);
+  };
+
+  const uploadLogo = async (file: File) => {
+    setUploadingLogo(true);
+    const url = await uploadEventImage(file, 'profile');
+    setUploadingLogo(false);
+    if (url) update('logo_url', url);
+  };
+
+  if (loading) return <p className="text-sm text-muted-text">Loading profile…</p>;
+
+  return (
+    <div>
+      <PanelHeader title="KFE Profile" desc="Manage the organisation profile, contact details, logo and social media links shown across the site." />
+      <div className="rounded-2xl border border-forest-100 bg-white p-6 shadow-sm sm:p-8">
+        <div className="grid gap-5 sm:grid-cols-2">
+          <Field label="Organisation name"><input className={inputClass} value={profile.name} onChange={(e) => update('name', e.target.value)} /></Field>
+          <Field label="Short name"><input className={inputClass} value={profile.short_name} onChange={(e) => update('short_name', e.target.value)} /></Field>
+          <div className="sm:col-span-2"><Field label="Tagline"><input className={inputClass} value={profile.tagline} onChange={(e) => update('tagline', e.target.value)} /></Field></div>
+          <div className="sm:col-span-2"><Field label="About KFE"><textarea className={textareaClass} value={profile.about} onChange={(e) => update('about', e.target.value)} /></Field></div>
+          <Field label="Vision"><textarea className={textareaClass} value={profile.vision} onChange={(e) => update('vision', e.target.value)} /></Field>
+          <Field label="Mission"><textarea className={textareaClass} value={profile.mission} onChange={(e) => update('mission', e.target.value)} /></Field>
+          <Field label="Email"><input type="email" className={inputClass} value={profile.email} onChange={(e) => update('email', e.target.value)} /></Field>
+          <Field label="Phone"><input className={inputClass} value={profile.phone} onChange={(e) => update('phone', e.target.value)} /></Field>
+          <Field label="Location"><input className={inputClass} value={profile.location} onChange={(e) => update('location', e.target.value)} /></Field>
+          <Field label="WhatsApp link"><input className={inputClass} value={profile.whatsapp_url} onChange={(e) => update('whatsapp_url', e.target.value)} /></Field>
+        </div>
+
+        <div className="mt-7 rounded-xl border border-forest-100 bg-forest-50/50 p-4">
+          <p className="mb-3 text-xs font-bold uppercase tracking-wider text-muted-text">Logo</p>
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+            <img src={profile.logo_url} alt="KFE logo preview" className="h-28 w-28 rounded-xl object-contain mix-blend-multiply" />
+            <div className="flex-1"><label className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-forest-700 px-4 py-2 text-sm font-bold text-white hover:bg-forest-600"><ImagePlus className="h-4 w-4" /> {uploadingLogo ? 'Uploading…' : 'Upload new logo'}<input type="file" accept="image/*" className="hidden" disabled={uploadingLogo} onChange={(e) => { const file = e.target.files?.[0]; if (file) uploadLogo(file); }} /></label><p className="mt-2 text-xs text-muted-text">The white background is blended away in the header and footer.</p></div>
+          </div>
+        </div>
+
+        <div className="mt-7">
+          <p className="mb-3 text-xs font-bold uppercase tracking-wider text-muted-text">Social media links</p>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Field label="Facebook"><input className={inputClass} placeholder="Paste Facebook URL" value={profile.facebook_url ?? ''} onChange={(e) => update('facebook_url', e.target.value || null)} /></Field>
+            <Field label="Instagram"><input className={inputClass} placeholder="Paste Instagram URL" value={profile.instagram_url ?? ''} onChange={(e) => update('instagram_url', e.target.value || null)} /></Field>
+            <Field label="LinkedIn"><input className={inputClass} placeholder="Paste LinkedIn URL" value={profile.linkedin_url ?? ''} onChange={(e) => update('linkedin_url', e.target.value || null)} /></Field>
+            <Field label="X"><input className={inputClass} placeholder="Paste X URL" value={profile.x_url ?? ''} onChange={(e) => update('x_url', e.target.value || null)} /></Field>
+            <Field label="YouTube"><input className={inputClass} placeholder="Paste YouTube URL" value={profile.youtube_url ?? ''} onChange={(e) => update('youtube_url', e.target.value || null)} /></Field>
+            <Field label="TikTok"><input className={inputClass} placeholder="Paste TikTok URL" value={profile.tiktok_url ?? ''} onChange={(e) => update('tiktok_url', e.target.value || null)} /></Field>
+          </div>
+        </div>
+
+        <div className="mt-7 flex justify-end"><SaveButton onClick={saveProfile} busy={busy} /></div>
       </div>
     </div>
   );

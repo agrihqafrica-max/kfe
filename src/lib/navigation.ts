@@ -6,6 +6,7 @@ export interface NavLink {
 
 export const NAV_LINKS: NavLink[] = [
   { label: 'Home', path: '/' },
+  { label: 'About KFE', path: '/about' },
   {
     label: 'Five Programmes',
     path: '/programmes',

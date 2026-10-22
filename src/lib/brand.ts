@@ -5,10 +5,10 @@ export const BRAND = {
   name: 'Kenyan Farmers & Exhibition',
   shortName: 'Kenyan Farmers & Exhibition',
   email: 'info@kenyanfarmersexhibition.org',
-  phone: '+254 700 000 000',
+  phone: '0700000000',
   whatsappUrl: 'https://wa.me/254700000000',
   location: 'Embu Town, Embu County, Kenya',
-  logoPath: '/favicon.svg',
+  logoPath: '/images/KFE_logo.jpeg',
   schedule: {
     editions: 'July and December',
     headline: 'Two Major Editions Every Year. Six Months of Follow-Up.',

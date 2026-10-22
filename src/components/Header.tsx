@@ -4,10 +4,12 @@ import { Link, useRoute, navigate } from '@/components/Router';
 import { Logo } from '@/components/Logo';
 import { ExhibitionHologram } from '@/components/ExhibitionHologram';
 import { NAV_LINKS } from '@/lib/navigation';
-import { BRAND, SOCIAL_PROFILES } from '@/lib/brand';
+import { getSocialProfiles, useSiteProfile } from '@/lib/siteProfile';
 import { useScrolled } from '@/lib/useScrolled';
 
 export function Header() {
+  const profile = useSiteProfile();
+  const socialProfiles = getSocialProfiles(profile);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const route = useRoute();
@@ -34,19 +36,19 @@ export function Header() {
         <div className="border-b border-white/10 bg-forest-800 text-ivory/75">
           <div className="container-content flex min-h-10 items-center justify-between gap-4 py-2 text-[11px] sm:text-xs">
             <div className="flex min-w-0 items-center gap-3">
-              <a href={`mailto:${BRAND.email}`} className="inline-flex items-center gap-1.5 whitespace-nowrap transition-colors hover:text-gold-300">
+              <a href={`mailto:${profile.email}`} className="inline-flex items-center gap-1.5 whitespace-nowrap transition-colors hover:text-gold-300">
                 <Mail className="h-3.5 w-3.5 text-gold-300" />
-                <span className="hidden sm:inline">{BRAND.email}</span>
+                <span className="hidden sm:inline">{profile.email}</span>
                 <span className="sm:hidden">Email</span>
               </a>
-              <a href={BRAND.whatsappUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 whitespace-nowrap transition-colors hover:text-gold-300">
+              <a href={profile.whatsapp_url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 whitespace-nowrap transition-colors hover:text-gold-300">
                 <MessageCircle className="h-3.5 w-3.5 text-gold-300" />
-                <span>{BRAND.phone}</span>
+                <span>{profile.phone}</span>
               </a>
             </div>
             <ExhibitionHologram />
             <div className="flex shrink-0 items-center gap-1" aria-label="Social media">
-              {SOCIAL_PROFILES.map(({ label, icon: Icon, url }) => url ? (
+              {socialProfiles.map(({ label, icon: Icon, url }) => url ? (
                 <a key={label} href={url} target="_blank" rel="noreferrer" aria-label={label} className="flex h-6 w-6 items-center justify-center rounded text-ivory/70 transition-colors hover:bg-white/10 hover:text-gold-300 focus-visible:ring-2 focus-visible:ring-gold-300">
                   <Icon className="h-3.5 w-3.5" />
                 </a>
@@ -117,8 +119,8 @@ export function Header() {
           <button className="flex h-10 w-10 items-center justify-center rounded-lg text-forest-700 hover:bg-forest-50" onClick={() => setMobileOpen(false)} aria-label="Close menu"><X className="h-6 w-6" /></button>
         </div>
         <div className="border-b border-forest-100/60 px-5 py-3 text-xs text-muted-text">
-          <a href={`mailto:${BRAND.email}`} className="mr-3 inline-flex items-center gap-1.5"><Mail className="h-3.5 w-3.5 text-forest-600" /> {BRAND.email}</a>
-          <a href={BRAND.whatsappUrl} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1.5"><MessageCircle className="h-3.5 w-3.5 text-forest-600" /> {BRAND.phone}</a>
+          <a href={`mailto:${profile.email}`} className="mr-3 inline-flex items-center gap-1.5"><Mail className="h-3.5 w-3.5 text-forest-600" /> {profile.email}</a>
+          <a href={profile.whatsapp_url} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1.5"><MessageCircle className="h-3.5 w-3.5 text-forest-600" /> {profile.phone}</a>
         </div>
         <nav className="px-4 py-4" aria-label="Mobile">
           {NAV_LINKS.map((link) => (
