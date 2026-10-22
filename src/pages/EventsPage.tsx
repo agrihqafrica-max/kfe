@@ -16,7 +16,7 @@ import {
   Wheat,
 } from 'lucide-react';
 import { navigate } from '@/components/Router';
-import { CTASection, PageHero, Reveal, Section } from '@/components/Section';
+import { CTASection, Reveal, Section } from '@/components/Section';
 import { DynamicForm } from '@/components/DynamicForm';
 import { COUNTY_EVENTS, type CountyEvent } from '@/data/programmes';
 
@@ -84,46 +84,40 @@ export function EventsPage() {
 
   return (
     <>
-      <PageHero
-        eyebrow="Events & County Programmes"
-        title="A one-day exhibition designed for 180 days of progress."
-        description="Haki Navigator brings the practical energy of Kenya’s agricultural exhibitions into a structured county programme: livestock demonstrations, farmer knowledge, youth enterprise, value-chain connections and measured follow-up."
-        image={EVENT_IMAGES.livestock}
-      />
-
-      <Section className="bg-forest-900 text-ivory">
-        <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
+      <section className="relative overflow-hidden bg-forest-900 text-ivory">
+        <div className="container-content grid gap-8 py-10 lg:grid-cols-[1fr_0.82fr] lg:items-center lg:gap-14 lg:py-14">
           <Reveal>
-            <div>
-              <p className="eyebrow-gold"><span className="h-px w-6 bg-current opacity-40" /> Next on the county calendar</p>
-              <h2 className="mt-4 font-display text-3xl font-extrabold text-white sm:text-5xl text-balance">{nextEvent.title}</h2>
-              <p className="mt-5 max-w-xl text-lg leading-relaxed text-ivory/75">The next edition starts with a real county context and ends with clear next steps for farmers, exhibitors, buyers and partners.</p>
-              <div className="mt-7 grid gap-3 sm:grid-cols-3">
+            <div className="max-w-2xl">
+              <p className="eyebrow-gold"><span className="h-px w-6 bg-current opacity-40" /> Events &amp; County Programmes</p>
+              <h1 className="mt-5 font-display text-4xl font-extrabold leading-[1.08] text-white sm:text-5xl lg:text-[3.4rem] text-balance">
+                A one-day exhibition designed for 180 days of progress.
+              </h1>
+              <p className="mt-5 text-lg leading-relaxed text-ivory/80 text-pretty">
+                Haki Navigator brings the practical energy of Kenya’s agricultural exhibitions into a structured county programme: livestock demonstrations, farmer knowledge, youth enterprise, value-chain connections and measured follow-up.
+              </p>
+              <div className="mt-7 grid max-w-xl gap-3 sm:grid-cols-3">
                 <EventFact icon={Calendar} label="Date" value={nextEvent.date.replace('Friday, ', '')} />
                 <EventFact icon={Clock} label="Time" value={nextEvent.time} />
                 <EventFact icon={MapPin} label="County" value={nextEvent.county} />
               </div>
-              <button onClick={() => navigate('/get-involved')} className="btn-gold mt-8">
+              <button onClick={() => navigate('/get-involved')} className="btn-gold mt-7">
                 Register your interest <ArrowRight className="h-4 w-4" />
               </button>
             </div>
           </Reveal>
 
           <Reveal delay={120}>
-            <div className="relative overflow-hidden rounded-[2rem] border border-gold-300/25 bg-forest-800 shadow-2xl">
-              <img src="/images/exhibitions.png" alt="Kenyan farmers exhibition poster" className="h-full w-full object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-t from-forest-950/85 via-transparent to-transparent" />
-              <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold-300">Featured county edition</p>
-                  <p className="mt-1 font-display text-xl font-bold text-white">{nextEvent.county}</p>
-                </div>
-                <span className="rounded-full bg-gold-300 px-3 py-1 text-xs font-bold text-forest-900">Date announced</span>
+            <div className="relative mx-auto w-full max-w-[430px] overflow-hidden rounded-[1.75rem] border border-gold-300/35 bg-white shadow-2xl shadow-black/30">
+              <img src="/images/exhibitions.png" alt="Embu Agricultural and Livestock Exhibition poster" className="block h-auto max-h-[620px] w-full object-contain" />
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-forest-950/90 via-forest-950/35 to-transparent px-5 pb-5 pt-16">
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold-300">Upcoming event</p>
+                <p className="mt-1 font-display text-xl font-bold text-white">{nextEvent.title}</p>
+                <p className="mt-1 text-sm text-ivory/80">{nextEvent.date} · {nextEvent.venue}</p>
               </div>
             </div>
           </Reveal>
         </div>
-      </Section>
+      </section>
 
       <Section className="bg-ivory">
         <div className="mx-auto max-w-3xl text-center">
