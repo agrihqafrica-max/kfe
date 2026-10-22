@@ -16,13 +16,13 @@ export function Logo({ variant = 'dark', className = '' }: LogoProps) {
       <img
         src={profile.logo_url}
         alt={`${profile.name} logo`}
-        className="h-12 w-12 shrink-0 object-contain mix-blend-multiply sm:h-14 sm:w-14"
+        className="kfe-logo-motion h-12 w-12 shrink-0 rounded-full bg-white object-contain p-0.5 shadow-md ring-2 ring-gold-300/70 sm:h-14 sm:w-14"
       />
-      <span className="hidden min-w-0 flex-col leading-tight sm:flex">
-        <span className={`font-display text-[15px] font-extrabold tracking-tight ${textColor}`}>
+      <span className="hidden min-w-0 flex-col leading-tight sm:flex sm:w-[205px]">
+        <span className={`font-display whitespace-nowrap text-[11px] font-extrabold uppercase tracking-[0.1em] ${textColor}`}>
           {profile.name}
         </span>
-        <span className={`font-display text-[11px] font-semibold uppercase tracking-[0.14em] ${subColor}`}>
+        <span className={`kfe-tagline-motion font-display whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.1em] ${subColor}`}>
           {profile.tagline}
         </span>
       </span>

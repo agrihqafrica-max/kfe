@@ -113,6 +113,24 @@
     opacity: 1;
     transform: translateY(0);
   }
+
+  .kfe-logo-motion,
+  .kfe-tagline-motion {
+    animation: kfe-soft-fade 6s ease-in-out infinite;
+  }
+
+  .kfe-tagline-motion {
+    animation-delay: 900ms;
+  }
+
+  @keyframes kfe-soft-fade {
+    0%, 100% {
+      opacity: 0.5;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
