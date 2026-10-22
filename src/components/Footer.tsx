@@ -53,8 +53,11 @@ export function Footer() {
 
         <div className="mt-10 border-t border-ivory/10 pt-6">
           <div className="flex flex-col items-start justify-between gap-4 text-xs text-ivory/50 sm:flex-row sm:items-center">
-            <p>© {new Date().getFullYear()} {BRAND.name}. All rights reserved.</p>
-            <p>From livestock exhibitions to lasting livestock results.</p>
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
+              <p>© {new Date().getFullYear()} {BRAND.name}. All rights reserved.</p>
+              <p className="hidden sm:block">From livestock exhibitions to lasting livestock results.</p>
+              <Link to="/admin/login" className="font-semibold text-ivory/40 transition-colors hover:text-gold-300">Admin</Link>
+            </div>
           </div>
         </div>
       </div>
