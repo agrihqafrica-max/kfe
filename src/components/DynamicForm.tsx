@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Check, Loader2, AlertCircle, Send } from 'lucide-react';
 import { FORM_CONFIGS } from '@/data/forms';
 import type { FormSlug } from '@/data/forms';
+import { supabase } from '@/lib/supabase';
 
 interface DynamicFormProps {
   slug: FormSlug;
@@ -67,11 +68,14 @@ export function DynamicForm({ slug, compact = false }: DynamicFormProps) {
 
     setStatus('submitting');
     try {
-      // Integration-ready: when a Supabase database is configured, this is where
-      // the submission would be persisted to a dedicated table with RLS enabled.
-      // Until then, we simulate a realistic network round-trip and show an
-      // honest confirmation that the form was received locally.
-      await new Promise((resolve) => setTimeout(resolve, 900));
+      if (supabase) {
+        const { error: insertError } = await supabase
+          .from('form_submissions')
+          .insert({ form_slug: slug, data: values as Record<string, string> });
+        if (insertError) throw insertError;
+      } else {
+        await new Promise((resolve) => setTimeout(resolve, 900));
+      }
       setStatus('success');
     } catch {
       setStatus('error');

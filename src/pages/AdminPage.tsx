@@ -1,0 +1,657 @@
+import { useEffect, useState, useCallback } from 'react';
+import {
+  Calendar, Users, Wheat, Handshake, ArrowLeftRight, Rocket, Save, Plus, Trash2,
+  LogOut, Edit3, X, ChevronDown, Inbox, LayoutDashboard,
+} from 'lucide-react';
+import { useAuth } from '@/lib/useAuth';
+import { navigate } from '@/components/Router';
+import { supabase } from '@/lib/supabase';
+import { BRAND } from '@/lib/brand';
+
+type Tab = 'overview' | 'events' | 'programmes' | 'livestock' | 'partners' | 'opportunities' | 'youth' | 'submissions';
+
+const TABS: { id: Tab; label: string; icon: typeof Calendar }[] = [
+  { id: 'overview', label: 'Overview', icon: LayoutDashboard },
+  { id: 'events', label: 'Events', icon: Calendar },
+  { id: 'programmes', label: 'Programmes', icon: Rocket },
+  { id: 'livestock', label: 'Livestock Systems', icon: Wheat },
+  { id: 'partners', label: 'Partners', icon: Handshake },
+  { id: 'opportunities', label: 'Opportunities', icon: ArrowLeftRight },
+  { id: 'youth', label: 'Youth Opportunities', icon: Users },
+  { id: 'submissions', label: 'Form Submissions', icon: Inbox },
+];
+
+export function AdminPage() {
+  const { user, loading, signOut } = useAuth();
+  const [tab, setTab] = useState<Tab>('overview');
+
+  if (loading) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-forest-900">
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/20 border-t-gold-300" />
+      </div>
+    );
+  }
+
+  if (!user) {
+    navigate('/admin/login');
+    return null;
+  }
+
+  return (
+    <div className="min-h-screen bg-forest-50">
+      {/* Top bar */}
+      <header className="sticky top-0 z-20 border-b border-forest-100 bg-white shadow-sm">
+        <div className="flex items-center justify-between px-4 py-3 sm:px-6">
+          <div className="flex items-center gap-3">
+            <span className="font-display text-lg font-extrabold text-forest-800">{BRAND.name}</span>
+            <span className="rounded-full bg-gold-100 px-2.5 py-0.5 text-xs font-bold text-gold-800">Admin</span>
+          </div>
+          <div className="flex items-center gap-3">
+            <button onClick={() => navigate('/')} className="text-sm font-semibold text-forest-600 hover:text-forest-800">
+              View site
+            </button>
+            <button onClick={async () => { await signOut(); navigate('/admin/login'); }} className="inline-flex items-center gap-1.5 rounded-lg bg-forest-50 px-3 py-1.5 text-sm font-semibold text-forest-700 hover:bg-forest-100">
+              <LogOut className="h-4 w-4" /> Sign out
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:flex lg:gap-6 lg:py-8">
+        {/* Sidebar */}
+        <aside className="mb-4 lg:mb-0 lg:w-56 lg:shrink-0">
+          <nav className="flex gap-1 overflow-x-auto rounded-xl border border-forest-100 bg-white p-2 lg:flex-col">
+            {TABS.map((t) => {
+              const Icon = t.icon;
+              return (
+                <button
+                  key={t.id}
+                  onClick={() => setTab(t.id)}
+                  className={`inline-flex items-center gap-2.5 whitespace-nowrap rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors ${tab === t.id ? 'bg-forest-700 text-white' : 'text-forest-700 hover:bg-forest-50'}`}
+                >
+                  <Icon className="h-4 w-4" />
+                  {t.label}
+                </button>
+              );
+            })}
+          </nav>
+        </aside>
+
+        {/* Main content */}
+        <div className="min-w-0 flex-1">
+          {tab === 'overview' && <OverviewPanel onNavigate={setTab} />}
+          {tab === 'events' && <EventsPanel />}
+          {tab === 'programmes' && <ProgrammesPanel />}
+          {tab === 'livestock' && <LivestockPanel />}
+          {tab === 'partners' && <PartnersPanel />}
+          {tab === 'opportunities' && <OpportunitiesPanel />}
+          {tab === 'youth' && <YouthPanel />}
+          {tab === 'submissions' && <SubmissionsPanel />}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ── Overview ──
+function OverviewPanel({ onNavigate }: { onNavigate: (t: Tab) => void }) {
+  const [counts, setCounts] = useState<Record<string, number>>({});
+  useEffect(() => {
+    if (!supabase) return;
+    const tables = ['events', 'programmes', 'livestock_systems', 'partners', 'opportunities', 'youth_opportunities', 'form_submissions'];
+    Promise.all(tables.map(async (t) => {
+      const { count } = await supabase.from(t).select('*', { count: 'exact', head: true });
+      return [t, count ?? 0];
+    })).then((entries) => setCounts(Object.fromEntries(entries)));
+  }, []);
+
+  const cards = [
+    { tab: 'events' as Tab, label: 'Events', count: counts.events ?? '-' },
+    { tab: 'programmes' as Tab, label: 'Programmes', count: counts.programmes ?? '-' },
+    { tab: 'livestock' as Tab, label: 'Livestock Systems', count: counts.livestock_systems ?? '-' },
+    { tab: 'partners' as Tab, label: 'Partners', count: counts.partners ?? '-' },
+    { tab: 'opportunities' as Tab, label: 'Opportunities', count: counts.opportunities ?? '-' },
+    { tab: 'youth' as Tab, label: 'Youth Opportunities', count: counts.youth_opportunities ?? '-' },
+    { tab: 'submissions' as Tab, label: 'Form Submissions', count: counts.form_submissions ?? '-' },
+  ];
+
+  return (
+    <div>
+      <h1 className="font-display text-2xl font-extrabold text-dark-text">Dashboard Overview</h1>
+      <p className="mt-1 text-sm text-muted-text">Manage all content sections of your website from here.</p>
+      <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {cards.map((c) => (
+          <button
+            key={c.label}
+            onClick={() => onNavigate(c.tab)}
+            className="rounded-2xl border border-forest-100 bg-white p-5 text-left shadow-sm transition-all hover:shadow-md hover:border-forest-300"
+          >
+            <p className="font-display text-3xl font-extrabold text-forest-700">{c.count}</p>
+            <p className="mt-1 text-sm font-semibold text-muted-text">{c.label}</p>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// ── Generic helpers ──
+function useTable<T>(table: string) {
+  const [rows, setRows] = useState<T[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  const load = useCallback(async () => {
+    if (!supabase) return;
+    setLoading(true);
+    const { data } = await supabase.from(table).select('*').order('sort_order', { ascending: true });
+    setRows((data ?? []) as T[]);
+    setLoading(false);
+  }, [table]);
+
+  useEffect(() => { load(); }, [load]);
+
+  const save = useCallback(async (row: Partial<T> & { id?: string }) => {
+    if (!supabase) return;
+    if (row.id) {
+      await supabase.from(table).update(row).eq('id', row.id);
+    } else {
+      await supabase.from(table).insert(row);
+    }
+    await load();
+  }, [table, load]);
+
+  const remove = useCallback(async (id: string) => {
+    if (!supabase) return;
+    await supabase.from(table).delete().eq('id', id);
+    await load();
+  }, [table, load]);
+
+  return { rows, loading, save, remove, reload: load };
+}
+
+function PanelHeader({ title, desc, onAdd }: { title: string; desc: string; onAdd?: () => void }) {
+  return (
+    <div className="mb-6 flex items-start justify-between gap-4">
+      <div>
+        <h1 className="font-display text-2xl font-extrabold text-dark-text">{title}</h1>
+        <p className="mt-1 text-sm text-muted-text">{desc}</p>
+      </div>
+      {onAdd && (
+        <button onClick={onAdd} className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-forest-700 px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-forest-600">
+          <Plus className="h-4 w-4" /> Add new
+        </button>
+      )}
+    </div>
+  );
+}
+
+function Field({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div>
+      <label className="mb-1 block text-xs font-bold uppercase tracking-wider text-muted-text">{label}</label>
+      {children}
+    </div>
+  );
+}
+
+const inputClass = 'w-full rounded-lg border border-forest-200 bg-white px-3 py-2 text-sm text-dark-text focus:border-forest-500 focus:outline-none focus:ring-1 focus:ring-forest-400';
+const textareaClass = inputClass + ' min-h-[80px] resize-y';
+
+function RowCard({ title, subtitle, onEdit, onDelete, children }: {
+  title: string; subtitle?: string; onEdit: () => void; onDelete: () => void; children?: React.ReactNode;
+}) {
+  return (
+    <div className="rounded-xl border border-forest-100 bg-white p-4 shadow-sm">
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <p className="truncate font-semibold text-dark-text">{title}</p>
+          {subtitle && <p className="mt-0.5 truncate text-sm text-muted-text">{subtitle}</p>}
+        </div>
+        <div className="flex shrink-0 gap-1">
+          <button onClick={onEdit} className="rounded-lg p-2 text-forest-600 hover:bg-forest-50"><Edit3 className="h-4 w-4" /></button>
+          <button onClick={onDelete} className="rounded-lg p-2 text-red-500 hover:bg-red-50"><Trash2 className="h-4 w-4" /></button>
+        </div>
+      </div>
+      {children}
+    </div>
+  );
+}
+
+function Modal({ title, onClose, children }: { title: string; onClose: () => void; children: React.ReactNode }) {
+  return (
+    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/40 p-4 pt-10" onClick={onClose}>
+      <div className="w-full max-w-2xl rounded-2xl bg-white shadow-2xl" onClick={(e) => e.stopPropagation()}>
+        <div className="flex items-center justify-between border-b border-forest-100 px-6 py-4">
+          <h2 className="font-display text-lg font-bold text-dark-text">{title}</h2>
+          <button onClick={onClose} className="rounded-lg p-1.5 text-muted-text hover:bg-forest-50"><X className="h-5 w-5" /></button>
+        </div>
+        <div className="max-h-[calc(100vh-12rem)] overflow-y-auto p-6">{children}</div>
+      </div>
+    </div>
+  );
+}
+
+function SaveButton({ onClick, busy }: { onClick: () => void; busy?: boolean }) {
+  return (
+    <button onClick={onClick} disabled={busy} className="inline-flex items-center gap-2 rounded-xl bg-forest-700 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-forest-600 disabled:opacity-50">
+      <Save className="h-4 w-4" /> {busy ? 'Saving…' : 'Save'}
+    </button>
+  );
+}
+
+// ── Events ──
+interface EventRow {
+  id: string; title: string; date: string; time: string; venue: string;
+  county: string; theme: string; status: string; confirmed: boolean; sort_order: number;
+}
+function EventsPanel() {
+  const { rows, loading, save, remove } = useTable<EventRow>('events');
+  const [editing, setEditing] = useState<EventRow | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  const blank = (): EventRow => ({ id: '', title: '', date: '', time: '', venue: '', county: '', theme: '', status: 'Date announced', confirmed: false, sort_order: rows.length + 1 });
+
+  const handleSave = async () => {
+    if (!editing) return;
+    setBusy(true);
+    await save(editing);
+    setBusy(false);
+    setEditing(null);
+  };
+
+  return (
+    <div>
+      <PanelHeader title="Events" desc="Manage county exhibition events." onAdd={() => setEditing(blank())} />
+      {loading ? <p className="text-muted-text">Loading…</p> : (
+        <div className="space-y-3">
+          {rows.map((r) => (
+            <RowCard key={r.id} title={r.title} subtitle={`${r.county} · ${r.date}`} onEdit={() => setEditing(r)} onDelete={() => remove(r.id)} />
+          ))}
+          {rows.length === 0 && <p className="text-sm text-muted-text">No events yet. Click "Add new" to create one.</p>}
+        </div>
+      )}
+      {editing && (
+        <Modal title={editing.id ? 'Edit Event' : 'New Event'} onClose={() => setEditing(null)}>
+          <div className="space-y-4">
+            <Field label="Title"><input className={inputClass} value={editing.title} onChange={(e) => setEditing({ ...editing, title: e.target.value })} /></Field>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field label="Date"><input className={inputClass} value={editing.date} onChange={(e) => setEditing({ ...editing, date: e.target.value })} /></Field>
+              <Field label="Time"><input className={inputClass} value={editing.time} onChange={(e) => setEditing({ ...editing, time: e.target.value })} /></Field>
+              <Field label="County"><input className={inputClass} value={editing.county} onChange={(e) => setEditing({ ...editing, county: e.target.value })} /></Field>
+              <Field label="Venue"><input className={inputClass} value={editing.venue} onChange={(e) => setEditing({ ...editing, venue: e.target.value })} /></Field>
+            </div>
+            <Field label="Theme"><input className={inputClass} value={editing.theme} onChange={(e) => setEditing({ ...editing, theme: e.target.value })} /></Field>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field label="Status"><input className={inputClass} value={editing.status} onChange={(e) => setEditing({ ...editing, status: e.target.value })} /></Field>
+              <Field label="Sort order"><input type="number" className={inputClass} value={editing.sort_order} onChange={(e) => setEditing({ ...editing, sort_order: Number(e.target.value) })} /></Field>
+            </div>
+            <label className="flex items-center gap-2 text-sm font-semibold text-dark-text">
+              <input type="checkbox" checked={editing.confirmed} onChange={(e) => setEditing({ ...editing, confirmed: e.target.checked })} />
+              Confirmed
+            </label>
+            <div className="flex justify-end gap-3 pt-2">
+              <button onClick={() => setEditing(null)} className="rounded-xl bg-forest-50 px-4 py-2.5 text-sm font-semibold text-forest-700 hover:bg-forest-100">Cancel</button>
+              <SaveButton onClick={handleSave} busy={busy} />
+            </div>
+          </div>
+        </Modal>
+      )}
+    </div>
+  );
+}
+
+// ── Programmes ──
+interface ProgrammeRow {
+  id: string; slug: string; number: string; short_name: string; headline: string;
+  tagline: string; description: string; image: string; accent_class: string;
+  icon_name: string; steps: { title: string; description: string }[];
+  key_points: string[]; cta_primary: { label: string; to: string } | null;
+  cta_secondary: { label: string; to: string } | null;
+  linked_programmes: { label: string; to: string }[];
+  sort_order: number;
+}
+function ProgrammesPanel() {
+  const { rows, loading, save, remove } = useTable<ProgrammeRow>('programmes');
+  const [editing, setEditing] = useState<ProgrammeRow | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  const blank = (): ProgrammeRow => ({
+    id: '', slug: '', number: '', short_name: '', headline: '', tagline: '', description: '',
+    image: '', accent_class: 'forest', icon_name: 'BookOpenCheck', steps: [], key_points: [],
+    cta_primary: null, cta_secondary: null, linked_programmes: [], sort_order: rows.length + 1,
+  });
+
+  const handleSave = async () => {
+    if (!editing) return;
+    setBusy(true);
+    await save({ ...editing, steps: editing.steps as unknown as Record<string, unknown>[], key_points: editing.key_points, cta_primary: editing.cta_primary, cta_secondary: editing.cta_secondary, linked_programmes: editing.linked_programmes } as unknown as Partial<ProgrammeRow>);
+    setBusy(false);
+    setEditing(null);
+  };
+
+  return (
+    <div>
+      <PanelHeader title="Programmes" desc="Manage the five structured programmes." onAdd={() => setEditing(blank())} />
+      {loading ? <p className="text-muted-text">Loading…</p> : (
+        <div className="space-y-3">
+          {rows.map((r) => (
+            <RowCard key={r.id} title={`${r.number} — ${r.short_name}`} subtitle={r.headline} onEdit={() => setEditing(r)} onDelete={() => remove(r.id)} />
+          ))}
+        </div>
+      )}
+      {editing && (
+        <Modal title={editing.id ? 'Edit Programme' : 'New Programme'} onClose={() => setEditing(null)}>
+          <div className="space-y-4">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field label="Slug"><input className={inputClass} value={editing.slug} onChange={(e) => setEditing({ ...editing, slug: e.target.value })} /></Field>
+              <Field label="Number"><input className={inputClass} value={editing.number} onChange={(e) => setEditing({ ...editing, number: e.target.value })} /></Field>
+              <Field label="Short name"><input className={inputClass} value={editing.short_name} onChange={(e) => setEditing({ ...editing, short_name: e.target.value })} /></Field>
+              <Field label="Icon name"><input className={inputClass} value={editing.icon_name} onChange={(e) => setEditing({ ...editing, icon_name: e.target.value })} /></Field>
+            </div>
+            <Field label="Headline"><input className={inputClass} value={editing.headline} onChange={(e) => setEditing({ ...editing, headline: e.target.value })} /></Field>
+            <Field label="Tagline"><input className={inputClass} value={editing.tagline} onChange={(e) => setEditing({ ...editing, tagline: e.target.value })} /></Field>
+            <Field label="Description"><textarea className={textareaClass} value={editing.description} onChange={(e) => setEditing({ ...editing, description: e.target.value })} /></Field>
+            <Field label="Image URL"><input className={inputClass} value={editing.image} onChange={(e) => setEditing({ ...editing, image: e.target.value })} /></Field>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field label="Accent class"><input className={inputClass} value={editing.accent_class} onChange={(e) => setEditing({ ...editing, accent_class: e.target.value })} /></Field>
+              <Field label="Sort order"><input type="number" className={inputClass} value={editing.sort_order} onChange={(e) => setEditing({ ...editing, sort_order: Number(e.target.value) })} /></Field>
+            </div>
+            <Field label="Key points (one per line)">
+              <textarea className={textareaClass} value={editing.key_points.join('\n')} onChange={(e) => setEditing({ ...editing, key_points: e.target.value.split('\n').filter(Boolean) })} />
+            </Field>
+            <Field label="Steps (title | description, one per line)">
+              <textarea className={textareaClass} value={editing.steps.map((s) => `${s.title} | ${s.description}`).join('\n')} onChange={(e) => setEditing({ ...editing, steps: e.target.value.split('\n').filter(Boolean).map((line) => { const [title, ...rest] = line.split('|'); return { title: title.trim(), description: rest.join('|').trim() }; }) })} />
+            </Field>
+            <div className="flex justify-end gap-3 pt-2">
+              <button onClick={() => setEditing(null)} className="rounded-xl bg-forest-50 px-4 py-2.5 text-sm font-semibold text-forest-700 hover:bg-forest-100">Cancel</button>
+              <SaveButton onClick={handleSave} busy={busy} />
+            </div>
+          </div>
+        </Modal>
+      )}
+    </div>
+  );
+}
+
+// ── Livestock Systems ──
+interface LivestockRow {
+  id: string; slug: string; name: string; short_name: string; image: string;
+  icon_name: string; tagline: string; overview: string; challenges: string[];
+  breeding: string; feeding: string; health: string; technology: string;
+  business: string; markets: string; programmes: string[]; sort_order: number;
+}
+function LivestockPanel() {
+  const { rows, loading, save, remove } = useTable<LivestockRow>('livestock_systems');
+  const [editing, setEditing] = useState<LivestockRow | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  const blank = (): LivestockRow => ({
+    id: '', slug: '', name: '', short_name: '', image: '', icon_name: 'Milk',
+    tagline: '', overview: '', challenges: [], breeding: '', feeding: '', health: '',
+    technology: '', business: '', markets: '', programmes: [], sort_order: rows.length + 1,
+  });
+
+  const handleSave = async () => {
+    if (!editing) return;
+    setBusy(true);
+    await save({ ...editing, challenges: editing.challenges, programmes: editing.programmes } as unknown as Partial<LivestockRow>);
+    setBusy(false);
+    setEditing(null);
+  };
+
+  return (
+    <div>
+      <PanelHeader title="Livestock Systems" desc="Manage livestock system pages." onAdd={() => setEditing(blank())} />
+      {loading ? <p className="text-muted-text">Loading…</p> : (
+        <div className="space-y-3">
+          {rows.map((r) => (
+            <RowCard key={r.id} title={r.name} subtitle={r.tagline} onEdit={() => setEditing(r)} onDelete={() => remove(r.id)} />
+          ))}
+        </div>
+      )}
+      {editing && (
+        <Modal title={editing.id ? 'Edit Livestock System' : 'New Livestock System'} onClose={() => setEditing(null)}>
+          <div className="space-y-4">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field label="Slug"><input className={inputClass} value={editing.slug} onChange={(e) => setEditing({ ...editing, slug: e.target.value })} /></Field>
+              <Field label="Icon name"><input className={inputClass} value={editing.icon_name} onChange={(e) => setEditing({ ...editing, icon_name: e.target.value })} /></Field>
+              <Field label="Name"><input className={inputClass} value={editing.name} onChange={(e) => setEditing({ ...editing, name: e.target.value })} /></Field>
+              <Field label="Short name"><input className={inputClass} value={editing.short_name} onChange={(e) => setEditing({ ...editing, short_name: e.target.value })} /></Field>
+            </div>
+            <Field label="Image URL"><input className={inputClass} value={editing.image} onChange={(e) => setEditing({ ...editing, image: e.target.value })} /></Field>
+            <Field label="Tagline"><input className={inputClass} value={editing.tagline} onChange={(e) => setEditing({ ...editing, tagline: e.target.value })} /></Field>
+            <Field label="Overview"><textarea className={textareaClass} value={editing.overview} onChange={(e) => setEditing({ ...editing, overview: e.target.value })} /></Field>
+            <Field label="Challenges (one per line)"><textarea className={textareaClass} value={editing.challenges.join('\n')} onChange={(e) => setEditing({ ...editing, challenges: e.target.value.split('\n').filter(Boolean) })} /></Field>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field label="Breeding"><textarea className={textareaClass} value={editing.breeding} onChange={(e) => setEditing({ ...editing, breeding: e.target.value })} /></Field>
+              <Field label="Feeding"><textarea className={textareaClass} value={editing.feeding} onChange={(e) => setEditing({ ...editing, feeding: e.target.value })} /></Field>
+              <Field label="Health"><textarea className={textareaClass} value={editing.health} onChange={(e) => setEditing({ ...editing, health: e.target.value })} /></Field>
+              <Field label="Technology"><textarea className={textareaClass} value={editing.technology} onChange={(e) => setEditing({ ...editing, technology: e.target.value })} /></Field>
+              <Field label="Business"><textarea className={textareaClass} value={editing.business} onChange={(e) => setEditing({ ...editing, business: e.target.value })} /></Field>
+              <Field label="Markets"><textarea className={textareaClass} value={editing.markets} onChange={(e) => setEditing({ ...editing, markets: e.target.value })} /></Field>
+            </div>
+            <Field label="Programmes (one per line)"><textarea className={textareaClass} value={editing.programmes.join('\n')} onChange={(e) => setEditing({ ...editing, programmes: e.target.value.split('\n').filter(Boolean) })} /></Field>
+            <div className="flex justify-end gap-3 pt-2">
+              <button onClick={() => setEditing(null)} className="rounded-xl bg-forest-50 px-4 py-2.5 text-sm font-semibold text-forest-700 hover:bg-forest-100">Cancel</button>
+              <SaveButton onClick={handleSave} busy={busy} />
+            </div>
+          </div>
+        </Modal>
+      )}
+    </div>
+  );
+}
+
+// ── Partners ──
+interface PartnerRow {
+  id: string; name: string; role: string; pathway: string; icon_name: string; sort_order: number;
+}
+function PartnersPanel() {
+  const { rows, loading, save, remove } = useTable<PartnerRow>('partners');
+  const [editing, setEditing] = useState<PartnerRow | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  const blank = (): PartnerRow => ({ id: '', name: '', role: '', pathway: '', icon_name: 'Building2', sort_order: rows.length + 1 });
+
+  const handleSave = async () => {
+    if (!editing) return;
+    setBusy(true);
+    await save(editing);
+    setBusy(false);
+    setEditing(null);
+  };
+
+  return (
+    <div>
+      <PanelHeader title="Partners" desc="Manage partner categories." onAdd={() => setEditing(blank())} />
+      {loading ? <p className="text-muted-text">Loading…</p> : (
+        <div className="space-y-3">
+          {rows.map((r) => (
+            <RowCard key={r.id} title={r.name} subtitle={r.role} onEdit={() => setEditing(r)} onDelete={() => remove(r.id)} />
+          ))}
+        </div>
+      )}
+      {editing && (
+        <Modal title={editing.id ? 'Edit Partner' : 'New Partner'} onClose={() => setEditing(null)}>
+          <div className="space-y-4">
+            <Field label="Name"><input className={inputClass} value={editing.name} onChange={(e) => setEditing({ ...editing, name: e.target.value })} /></Field>
+            <Field label="Role"><textarea className={textareaClass} value={editing.role} onChange={(e) => setEditing({ ...editing, role: e.target.value })} /></Field>
+            <Field label="Pathway"><textarea className={textareaClass} value={editing.pathway} onChange={(e) => setEditing({ ...editing, pathway: e.target.value })} /></Field>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field label="Icon name"><input className={inputClass} value={editing.icon_name} onChange={(e) => setEditing({ ...editing, icon_name: e.target.value })} /></Field>
+              <Field label="Sort order"><input type="number" className={inputClass} value={editing.sort_order} onChange={(e) => setEditing({ ...editing, sort_order: Number(e.target.value) })} /></Field>
+            </div>
+            <div className="flex justify-end gap-3 pt-2">
+              <button onClick={() => setEditing(null)} className="rounded-xl bg-forest-50 px-4 py-2.5 text-sm font-semibold text-forest-700 hover:bg-forest-100">Cancel</button>
+              <SaveButton onClick={handleSave} busy={busy} />
+            </div>
+          </div>
+        </Modal>
+      )}
+    </div>
+  );
+}
+
+// ── Opportunities ──
+interface OppRow {
+  id: string; id_code: string; title: string; type: string; category: string;
+  location: string; status: string; description: string; sample: boolean; sort_order: number;
+}
+function OpportunitiesPanel() {
+  const { rows, loading, save, remove } = useTable<OppRow>('opportunities');
+  const [editing, setEditing] = useState<OppRow | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  const blank = (): OppRow => ({ id: '', id_code: '', title: '', type: 'need', category: '', location: '', status: 'Introduction', description: '', sample: true, sort_order: rows.length + 1 });
+
+  const handleSave = async () => {
+    if (!editing) return;
+    setBusy(true);
+    await save(editing);
+    setBusy(false);
+    setEditing(null);
+  };
+
+  return (
+    <div>
+      <PanelHeader title="Opportunities" desc="Manage deal and opportunity listings." onAdd={() => setEditing(blank())} />
+      {loading ? <p className="text-muted-text">Loading…</p> : (
+        <div className="space-y-3">
+          {rows.map((r) => (
+            <RowCard key={r.id} title={r.title} subtitle={`${r.id_code} · ${r.type} · ${r.category}`} onEdit={() => setEditing(r)} onDelete={() => remove(r.id)} />
+          ))}
+        </div>
+      )}
+      {editing && (
+        <Modal title={editing.id ? 'Edit Opportunity' : 'New Opportunity'} onClose={() => setEditing(null)}>
+          <div className="space-y-4">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field label="ID code"><input className={inputClass} value={editing.id_code} onChange={(e) => setEditing({ ...editing, id_code: e.target.value })} /></Field>
+              <Field label="Type">
+                <select className={inputClass} value={editing.type} onChange={(e) => setEditing({ ...editing, type: e.target.value })}>
+                  <option value="need">Need</option>
+                  <option value="offer">Offer</option>
+                </select>
+              </Field>
+              <Field label="Category"><input className={inputClass} value={editing.category} onChange={(e) => setEditing({ ...editing, category: e.target.value })} /></Field>
+              <Field label="Location"><input className={inputClass} value={editing.location} onChange={(e) => setEditing({ ...editing, location: e.target.value })} /></Field>
+              <Field label="Status"><input className={inputClass} value={editing.status} onChange={(e) => setEditing({ ...editing, status: e.target.value })} /></Field>
+              <Field label="Sort order"><input type="number" className={inputClass} value={editing.sort_order} onChange={(e) => setEditing({ ...editing, sort_order: Number(e.target.value) })} /></Field>
+            </div>
+            <Field label="Title"><input className={inputClass} value={editing.title} onChange={(e) => setEditing({ ...editing, title: e.target.value })} /></Field>
+            <Field label="Description"><textarea className={textareaClass} value={editing.description} onChange={(e) => setEditing({ ...editing, description: e.target.value })} /></Field>
+            <label className="flex items-center gap-2 text-sm font-semibold text-dark-text">
+              <input type="checkbox" checked={editing.sample} onChange={(e) => setEditing({ ...editing, sample: e.target.checked })} />
+              Sample listing
+            </label>
+            <div className="flex justify-end gap-3 pt-2">
+              <button onClick={() => setEditing(null)} className="rounded-xl bg-forest-50 px-4 py-2.5 text-sm font-semibold text-forest-700 hover:bg-forest-100">Cancel</button>
+              <SaveButton onClick={handleSave} busy={busy} />
+            </div>
+          </div>
+        </Modal>
+      )}
+    </div>
+  );
+}
+
+// ── Youth Opportunities ──
+interface YouthRow { id: string; title: string; description: string; sort_order: number; }
+function YouthPanel() {
+  const { rows, loading, save, remove } = useTable<YouthRow>('youth_opportunities');
+  const [editing, setEditing] = useState<YouthRow | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  const blank = (): YouthRow => ({ id: '', title: '', description: '', sort_order: rows.length + 1 });
+
+  const handleSave = async () => {
+    if (!editing) return;
+    setBusy(true);
+    await save(editing);
+    setBusy(false);
+    setEditing(null);
+  };
+
+  return (
+    <div>
+      <PanelHeader title="Youth Opportunities" desc="Manage youth enterprise opportunity cards." onAdd={() => setEditing(blank())} />
+      {loading ? <p className="text-muted-text">Loading…</p> : (
+        <div className="space-y-3">
+          {rows.map((r) => (
+            <RowCard key={r.id} title={r.title} subtitle={r.description} onEdit={() => setEditing(r)} onDelete={() => remove(r.id)} />
+          ))}
+        </div>
+      )}
+      {editing && (
+        <Modal title={editing.id ? 'Edit Youth Opportunity' : 'New Youth Opportunity'} onClose={() => setEditing(null)}>
+          <div className="space-y-4">
+            <Field label="Title"><input className={inputClass} value={editing.title} onChange={(e) => setEditing({ ...editing, title: e.target.value })} /></Field>
+            <Field label="Description"><textarea className={textareaClass} value={editing.description} onChange={(e) => setEditing({ ...editing, description: e.target.value })} /></Field>
+            <Field label="Sort order"><input type="number" className={inputClass} value={editing.sort_order} onChange={(e) => setEditing({ ...editing, sort_order: Number(e.target.value) })} /></Field>
+            <div className="flex justify-end gap-3 pt-2">
+              <button onClick={() => setEditing(null)} className="rounded-xl bg-forest-50 px-4 py-2.5 text-sm font-semibold text-forest-700 hover:bg-forest-100">Cancel</button>
+              <SaveButton onClick={handleSave} busy={busy} />
+            </div>
+          </div>
+        </Modal>
+      )}
+    </div>
+  );
+}
+
+// ── Form Submissions ──
+interface SubmissionRow { id: string; form_slug: string; data: Record<string, string>; reviewed: boolean; created_at: string; }
+function SubmissionsPanel() {
+  const { rows, loading, remove, reload } = useTable<SubmissionRow>('form_submissions');
+  const [expanded, setExpanded] = useState<string | null>(null);
+
+  const markReviewed = async (id: string, reviewed: boolean) => {
+    if (!supabase) return;
+    await supabase.from('form_submissions').update({ reviewed }).eq('id', id);
+    await reload();
+  };
+
+  return (
+    <div>
+      <PanelHeader title="Form Submissions" desc="Review submissions from website forms." />
+      {loading ? <p className="text-muted-text">Loading…</p> : (
+        <div className="space-y-3">
+          {rows.length === 0 && <p className="text-sm text-muted-text">No submissions yet.</p>}
+          {rows.map((r) => (
+            <div key={r.id} className="rounded-xl border border-forest-100 bg-white p-4 shadow-sm">
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="font-semibold text-dark-text">{r.form_slug}</p>
+                  <p className="mt-0.5 text-sm text-muted-text">{new Date(r.created_at).toLocaleString()}</p>
+                </div>
+                <div className="flex shrink-0 items-center gap-2">
+                  <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${r.reviewed ? 'bg-green-100 text-green-700' : 'bg-gold-100 text-gold-800'}`}>
+                    {r.reviewed ? 'Reviewed' : 'New'}
+                  </span>
+                  <button onClick={() => setExpanded(expanded === r.id ? null : r.id)} className="rounded-lg p-2 text-forest-600 hover:bg-forest-50">
+                    <ChevronDown className={`h-4 w-4 transition-transform ${expanded === r.id ? 'rotate-180' : ''}`} />
+                  </button>
+                  <button onClick={() => markReviewed(r.id, !r.reviewed)} className="rounded-lg px-2.5 py-1.5 text-xs font-bold text-forest-700 hover:bg-forest-50">
+                    {r.reviewed ? 'Unmark' : 'Mark reviewed'}
+                  </button>
+                  <button onClick={() => remove(r.id)} className="rounded-lg p-2 text-red-500 hover:bg-red-50"><Trash2 className="h-4 w-4" /></button>
+                </div>
+              </div>
+              {expanded === r.id && (
+                <dl className="mt-4 space-y-2 border-t border-forest-50 pt-3">
+                  {Object.entries(r.data).map(([key, val]) => (
+                    <div key={key} className="flex gap-3 text-sm">
+                      <dt className="shrink-0 font-semibold text-muted-text">{key}:</dt>
+                      <dd className="text-dark-text">{val}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}

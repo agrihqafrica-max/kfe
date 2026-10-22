@@ -18,6 +18,8 @@ const PartnerPage = lazy(() => import('@/pages/PartnerPage').then((m) => ({ defa
 const ContactPage = lazy(() => import('@/pages/ContactPage').then((m) => ({ default: m.ContactPage })));
 const GetInvolvedPage = lazy(() => import('@/pages/GetInvolvedPage').then((m) => ({ default: m.GetInvolvedPage })));
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })));
+const AdminLoginPage = lazy(() => import('@/pages/AdminLoginPage').then((m) => ({ default: m.AdminLoginPage })));
+const AdminPage = lazy(() => import('@/pages/AdminPage').then((m) => ({ default: m.AdminPage })));
 
 function PageLoader() {
   return (
@@ -42,6 +44,8 @@ function renderPage(path: string) {
   if (path === '/partner') return <PartnerPage />;
   if (path === '/contact') return <ContactPage />;
   if (path === '/get-involved') return <GetInvolvedPage />;
+  if (path === '/admin/login') return <AdminLoginPage />;
+  if (path === '/admin') return <AdminPage />;
 
   return <NotFoundPage />;
 }
@@ -77,6 +81,8 @@ function pageTitle(path: string): string {
     '/partner': `Partner With Us | ${BRAND.name}`,
     '/contact': `Contact | ${BRAND.name}`,
     '/get-involved': `Get Involved | ${BRAND.name}`,
+    '/admin/login': `Admin Login | ${BRAND.name}`,
+    '/admin': `Admin Dashboard | ${BRAND.name}`,
   };
   return map[path] ?? BRAND.name;
 }
