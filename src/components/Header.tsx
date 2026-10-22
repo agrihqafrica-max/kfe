@@ -67,7 +67,7 @@ export function Header() {
               <Logo variant={scrolled ? 'dark' : 'light'} />
             </div>
 
-            <nav className="hidden min-w-0 flex-1 items-center justify-center gap-0.5 xl:flex" aria-label="Primary">
+            <nav className="hidden items-center justify-center gap-0.5 xl:flex" aria-label="Primary">
               {NAV_LINKS.map((link) => (
                 <div
                   key={link.path}
@@ -80,7 +80,7 @@ export function Header() {
                     if (link.children) closeTimeout.current = window.setTimeout(() => setOpenDropdown(null), 150);
                   }}
                 >
-                  <Link to={link.path} className={`flex items-center gap-1 rounded-lg px-2.5 py-2 text-[12px] font-semibold transition-colors ${isActive(link.path) ? (scrolled ? 'bg-forest-50 text-forest-700' : 'bg-white/10 text-gold-300') : (scrolled ? 'text-dark-text/80 hover:text-forest-700' : 'text-white/85 hover:text-gold-300')}`}>
+                  <Link to={link.path} className={`flex items-center gap-1 whitespace-nowrap rounded-lg px-2.5 py-2 text-[12px] font-semibold transition-colors ${isActive(link.path) ? (scrolled ? 'bg-forest-50 text-forest-700' : 'bg-white/10 text-gold-300') : (scrolled ? 'text-dark-text/80 hover:text-forest-700' : 'text-white/85 hover:text-gold-300')}`}>
                     {link.label}
                     {link.children && <ChevronDown className="h-3.5 w-3.5 opacity-60" />}
                   </Link>
