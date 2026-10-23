@@ -101,26 +101,43 @@ export function ResultsPage() {
         />
 
         <Reveal>
-          <div className="mx-auto mt-10 max-w-4xl card overflow-hidden p-6 sm:p-8">
-            <div className="flex items-center justify-between border-b border-gray-100 pb-4">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-muted-text">County Results Dashboard</p>
-                <p className="font-display text-lg font-bold text-dark-text">Embu County — Post-Event Follow-Up</p>
+          <div className="mx-auto mt-10 max-w-4xl overflow-hidden rounded-2xl border border-forest-100 bg-white shadow-xl shadow-forest-900/5">
+            <div className="flex items-center justify-between border-b border-forest-100 bg-gradient-to-r from-forest-700 to-forest-600 px-6 py-5 sm:px-8">
+              <div className="flex items-center gap-3">
+                <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/10 text-gold-300">
+                  <ClipboardCheck className="h-5 w-5" />
+                </span>
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-gold-300">County Results Dashboard</p>
+                  <p className="font-display text-lg font-bold text-white">Embu County — Post-Event Follow-Up</p>
+                </div>
               </div>
-              <span className="rounded-full bg-gold-100 px-3 py-1 text-xs font-semibold text-gold-700">Pending pilot data</span>
+              <span className="flex items-center gap-2 rounded-full bg-gold-300/15 px-4 py-2 text-xs font-semibold text-gold-300">
+                <span className="h-2 w-2 animate-pulse rounded-full bg-gold-300" />
+                Pending pilot data
+              </span>
             </div>
 
-            <div className="grid grid-cols-2 gap-4 py-6 sm:grid-cols-3">
-              {metrics.map((metric) => (
-                <div key={metric} className="rounded-xl border border-dashed border-gray-200 bg-gray-50/50 p-4 text-center">
-                  <p className="font-display text-2xl font-extrabold text-muted-text/40">—</p>
-                  <p className="mt-1 text-[11px] font-medium text-muted-text">{metric}</p>
+            <div className="grid grid-cols-2 gap-px bg-forest-50/80 sm:grid-cols-3">
+              {metrics.map((metric, i) => (
+                <div key={metric} className="group relative bg-white p-5 transition-colors hover:bg-forest-50/40">
+                  <div className="flex items-center justify-between">
+                    <p className="font-display text-3xl font-extrabold text-forest-100">—</p>
+                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-forest-50 text-[10px] font-bold text-forest-300">
+                      {i + 1}
+                    </span>
+                  </div>
+                  <p className="mt-2 text-[11px] font-medium leading-snug text-muted-text text-pretty">{metric}</p>
+                  <div className="mt-3 h-1 overflow-hidden rounded-full bg-forest-50">
+                    <div className="h-full w-0 rounded-full bg-gradient-to-r from-forest-300 to-gold-300 transition-all duration-500 group-hover:w-1/4" />
+                  </div>
                 </div>
               ))}
             </div>
 
-            <div className="rounded-xl bg-forest-50 p-4 text-center">
-              <p className="text-sm text-muted-text">
+            <div className="flex items-center gap-3 border-t border-forest-100 bg-gradient-to-r from-forest-50/60 to-gold-50/40 px-6 py-5 sm:px-8">
+              <ShieldCheck className="h-5 w-5 shrink-0 text-forest-600" />
+              <p className="text-sm text-muted-text text-pretty">
                 County results will be published here after programme assessment and verification.
                 Self-reported information is distinguished from verified results, and preliminary
                 findings are clearly labelled.
@@ -130,10 +147,12 @@ export function ResultsPage() {
         </Reveal>
 
         <Reveal>
-          <div className="mx-auto mt-6 max-w-4xl rounded-2xl border border-gold-200 bg-gold-50/60 p-5">
+          <div className="mx-auto mt-6 max-w-4xl rounded-2xl border border-gold-200 bg-gradient-to-br from-gold-50 to-gold-50/40 p-5">
             <div className="flex items-start gap-3">
-              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-gold-600" />
-              <p className="text-sm text-dark-text/80">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gold-200 text-gold-700">
+                <AlertCircle className="h-4 w-4" />
+              </span>
+              <p className="text-sm text-dark-text/80 text-pretty">
                 <span className="font-semibold">We do not fabricate results.</span> Until reliable
                 pilot data exists, this dashboard honestly shows no numbers. When data arrives, every
                 figure will indicate whether it is self-reported or independently verified.
