@@ -1,8 +1,6 @@
-import { Eye, Goal, HeartHandshake, Sprout, Network, TrendingUp, ShieldCheck, ArrowRight } from 'lucide-react';
+import { Eye, Goal, HeartHandshake, Sprout, Network, TrendingUp, ShieldCheck } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
-import { navigate } from '@/components/Router';
-import { PageHero, Reveal, Section, SectionHeading } from '@/components/Section';
-import { CTASection } from '@/components/Section';
+import { PageHero, Reveal, Section, SectionHeading, CTASection } from '@/components/Section';
 import { useSiteProfile } from '@/lib/siteProfile';
 
 export function AboutPage() {

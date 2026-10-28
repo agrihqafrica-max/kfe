@@ -82,7 +82,7 @@ export function Footer() {
         {/* Bottom bar */}
         <div className="mt-12 border-t border-ivory/10 pt-6">
           <div className="flex flex-col items-start justify-between gap-4 text-xs text-ivory/45 sm:flex-row sm:items-center">
-            <p>(c) {new Date().getFullYear()} {profile.name}. All rights reserved.</p>
+            <p>© {new Date().getFullYear()} {profile.name}. All rights reserved.</p>
             <p className="hidden sm:block">From livestock exhibitions to lasting livestock results.</p>
             <div className="flex items-center gap-4">
               <Link to="/about" className="transition-colors hover:text-gold-300">About</Link>
