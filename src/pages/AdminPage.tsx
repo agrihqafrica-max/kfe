@@ -1,16 +1,18 @@
 import { useEffect, useState, useCallback } from 'react';
 import {
-  Calendar, Users, Wheat, Handshake, ArrowLeftRight, Rocket, Save, Plus, Trash2,
-  LogOut, Edit3, X, ChevronDown, Inbox, LayoutDashboard, ImagePlus, XCircle,
+  Calendar, Users, Wheat, Handshake, ArrowLeftRight, Rocket, Trash2,
+  LogOut, ChevronDown, Inbox, LayoutDashboard, ImagePlus, XCircle, Award,
 } from 'lucide-react';
 import { useAuth } from '@/lib/useAuth';
 import { navigate } from '@/components/Router';
 import { supabase } from '@/lib/supabase';
-import { uploadEventImage } from '@/lib/uploadImage';
+import { uploadPublicImage } from '@/lib/uploadImage';
+import { PanelHeader, Field, inputClass, textareaClass, RowCard, Modal, SaveButton, useTable } from '@/components/admin/AdminPrimitives';
+import { PartnerLogosPanel } from '@/components/admin/PartnerLogosPanel';
 import { BRAND } from '@/lib/brand';
 import { DEFAULT_PROFILE, type SiteProfile } from '@/lib/siteProfile';
 
-type Tab = 'overview' | 'profile' | 'events' | 'programmes' | 'livestock' | 'partners' | 'opportunities' | 'youth' | 'submissions';
+type Tab = 'overview' | 'profile' | 'events' | 'programmes' | 'livestock' | 'partners' | 'partnerLogos' | 'opportunities' | 'youth' | 'submissions';
 
 const TABS: { id: Tab; label: string; icon: typeof Calendar }[] = [
   { id: 'overview', label: 'Overview', icon: LayoutDashboard },
@@ -19,6 +21,7 @@ const TABS: { id: Tab; label: string; icon: typeof Calendar }[] = [
   { id: 'programmes', label: 'Programmes', icon: Rocket },
   { id: 'livestock', label: 'Livestock Systems', icon: Wheat },
   { id: 'partners', label: 'Partners', icon: Handshake },
+  { id: 'partnerLogos', label: 'Partner Logos', icon: Award },
   { id: 'opportunities', label: 'Opportunities', icon: ArrowLeftRight },
   { id: 'youth', label: 'Youth Opportunities', icon: Users },
   { id: 'submissions', label: 'Form Submissions', icon: Inbox },
@@ -89,6 +92,7 @@ export function AdminPage() {
           {tab === 'programmes' && <ProgrammesPanel />}
           {tab === 'livestock' && <LivestockPanel />}
           {tab === 'partners' && <PartnersPanel />}
+          {tab === 'partnerLogos' && <PartnerLogosPanel />}
           {tab === 'opportunities' && <OpportunitiesPanel />}
           {tab === 'youth' && <YouthPanel />}
           {tab === 'submissions' && <SubmissionsPanel />}
@@ -104,7 +108,9 @@ function OverviewPanel({ onNavigate }: { onNavigate: (t: Tab) => void }) {
   useEffect(() => {
     if (!supabase) return;
     const tables = ['events', 'programmes', 'livestock_systems', 'partners', 'opportunities', 'youth_opportunities', 'form_submissions'];
+    if (!supabase) return;
     Promise.all(tables.map(async (t) => {
+      if (!supabase) return [t, 0];
       const { count } = await supabase.from(t).select('*', { count: 'exact', head: true });
       return [t, count ?? 0];
     })).then((entries) => setCounts(Object.fromEntries(entries)));
@@ -160,14 +166,14 @@ function ProfilePanel() {
   const saveProfile = async () => {
     if (!supabase) return;
     setBusy(true);
-    const { id, updated_at, ...values } = profile;
+    const { id, ...values } = profile;
     await supabase.from('site_profile').update({ ...values, updated_at: new Date().toISOString() }).eq('id', id);
     setBusy(false);
   };
 
   const uploadLogo = async (file: File) => {
     setUploadingLogo(true);
-    const url = await uploadEventImage(file, 'profile');
+    const url = await uploadPublicImage('event-images', file, 'profile');
     setUploadingLogo(false);
     if (url) update('logo_url', url);
   };
@@ -218,109 +224,6 @@ function ProfilePanel() {
 }
 
 // ── Generic helpers ──
-function useTable<T>(table: string) {
-  const [rows, setRows] = useState<T[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  const load = useCallback(async () => {
-    if (!supabase) return;
-    setLoading(true);
-    const { data } = await supabase.from(table).select('*').order('sort_order', { ascending: true });
-    setRows((data ?? []) as T[]);
-    setLoading(false);
-  }, [table]);
-
-  useEffect(() => { load(); }, [load]);
-
-  const save = useCallback(async (row: Partial<T> & { id?: string }) => {
-    if (!supabase) return;
-    if (row.id) {
-      await supabase.from(table).update(row).eq('id', row.id);
-    } else {
-      await supabase.from(table).insert(row);
-    }
-    await load();
-  }, [table, load]);
-
-  const remove = useCallback(async (id: string) => {
-    if (!supabase) return;
-    await supabase.from(table).delete().eq('id', id);
-    await load();
-  }, [table, load]);
-
-  return { rows, loading, save, remove, reload: load };
-}
-
-function PanelHeader({ title, desc, onAdd }: { title: string; desc: string; onAdd?: () => void }) {
-  return (
-    <div className="mb-6 flex items-start justify-between gap-4">
-      <div>
-        <h1 className="font-display text-2xl font-extrabold text-dark-text">{title}</h1>
-        <p className="mt-1 text-sm text-muted-text">{desc}</p>
-      </div>
-      {onAdd && (
-        <button onClick={onAdd} className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-forest-700 px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-forest-600">
-          <Plus className="h-4 w-4" /> Add new
-        </button>
-      )}
-    </div>
-  );
-}
-
-function Field({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <div>
-      <label className="mb-1 block text-xs font-bold uppercase tracking-wider text-muted-text">{label}</label>
-      {children}
-    </div>
-  );
-}
-
-const inputClass = 'w-full rounded-lg border border-forest-200 bg-white px-3 py-2 text-sm text-dark-text focus:border-forest-500 focus:outline-none focus:ring-1 focus:ring-forest-400';
-const textareaClass = inputClass + ' min-h-[80px] resize-y';
-
-function RowCard({ title, subtitle, onEdit, onDelete, children }: {
-  title: string; subtitle?: string; onEdit: () => void; onDelete: () => void; children?: React.ReactNode;
-}) {
-  return (
-    <div className="rounded-xl border border-forest-100 bg-white p-4 shadow-sm">
-      <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <p className="truncate font-semibold text-dark-text">{title}</p>
-          {subtitle && <p className="mt-0.5 truncate text-sm text-muted-text">{subtitle}</p>}
-        </div>
-        <div className="flex shrink-0 gap-1">
-          <button onClick={onEdit} className="rounded-lg p-2 text-forest-600 hover:bg-forest-50"><Edit3 className="h-4 w-4" /></button>
-          <button onClick={onDelete} className="rounded-lg p-2 text-red-500 hover:bg-red-50"><Trash2 className="h-4 w-4" /></button>
-        </div>
-      </div>
-      {children}
-    </div>
-  );
-}
-
-function Modal({ title, onClose, children }: { title: string; onClose: () => void; children: React.ReactNode }) {
-  return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/40 p-4 pt-10" onClick={onClose}>
-      <div className="w-full max-w-2xl rounded-2xl bg-white shadow-2xl" onClick={(e) => e.stopPropagation()}>
-        <div className="flex items-center justify-between border-b border-forest-100 px-6 py-4">
-          <h2 className="font-display text-lg font-bold text-dark-text">{title}</h2>
-          <button onClick={onClose} className="rounded-lg p-1.5 text-muted-text hover:bg-forest-50"><X className="h-5 w-5" /></button>
-        </div>
-        <div className="max-h-[calc(100vh-12rem)] overflow-y-auto p-6">{children}</div>
-      </div>
-    </div>
-  );
-}
-
-function SaveButton({ onClick, busy }: { onClick: () => void; busy?: boolean }) {
-  return (
-    <button onClick={onClick} disabled={busy} className="inline-flex items-center gap-2 rounded-xl bg-forest-700 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-forest-600 disabled:opacity-50">
-      <Save className="h-4 w-4" /> {busy ? 'Saving…' : 'Save'}
-    </button>
-  );
-}
-
 // ── Events ──
 interface EventRow {
   id: string; title: string; date: string; time: string; venue: string;
@@ -366,7 +269,7 @@ function EventsPanel() {
   const handlePosterUpload = async (file: File) => {
     if (!editing) return;
     setUploadingPoster(true);
-    const url = await uploadEventImage(file, 'posters');
+    const url = await uploadPublicImage('event-images', file, 'posters');
     setUploadingPoster(false);
     if (url) setEditing({ ...editing, poster_url: url });
   };
@@ -374,7 +277,7 @@ function EventsPanel() {
   const handleGalleryUpload = async (file: File) => {
     if (!editing?.id) return;
     setUploadingGallery(true);
-    const url = await uploadEventImage(file, 'gallery');
+    const url = await uploadPublicImage('event-images', file, 'gallery');
     setUploadingGallery(false);
     if (!url || !supabase) return;
     const { data } = await supabase.from('event_gallery').insert({ event_id: editing.id, image_url: url, caption: galleryCaption, sort_order: gallery.length + 1 }).select().single();

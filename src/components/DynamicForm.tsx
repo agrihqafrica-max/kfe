@@ -21,7 +21,7 @@ function createInitialValues(fields: FormField[]): FormValues {
 }
 
 function fieldLimit(field: FormField): number | undefined {
-  if (field.type === 'checkbox' || field.type === 'select' || field.type === 'date' || field.type === 'number') return field.maxLength;
+  if (field.type === 'checkbox' || field.type === 'select' || field.type === 'date' || field.type === 'number') return 'maxLength' in field ? field.maxLength : undefined;
   return field.maxLength ?? (field.type === 'textarea' ? 1200 : field.type === 'tel' ? 30 : 160);
 }
 

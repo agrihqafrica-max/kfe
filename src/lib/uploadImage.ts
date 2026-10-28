@@ -5,7 +5,7 @@ const MAX_FILE_SIZE = 5 * 1024 * 1024;
 
 export class UploadError extends Error {}
 
-export async function uploadEventImage(file: File, folder: string): Promise<string | null> {
+export async function uploadPublicImage(bucket: string, file: File, folder: string): Promise<string | null> {
   if (!supabase) return null;
 
   if (!ALLOWED_TYPES.includes(file.type)) {
@@ -19,11 +19,11 @@ export async function uploadEventImage(file: File, folder: string): Promise<stri
   const fileName = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
 
   const { error } = await supabase.storage
-    .from('event-images')
+    .from(bucket)
     .upload(fileName, file, { contentType: file.type, upsert: false });
 
   if (error) return null;
 
-  const { data } = supabase.storage.from('event-images').getPublicUrl(fileName);
+  const { data } = supabase.storage.from(bucket).getPublicUrl(fileName);
   return data.publicUrl;
 }

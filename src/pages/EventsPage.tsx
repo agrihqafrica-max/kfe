@@ -81,6 +81,7 @@ export function EventsPage() {
         setUseDb(true);
         const galleryMap: Record<string, GalleryImage[]> = {};
         await Promise.all(events.map(async (e) => {
+          if (!supabase) return;
           const { data: g } = await supabase.from('event_gallery').select('id, image_url, caption').eq('event_id', e.id).order('sort_order', { ascending: true });
           if (g && g.length > 0) galleryMap[e.id] = g as GalleryImage[];
         }));

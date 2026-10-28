@@ -1,21 +1,50 @@
+import { useEffect, useState } from 'react';
 import { ArrowRight, Handshake } from 'lucide-react';
 import { navigate } from '@/components/Router';
 import { Section, Reveal, SectionHeading, CTASection } from '@/components/Section';
 import { DynamicForm } from '@/components/DynamicForm';
 import { PARTNER_CATEGORIES } from '@/data/partners';
+import { supabase } from '@/lib/supabase';
 
-const PARTNER_SHOWCASE = [
-  { name: 'Kenya Dairy Board', logo: 'https://agrarian.co.ke/wp-content/uploads/2025/02/Kenya-Dairy-Board-KDB.png' },
-  { name: 'KALRO', logo: 'https://www.star-idaz.net/wp-content/uploads/2024/07/kalro-logo.webp' },
-  { name: 'Equity Bank', logo: 'https://upload.wikimedia.org/wikipedia/commons/1/15/Equity_Group_Logo.png' },
-  { name: 'Safaricom', logo: 'https://www.safaricom.co.ke/images/SAF-MAIN-LOGO.png' },
-  { name: 'KCB Bank', logo: 'https://upload.wikimedia.org/wikipedia/en/d/de/KCB_Bank_Kenya_Limited_logo.png' },
-  { name: 'Bayer', logo: 'https://upload.wikimedia.org/wikipedia/commons/f/f7/Logo_Bayer.svg' },
-  { name: 'AGRA', logo: 'https://agra.org/wp-content/themes/agra/assets/img/footer-logo.png' },
-  { name: 'Shell', logo: 'https://logos-world.net/wp-content/uploads/2020/11/Shell-Logo.png' },
-];
+interface PartnerLogo {
+  id: string;
+  name: string;
+  logo_url: string;
+  website_url: string | null;
+}
+
+type LogoStatus = 'loading' | 'ready' | 'error';
+
+const HTTP_URL = /^https?:\/\//i;
 
 export function PartnerPage() {
+  const [logos, setLogos] = useState<PartnerLogo[]>([]);
+  const [logoStatus, setLogoStatus] = useState<LogoStatus>('loading');
+
+  useEffect(() => {
+    if (!supabase) {
+      setLogoStatus('error');
+      return;
+    }
+    let active = true;
+    supabase
+      .from('partner_logos')
+      .select('id, name, logo_url, website_url')
+      .order('sort_order', { ascending: true })
+      .then(({ data, error }) => {
+        if (!active) return;
+        if (error || !data) {
+          setLogoStatus('error');
+          return;
+        }
+        setLogos(data as PartnerLogo[]);
+        setLogoStatus('ready');
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   return (
     <>
       <section className="relative overflow-hidden bg-forest-700">
@@ -61,23 +90,51 @@ export function PartnerPage() {
               <span className="hidden h-px flex-1 bg-gold-300/50 sm:block" />
             </div>
 
-            <div className="mt-6 overflow-hidden rounded-2xl border border-forest-200/40 bg-white/95 px-3 py-5 sm:px-5">
-              <div className="grid grid-cols-2 gap-x-2 gap-y-5 sm:grid-cols-4 lg:grid-cols-8 lg:gap-x-0">
-                {PARTNER_SHOWCASE.map((partner, index) => (
-                  <div
-                    key={partner.name}
-                    className={`flex min-h-24 flex-col items-center justify-center gap-2.5 px-2 text-center ${
-                      index !== PARTNER_SHOWCASE.length - 1 ? 'lg:border-r lg:border-forest-100' : ''
-                    } ${index % 2 === 0 ? 'border-r border-forest-100 lg:border-r' : 'border-r-0 lg:border-r'}`}
-                  >
-                    <img src={partner.logo} alt={`${partner.name} logo`} className="h-10 w-24 object-contain sm:h-11" loading="lazy" />
-                    <span className="text-[11px] font-semibold leading-tight text-dark-text/70 sm:text-xs">{partner.name}</span>
-                  </div>
-                ))}
-              </div>
+            <div className="mt-6 overflow-hidden rounded-2xl bg-white/95">
+              {logoStatus === 'loading' && (
+                <div className="grid grid-cols-3 gap-px bg-forest-100 sm:grid-cols-4 lg:grid-cols-6">
+                  {Array.from({ length: 6 }, (_, i) => (
+                    <div key={i} className="h-20 animate-pulse bg-white" />
+                  ))}
+                </div>
+              )}
+              {logoStatus === 'error' && (
+                <p className="px-6 py-10 text-center text-sm text-dark-text/70">We could not load our partners right now. Please refresh the page.</p>
+              )}
+              {logoStatus === 'ready' && logos.length === 0 && (
+                <p className="px-6 py-10 text-center text-sm text-dark-text/70">Partner logos will appear here soon.</p>
+              )}
+              {logoStatus === 'ready' && logos.length > 0 && (
+                <div className="grid grid-cols-3 gap-px bg-forest-100 sm:grid-cols-4 lg:grid-cols-6">
+                  {logos.map((partner) => {
+                    const logo = (
+                      <>
+                        <img src={partner.logo_url} alt={`${partner.name} logo`} className="h-9 max-w-full object-contain" loading="lazy" />
+                        <span className="w-full truncate text-center text-[11px] font-semibold leading-tight text-dark-text/70">{partner.name}</span>
+                      </>
+                    );
+                    const tileClass = 'flex h-24 flex-col items-center justify-center gap-1.5 bg-white px-2 py-2';
+                    return partner.website_url && HTTP_URL.test(partner.website_url) ? (
+                      <a
+                        key={partner.id}
+                        href={partner.website_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`${tileClass} transition-colors hover:bg-forest-50`}
+                      >
+                        {logo}
+                      </a>
+                    ) : (
+                      <div key={partner.id} className={tileClass}>
+                        {logo}
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
             </div>
             <p className="mt-4 text-center text-xs text-ivory/55">
-              Illustrative partner prospects and ecosystem categories only. Confirmed sponsors and exhibitors will be identified separately.
+              Partners and sponsors of Kenyan Farmers &amp; Exhibition.
             </p>
           </Reveal>
         </div>
