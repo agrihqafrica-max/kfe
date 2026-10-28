@@ -91,7 +91,7 @@ function Hero() {
         <Reveal delay={350}>
           <div className="relative flex flex-col">
             <img
-              src="/images/exhibitions.png"
+              src="/images/exhibitions.webp"
               alt="Livestock exhibition connected to real farm progress"
               className="block h-auto w-full object-contain"
               loading="eager"

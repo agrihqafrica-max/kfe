@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -114,18 +112,6 @@
     transform: translateY(0);
   }
 
-  .kfe-logo-motion {
-    animation: kfe-soft-fade 6s ease-in-out infinite;
-  }
-
-  @keyframes kfe-soft-fade {
-    0%, 100% {
-      opacity: 0;
-    }
-    50% {
-      opacity: 1;
-    }
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

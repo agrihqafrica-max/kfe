@@ -148,9 +148,10 @@ export function EventsPage() {
               {/* Poster image — clean, no overlay */}
               <div className="bg-forest-50">
                 <img
-                  src={nextEventPoster || '/images/exhibitions.png'}
+                  src={nextEventPoster || '/images/exhibitions.webp'}
                   alt={`${nextEvent.title} poster`}
                   className="block max-h-[560px] w-full object-contain"
+                  loading="lazy"
                 />
               </div>
 

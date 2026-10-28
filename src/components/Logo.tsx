@@ -19,7 +19,7 @@ export function Logo({ variant = 'dark', className = '' }: LogoProps) {
       <img
         src={profile.logo_url}
         alt={`${profile.name} logo`}
-        className="kfe-logo-motion h-12 w-12 shrink-0 rounded-full bg-white object-contain p-0.5 shadow-md ring-2 ring-gold-300/70 sm:h-14 sm:w-14"
+        className="h-12 w-12 shrink-0 rounded-full bg-white object-contain p-0.5 shadow-md ring-2 ring-gold-300/70 sm:h-14 sm:w-14"
       />
       <span className="hidden items-stretch gap-3 sm:flex">
         <span className={`w-[3px] shrink-0 rounded-full ${ruleColor}`} />
