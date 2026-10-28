@@ -4,9 +4,9 @@ import { Facebook, Instagram, Linkedin, Music2, Twitter, Youtube } from 'lucide-
 export const BRAND = {
   name: 'Kenyan Farmers & Exhibition',
   shortName: 'Kenyan Farmers & Exhibition',
-  email: 'info@kfexhibitions.co.ke',
-  phone: '0700000000',
-  whatsappUrl: 'https://wa.me/254700000000',
+  email: 'info@kfe.co.ke',
+  phone: '+254184227781',
+  whatsappUrl: 'https://wa.me/254184227781',
   location: 'Embu Town, Embu County, Kenya',
   logoPath: '/images/KFE_logo.jpeg',
   schedule: {

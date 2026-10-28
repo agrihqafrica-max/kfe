@@ -114,13 +114,8 @@
     transform: translateY(0);
   }
 
-  .kfe-logo-motion,
-  .kfe-tagline-motion {
+  .kfe-logo-motion {
     animation: kfe-soft-fade 6s ease-in-out infinite;
-  }
-
-  .kfe-tagline-motion {
-    animation-delay: 900ms;
   }
 
   @keyframes kfe-soft-fade {
