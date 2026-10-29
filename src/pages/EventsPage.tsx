@@ -25,7 +25,7 @@ interface DbEvent extends CountyEvent { id: string; poster_url: string | null; }
 interface GalleryImage { id: string; image_url: string; caption: string; }
 
 const EVENT_IMAGES = {
-  livestock: 'https://images.pexels.com/photos/33706301/pexels-photo-33706301.jpeg?auto=compress&cs=tinysrgb&h=900&w=1400',
+  livestock: '/images/livestock-in-practice.webp',
   farmers: 'https://images.pexels.com/photos/15835801/pexels-photo-15835801.jpeg?auto=compress&cs=tinysrgb&h=900&w=1400',
   dairy: 'https://images.pexels.com/photos/15835848/pexels-photo-15835848.jpeg?auto=compress&cs=tinysrgb&h=900&w=1400',
 };
