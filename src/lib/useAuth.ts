@@ -10,7 +10,6 @@ interface AuthState {
 
 export function useAuth(): AuthState & {
   signIn: (email: string, password: string) => Promise<{ error: string | null }>;
-  signUp: (email: string, password: string) => Promise<{ error: string | null }>;
   signOut: () => Promise<void>;
 } {
   const [state, setState] = useState<AuthState>({ user: null, session: null, loading: true });
@@ -40,16 +39,10 @@ export function useAuth(): AuthState & {
     return { error: error?.message ?? null };
   }, []);
 
-  const signUp = useCallback(async (email: string, password: string) => {
-    if (!supabase) return { error: 'Database not configured.' };
-    const { error } = await supabase.auth.signUp({ email, password });
-    return { error: error?.message ?? null };
-  }, []);
-
   const signOut = useCallback(async () => {
     if (!supabase) return;
     await supabase.auth.signOut();
   }, []);
 
-  return { ...state, signIn, signUp, signOut };
+  return { ...state, signIn, signOut };
 }

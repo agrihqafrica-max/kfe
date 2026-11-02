@@ -1,7 +1,7 @@
 import { useEffect, useState, useCallback } from 'react';
 import {
   Calendar, Users, Wheat, Handshake, ArrowLeftRight, Rocket, Trash2,
-  LogOut, ChevronDown, Inbox, LayoutDashboard, ImagePlus, XCircle, Award,
+  LogOut, ChevronDown, Inbox, LayoutDashboard, ImagePlus, XCircle, Award, Shield,
 } from 'lucide-react';
 import { useAuth } from '@/lib/useAuth';
 import { navigate } from '@/components/Router';
@@ -12,7 +12,7 @@ import { PartnerLogosPanel } from '@/components/admin/PartnerLogosPanel';
 import { BRAND } from '@/lib/brand';
 import { DEFAULT_PROFILE, type SiteProfile } from '@/lib/siteProfile';
 
-type Tab = 'overview' | 'profile' | 'events' | 'programmes' | 'livestock' | 'partners' | 'partnerLogos' | 'opportunities' | 'youth' | 'submissions';
+type Tab = 'overview' | 'profile' | 'events' | 'programmes' | 'livestock' | 'partners' | 'partnerLogos' | 'opportunities' | 'youth' | 'submissions' | 'security';
 
 const TABS: { id: Tab; label: string; icon: typeof Calendar }[] = [
   { id: 'overview', label: 'Overview', icon: LayoutDashboard },
@@ -25,6 +25,7 @@ const TABS: { id: Tab; label: string; icon: typeof Calendar }[] = [
   { id: 'opportunities', label: 'Opportunities', icon: ArrowLeftRight },
   { id: 'youth', label: 'Youth Opportunities', icon: Users },
   { id: 'submissions', label: 'Form Submissions', icon: Inbox },
+  { id: 'security', label: 'Security', icon: Shield },
 ];
 
 export function AdminPage() {
@@ -96,6 +97,7 @@ export function AdminPage() {
           {tab === 'opportunities' && <OpportunitiesPanel />}
           {tab === 'youth' && <YouthPanel />}
           {tab === 'submissions' && <SubmissionsPanel />}
+          {tab === 'security' && <SecurityPanel onSignOut={async () => { await signOut(); navigate('/admin/login'); }} />}
         </div>
       </div>
     </div>
@@ -733,6 +735,108 @@ function SubmissionsPanel() {
           ))}
         </div>
       )}
+    </div>
+  );
+}
+
+// ── Security ──
+function SecurityPanel({ onSignOut }: { onSignOut: () => void }) {
+  const { user } = useAuth();
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState<{ kind: 'success' | 'error'; text: string } | null>(null);
+
+  const handleChangePassword = async () => {
+    setMessage(null);
+    if (newPassword.length < 6) {
+      setMessage({ kind: 'error', text: 'Password must be at least 6 characters.' });
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      setMessage({ kind: 'error', text: 'The two passwords do not match.' });
+      return;
+    }
+    if (!supabase) {
+      setMessage({ kind: 'error', text: 'The database is not connected.' });
+      return;
+    }
+    setBusy(true);
+    const { error } = await supabase.auth.updateUser({ password: newPassword });
+    setBusy(false);
+    if (error) {
+      setMessage({ kind: 'error', text: error.message });
+      return;
+    }
+    setNewPassword('');
+    setConfirmPassword('');
+    setMessage({ kind: 'success', text: 'Password updated. Use the new password next time you sign in.' });
+  };
+
+  return (
+    <div>
+      <PanelHeader title="Security" desc="Manage your administrator account password." />
+      <div className="max-w-lg space-y-6">
+        <div className="rounded-2xl border border-forest-100 bg-white p-6 shadow-sm">
+          <div className="flex items-center gap-3 border-b border-forest-50 pb-4">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-forest-50 text-forest-600">
+              <Shield className="h-5 w-5" />
+            </span>
+            <div>
+              <p className="font-display text-sm font-bold text-dark-text">Signed-in account</p>
+              <p className="text-sm text-muted-text">{user?.email ?? 'Unknown'}</p>
+            </div>
+          </div>
+          <p className="mt-4 text-sm text-muted-text">
+            This is the only account that can access the admin dashboard. Only someone signed in
+            with these credentials can change the password below.
+          </p>
+        </div>
+
+        <div className="rounded-2xl border border-forest-100 bg-white p-6 shadow-sm">
+          <h3 className="font-display text-sm font-bold text-dark-text">Change admin password</h3>
+          <p className="mt-1 text-sm text-muted-text">Choose a strong password of at least 6 characters.</p>
+          <div className="mt-5 space-y-4">
+            <Field label="New password">
+              <input
+                type="password"
+                className={inputClass}
+                value={newPassword}
+                onChange={(e) => setNewPassword(e.target.value)}
+                placeholder="At least 6 characters"
+              />
+            </Field>
+            <Field label="Confirm new password">
+              <input
+                type="password"
+                className={inputClass}
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                placeholder="Re-enter the new password"
+              />
+            </Field>
+            {message && (
+              <p className={`rounded-lg px-3 py-2.5 text-sm font-semibold ${message.kind === 'success' ? 'bg-green-50 text-green-700' : 'bg-red-50 text-red-700'}`}>
+                {message.text}
+              </p>
+            )}
+            <div className="flex justify-end gap-3 pt-1">
+              <SaveButton onClick={handleChangePassword} busy={busy} />
+            </div>
+          </div>
+        </div>
+
+        <div className="rounded-2xl border border-red-100 bg-red-50/40 p-6">
+          <h3 className="font-display text-sm font-bold text-red-800">Sign out</h3>
+          <p className="mt-1 text-sm text-red-700/80">End your admin session. You will need to sign in again to return to the dashboard.</p>
+          <button
+            onClick={onSignOut}
+            className="mt-4 inline-flex items-center gap-2 rounded-xl bg-red-600 px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-red-700"
+          >
+            <LogOut className="h-4 w-4" /> Sign out
+          </button>
+        </div>
+      </div>
     </div>
   );
 }

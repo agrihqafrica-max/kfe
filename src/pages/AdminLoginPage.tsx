@@ -5,8 +5,7 @@ import { navigate } from '@/components/Router';
 import { BRAND } from '@/lib/brand';
 
 export function AdminLoginPage() {
-  const { signIn, signUp, user, loading } = useAuth();
-  const [mode, setMode] = useState<'signin' | 'signup'>('signin');
+  const { signIn, user, loading } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -29,14 +28,12 @@ export function AdminLoginPage() {
     e.preventDefault();
     setError(null);
     setBusy(true);
-    const fn = mode === 'signin' ? signIn : signUp;
-    const { error: err } = await fn(email.trim(), password);
+    const { error: err } = await signIn(email.trim(), password);
     setBusy(false);
     if (err) {
       setError(err);
-    } else if (mode === 'signup') {
-      setError('Account created. You are now signed in.');
-      setTimeout(() => navigate('/admin'), 500);
+    } else {
+      navigate('/admin');
     }
   };
 
@@ -52,21 +49,6 @@ export function AdminLoginPage() {
         </div>
 
         <div className="rounded-2xl border border-white/10 bg-white/5 p-6 shadow-2xl sm:p-8">
-          <div className="mb-6 flex gap-2 rounded-xl bg-white/5 p-1">
-            <button
-              onClick={() => { setMode('signin'); setError(null); }}
-              className={`flex-1 rounded-lg px-4 py-2 text-sm font-semibold transition-colors ${mode === 'signin' ? 'bg-gold-300 text-forest-900' : 'text-ivory/70 hover:text-white'}`}
-            >
-              Sign In
-            </button>
-            <button
-              onClick={() => { setMode('signup'); setError(null); }}
-              className={`flex-1 rounded-lg px-4 py-2 text-sm font-semibold transition-colors ${mode === 'signup' ? 'bg-gold-300 text-forest-900' : 'text-ivory/70 hover:text-white'}`}
-            >
-              Create Account
-            </button>
-          </div>
-
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
               <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-ivory/60">Email</label>
@@ -99,9 +81,7 @@ export function AdminLoginPage() {
             </div>
 
             {error && (
-              <p className={`rounded-lg px-4 py-2.5 text-sm ${error.includes('Account created') ? 'bg-green-500/15 text-green-300' : 'bg-red-500/15 text-red-300'}`}>
-                {error}
-              </p>
+              <p className="rounded-lg bg-red-500/15 px-4 py-2.5 text-sm text-red-300">{error}</p>
             )}
 
             <button
@@ -109,14 +89,14 @@ export function AdminLoginPage() {
               disabled={busy}
               className="flex w-full items-center justify-center gap-2 rounded-xl bg-gold-300 px-5 py-3 text-sm font-bold text-forest-900 transition-transform hover:scale-[1.02] disabled:opacity-50"
             >
-              {busy ? 'Please wait…' : (mode === 'signin' ? 'Sign In' : 'Create Account')}
+              {busy ? 'Please wait…' : 'Sign In'}
               <ArrowRight className="h-4 w-4" />
             </button>
           </form>
         </div>
 
         <p className="mt-6 text-center text-xs text-ivory/40">
-          {mode === 'signin' ? 'Need an admin account? Switch to Create Account.' : 'Already have an account? Switch to Sign In.'}
+          Restricted area. Authorised administrators only.
         </p>
       </div>
     </div>
