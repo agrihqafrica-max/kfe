@@ -2,9 +2,10 @@ import { ArrowRight, Rocket, Lightbulb, Users, Banknote } from 'lucide-react';
 import { navigate } from '@/components/Router';
 import { Section, Reveal, SectionHeading, CTASection } from '@/components/Section';
 import { DynamicForm } from '@/components/DynamicForm';
-import { YOUTH_OPPORTUNITIES } from '@/data/partners';
+import { useYouthOpportunities } from '@/lib/useDatabaseData';
 
 export function YouthEnterprisePage() {
+  const { youthOpportunities } = useYouthOpportunities();
   const journey = [
     { icon: Lightbulb, title: 'Discover a market need', desc: 'Identify a real demand in the local livestock sector that a business could meet.' },
     { icon: Rocket, title: 'Develop a business concept', desc: 'Shape the idea into a practical, costed business proposal with a clear customer.' },
@@ -27,7 +28,7 @@ export function YouthEnterprisePage() {
               </h1>
               <p className="mt-5 text-lg leading-relaxed text-ivory/80 text-pretty">
                 A launch platform for young people building serious businesses across production,
-                services, technology, processing and markets in Kenya’s livestock economy.
+                services, technology, processing and markets in Kenya's livestock economy.
               </p>
               <div className="mt-7 flex flex-wrap items-center gap-3">
                 <button onClick={() => navigate('/get-involved')} className="btn-gold">
@@ -89,7 +90,7 @@ export function YouthEnterprisePage() {
           description="The Launchpad supports enterprises across the entire livestock value chain."
         />
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {YOUTH_OPPORTUNITIES.map((opp, i) => (
+          {youthOpportunities.map((opp, i) => (
             <Reveal key={opp.title} delay={i * 50}>
               <div className="card h-full p-5">
                 <h3 className="font-display text-[15px] font-bold text-dark-text">{opp.title}</h3>

@@ -3,7 +3,8 @@ import { ArrowRight, Handshake } from 'lucide-react';
 import { navigate } from '@/components/Router';
 import { Section, Reveal, SectionHeading, CTASection } from '@/components/Section';
 import { DynamicForm } from '@/components/DynamicForm';
-import { PARTNER_CATEGORIES } from '@/data/partners';
+import { usePartnerCategories } from '@/lib/useDatabaseData';
+import { getIcon } from '@/lib/iconRegistry';
 import { supabase } from '@/lib/supabase';
 
 interface PartnerLogo {
@@ -18,6 +19,7 @@ type LogoStatus = 'loading' | 'ready' | 'error';
 const HTTP_URL = /^https?:\/\//i;
 
 export function PartnerPage() {
+  const { partnerCategories } = usePartnerCategories();
   const [logos, setLogos] = useState<PartnerLogo[]>([]);
   const [logoStatus, setLogoStatus] = useState<LogoStatus>('loading');
 
@@ -148,8 +150,8 @@ Examples of Potential Connections
         />
 
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {PARTNER_CATEGORIES.map((partner, i) => {
-            const Icon = partner.icon;
+          {partnerCategories.map((partner, i) => {
+            const Icon = getIcon(partner.iconKey);
             return (
               <Reveal key={partner.name} delay={i * 50}>
                 <div className="card h-full p-6">

@@ -1,0 +1,56 @@
+import type { LucideIcon } from 'lucide-react';
+import {
+  BookOpenCheck,
+  Rocket,
+  FlaskConical,
+  ArrowLeftRight,
+  ChartLine as LineChart,
+  ClipboardCheck,
+  Lightbulb,
+  Handshake,
+  TrendingUp,
+  Milk,
+  Beef,
+  Grape,
+  Bird,
+  Drumstick,
+  Building2,
+  GraduationCap,
+  Stethoscope,
+  Wheat,
+  Cpu,
+  Factory,
+  Banknote,
+  Globe2,
+  Users,
+} from 'lucide-react';
+
+export const ICON_REGISTRY: Record<string, LucideIcon> = {
+  BookOpenCheck,
+  Rocket,
+  FlaskConical,
+  ArrowLeftRight,
+  LineChart,
+  ClipboardCheck,
+  Lightbulb,
+  Handshake,
+  TrendingUp,
+  Milk,
+  Beef,
+  Grape,
+  Bird,
+  Drumstick,
+  Building2,
+  GraduationCap,
+  Stethoscope,
+  Wheat,
+  Cpu,
+  Factory,
+  Banknote,
+  Globe2,
+  Users,
+};
+
+export function getIcon(key: string): LucideIcon {
+  return ICON_REGISTRY[key] ?? BookOpenCheck;
+}

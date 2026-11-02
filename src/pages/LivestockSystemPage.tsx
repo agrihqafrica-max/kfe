@@ -1,14 +1,25 @@
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { navigate } from '@/components/Router';
 import { PageHero, Section, Reveal, SectionHeading, CTASection } from '@/components/Section';
-import { LIVESTOCK_SYSTEMS } from '@/data/livestockSystems';
+import { useLivestockSystem } from '@/lib/useDatabaseData';
+import { getIcon } from '@/lib/iconRegistry';
 
 interface LivestockSystemPageProps {
   slug: string;
 }
 
 export function LivestockSystemPage({ slug }: LivestockSystemPageProps) {
-  const system = LIVESTOCK_SYSTEMS.find((s) => s.slug === slug);
+  const { system, loading } = useLivestockSystem(slug);
+
+  if (loading) {
+    return (
+      <Section className="bg-ivory">
+        <div className="mx-auto max-w-md text-center">
+          <p className="text-muted-text">Loading…</p>
+        </div>
+      </Section>
+    );
+  }
 
   if (!system) {
     return (
@@ -24,7 +35,7 @@ export function LivestockSystemPage({ slug }: LivestockSystemPageProps) {
     );
   }
 
-  const Icon = system.icon;
+  const Icon = getIcon(system.iconKey);
 
   const sections = [
     { key: 'breeding', label: 'Genetics & Breeding' },

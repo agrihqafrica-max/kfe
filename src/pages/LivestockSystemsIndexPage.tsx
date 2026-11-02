@@ -1,9 +1,12 @@
 import { ArrowRight } from 'lucide-react';
 import { navigate } from '@/components/Router';
 import { PageHero, Section, Reveal, CTASection } from '@/components/Section';
-import { LIVESTOCK_SYSTEMS } from '@/data/livestockSystems';
+import { useLivestockSystems } from '@/lib/useDatabaseData';
+import { getIcon } from '@/lib/iconRegistry';
 
 export function LivestockSystemsIndexPage() {
+  const { livestockSystems } = useLivestockSystems();
+
   return (
     <>
       <PageHero
@@ -15,8 +18,8 @@ export function LivestockSystemsIndexPage() {
 
       <Section className="bg-ivory">
         <div className="grid gap-6 md:grid-cols-2">
-          {LIVESTOCK_SYSTEMS.map((system, i) => {
-            const Icon = system.icon;
+          {livestockSystems.map((system, i) => {
+            const Icon = getIcon(system.iconKey);
             return (
               <Reveal key={system.slug} delay={i * 80}>
                 <button

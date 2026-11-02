@@ -1,9 +1,13 @@
 import { ArrowRight } from 'lucide-react';
 import { navigate } from '@/components/Router';
 import { PageHero, Section, Reveal, SectionHeading, CTASection } from '@/components/Section';
-import { PROGRAMMES, CONNECT_STEPS } from '@/data/programmes';
+import { useProgrammes, useConnectSteps } from '@/lib/useDatabaseData';
+import { getIcon } from '@/lib/iconRegistry';
 
 export function ProgrammesIndexPage() {
+  const { programmes } = useProgrammes();
+  const { connectSteps } = useConnectSteps();
+
   return (
     <>
       <PageHero
@@ -27,8 +31,8 @@ export function ProgrammesIndexPage() {
         />
 
         <div className="mt-12 grid gap-5 lg:grid-cols-5">
-          {CONNECT_STEPS.map((step, i) => {
-            const Icon = step.icon;
+          {connectSteps.map((step, i) => {
+            const Icon = getIcon(step.iconKey);
             return (
               <Reveal key={step.verb} delay={i * 80}>
                 <div className="card h-full p-6 text-center">
@@ -51,8 +55,8 @@ export function ProgrammesIndexPage() {
         />
 
         <div className="mt-12 grid gap-6">
-          {PROGRAMMES.map((p, i) => {
-            const Icon = p.icon;
+          {programmes.map((p, i) => {
+            const Icon = getIcon(p.iconKey);
             return (
               <Reveal key={p.slug} delay={i * 60}>
                 <button
