@@ -48,14 +48,10 @@ export function Header() {
             </div>
             <ExhibitionHologram />
             <div className="flex shrink-0 items-center gap-1" aria-label="Social media">
-              {socialProfiles.map(({ label, icon: Icon, url }) => url ? (
-                <a key={label} href={url} target="_blank" rel="noreferrer" aria-label={label} className="flex h-6 w-6 items-center justify-center rounded text-ivory/70 transition-colors hover:bg-white/10 hover:text-gold-300 focus-visible:ring-2 focus-visible:ring-gold-300">
+              {socialProfiles.map(({ label, icon: Icon, url, hoverClass }) => (
+                <a key={label} href={url} target="_blank" rel="noreferrer" aria-label={label} className={`flex h-6 w-6 items-center justify-center rounded border border-transparent text-ivory/70 transition-colors focus-visible:ring-2 focus-visible:ring-gold-300 ${hoverClass}`}>
                   <Icon className="h-3.5 w-3.5" />
                 </a>
-              ) : (
-                <span key={label} title={`${label} profile URL pending`} aria-label={`${label} profile URL pending`} className="flex h-6 w-6 items-center justify-center rounded text-ivory/35">
-                  <Icon className="h-3.5 w-3.5" />
-                </span>
               ))}
             </div>
           </div>

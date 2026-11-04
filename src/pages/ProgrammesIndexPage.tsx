@@ -1,12 +1,11 @@
 import { ArrowRight } from 'lucide-react';
 import { navigate } from '@/components/Router';
 import { PageHero, Section, Reveal, SectionHeading, CTASection } from '@/components/Section';
-import { useProgrammes, useConnectSteps } from '@/lib/useDatabaseData';
+import { useProgrammes } from '@/lib/useDatabaseData';
 import { getIcon } from '@/lib/iconRegistry';
 
 export function ProgrammesIndexPage() {
   const { programmes } = useProgrammes();
-  const { connectSteps } = useConnectSteps();
 
   return (
     <>
@@ -21,32 +20,6 @@ export function ProgrammesIndexPage() {
           <button onClick={() => navigate('/results')} className="btn-outline-light">See How We Measure Impact</button>
         </div>
       </PageHero>
-
-      <Section className="bg-ivory">
-        <SectionHeading
-          eyebrow="The Model"
-          title="From exhibition to lasting results."
-          description="Each programme plays a distinct role. Together they form a system that follows participants from first assessment to verified outcomes."
-          align="center"
-        />
-
-        <div className="mt-12 grid gap-5 lg:grid-cols-5">
-          {connectSteps.map((step, i) => {
-            const Icon = getIcon(step.iconKey);
-            return (
-              <Reveal key={step.verb} delay={i * 80}>
-                <div className="card h-full p-6 text-center">
-                  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-forest-50 text-forest-600">
-                    <Icon className="h-6 w-6" />
-                  </div>
-                  <h3 className="mt-4 font-display text-base font-bold text-dark-text">{step.verb}</h3>
-                  <p className="mt-2 text-sm text-muted-text text-pretty">{step.description}</p>
-                </div>
-              </Reveal>
-            );
-          })}
-        </div>
-      </Section>
 
       <Section className="bg-white">
         <SectionHeading

@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import type { LucideIcon } from 'lucide-react';
-import { Facebook, Instagram, Linkedin, Music2, Twitter, Youtube } from 'lucide-react';
+import type { ComponentType } from 'react';
+import { Facebook, Instagram, Linkedin, Youtube } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
+import { TikTokLogo, XLogo } from '@/components/SocialLogos';
 
 export interface SiteProfile {
   id: string;
@@ -62,17 +63,19 @@ export function useSiteProfile() {
 
 export interface SiteSocialProfile {
   label: string;
-  icon: LucideIcon;
-  url: string | null;
+  icon: ComponentType<{ className?: string }>;
+  url: string;
+  hoverClass: string;
 }
 
 export function getSocialProfiles(profile: SiteProfile): SiteSocialProfile[] {
-  return [
-    { label: 'Facebook', icon: Facebook, url: profile.facebook_url },
-    { label: 'Instagram', icon: Instagram, url: profile.instagram_url },
-    { label: 'LinkedIn', icon: Linkedin, url: profile.linkedin_url },
-    { label: 'X', icon: Twitter, url: profile.x_url },
-    { label: 'YouTube', icon: Youtube, url: profile.youtube_url },
-    { label: 'TikTok', icon: Music2, url: profile.tiktok_url },
+  const all: { label: string; icon: ComponentType<{ className?: string }>; url: string | null; hoverClass: string }[] = [
+    { label: 'Facebook', icon: Facebook, url: profile.facebook_url, hoverClass: 'hover:bg-[#1877f2] hover:border-[#1877f2] hover:text-white' },
+    { label: 'Instagram', icon: Instagram, url: profile.instagram_url, hoverClass: 'hover:bg-[#e1306c] hover:border-[#e1306c] hover:text-white' },
+    { label: 'LinkedIn', icon: Linkedin, url: profile.linkedin_url, hoverClass: 'hover:bg-[#0a66c2] hover:border-[#0a66c2] hover:text-white' },
+    { label: 'X', icon: XLogo, url: profile.x_url, hoverClass: 'hover:bg-black hover:border-black hover:text-white' },
+    { label: 'YouTube', icon: Youtube, url: profile.youtube_url, hoverClass: 'hover:bg-[#ff0000] hover:border-[#ff0000] hover:text-white' },
+    { label: 'TikTok', icon: TikTokLogo, url: profile.tiktok_url, hoverClass: 'hover:bg-black hover:border-black hover:text-white' },
   ];
+  return all.filter((p): p is SiteSocialProfile => Boolean(p.url));
 }

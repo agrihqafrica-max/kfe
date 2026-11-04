@@ -62,14 +62,10 @@ export function Footer() {
             </div>
 
             <div className="mt-5 flex items-center gap-1.5">
-              {socialProfiles.map(({ label, icon: Icon, url }) => url ? (
-                <a key={label} href={url} target="_blank" rel="noreferrer" aria-label={label} className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/5 text-ivory/60 transition-all hover:bg-gold-300 hover:text-forest-800">
+              {socialProfiles.map(({ label, icon: Icon, url, hoverClass }) => (
+                <a key={label} href={url} target="_blank" rel="noreferrer" aria-label={label} className={`flex h-8 w-8 items-center justify-center rounded-lg border border-transparent bg-white/5 text-ivory/60 transition-all focus-visible:ring-2 focus-visible:ring-gold-300 ${hoverClass}`}>
                   <Icon className="h-4 w-4" />
                 </a>
-              ) : (
-                <span key={label} title={`${label} profile URL pending`} className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/5 text-ivory/25">
-                  <Icon className="h-4 w-4" />
-                </span>
               ))}
             </div>
 

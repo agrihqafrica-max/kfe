@@ -135,9 +135,6 @@ Examples of Potential Connections
                 </div>
               )}
             </div>
-            <p className="mt-4 text-center text-sm leading-relaxed text-ivory/75 text-pretty">
-              These are examples of potential connections. They are not presented as confirmed participating organisations, signed partnerships or guaranteed services. Actual connections depend on the specific edition, exhibitors present and farmer needs identified.
-            </p>
           </Reveal>
         </div>
       </section>

@@ -144,24 +144,6 @@ export function EventsPage() {
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-muted-text">{nextEvent.theme}</p>
 
-                <dl className="mt-5 space-y-3 border-t border-forest-50 pt-4">
-                  <div className="flex items-center gap-3">
-                    <Calendar className="h-4 w-4 shrink-0 text-forest-600" />
-                    <dt className="text-xs font-bold uppercase tracking-wider text-muted-text">Date</dt>
-                    <dd className="ml-auto text-sm font-semibold text-dark-text">{nextEvent.date}</dd>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <Clock className="h-4 w-4 shrink-0 text-forest-600" />
-                    <dt className="text-xs font-bold uppercase tracking-wider text-muted-text">Time</dt>
-                    <dd className="ml-auto text-sm font-semibold text-dark-text">{nextEvent.time}</dd>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <MapPin className="h-4 w-4 shrink-0 text-forest-600" />
-                    <dt className="text-xs font-bold uppercase tracking-wider text-muted-text">Venue</dt>
-                    <dd className="ml-auto text-sm font-semibold text-dark-text">{nextEvent.venue}</dd>
-                  </div>
-                </dl>
-
                 <button
                   onClick={() => navigate('/get-involved')}
                   className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-forest-700 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-forest-600"
@@ -297,6 +279,12 @@ function EventFact({ icon: Icon, label, value }: { icon: typeof Calendar; label:
 
 function ImpactCard({ icon: Icon, title, text }: { icon: typeof Users; title: string; text: string }) {
   return <div className="rounded-2xl border border-white/10 bg-white/5 p-5"><Icon className="h-5 w-5 text-gold-300" /><h3 className="mt-4 font-display text-base font-bold text-white">{title}</h3><p className="mt-2 text-base leading-relaxed text-ivory/80">{text}</p></div>;
+}
+
+interface GalleryImage {
+  id: string;
+  image_url: string;
+  caption: string;
 }
 
 function TimelineEvent({ event, index, gallery }: { event: CountyEvent; index: number; gallery: GalleryImage[] }) {

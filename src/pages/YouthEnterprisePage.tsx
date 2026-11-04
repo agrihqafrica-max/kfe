@@ -43,7 +43,7 @@ export function YouthEnterprisePage() {
           <Reveal delay={120}>
             <div className="relative overflow-hidden rounded-3xl border border-white/10 shadow-2xl">
               <img
-                src="https://images.pexels.com/photos/17749483/pexels-photo-17749483.jpeg?auto=compress&cs=tinysrgb&h=900&w=1400"
+                src="/images/x.jpg"
                 alt="Young African livestock entrepreneurs tending cattle in a green pasture"
                 className="aspect-[4/3] w-full object-cover"
                 loading="eager"
@@ -102,36 +102,12 @@ export function YouthEnterprisePage() {
       </Section>
 
       <Section className="bg-navy-500 text-ivory">
-        <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
+        <div className="mx-auto max-w-4xl">
           <Reveal>
-            <div>
-              <p className="eyebrow-gold">
-                <span className="h-px w-6 bg-current opacity-40" />
-                Honest Expectations
-              </p>
-              <h2 className="mt-4 font-display text-3xl font-extrabold text-white text-balance">
-                No false promises. Real preparation, real connections, real follow-up.
-              </h2>
-              <ul className="mt-6 space-y-3 text-ivory/85">
-                {[
-                  'We do not promise financing, guaranteed business success or jobs.',
-                  'Applications and referrals reflect actual programme arrangements.',
-                  'Mentor-supported, not classroom-only.',
-                  'Followed up to track real business outcomes.',
-                ].map((point) => (
-                  <li key={point} className="flex items-start gap-3 text-sm">
-                    <ArrowRight className="mt-0.5 h-4 w-4 shrink-0 text-gold-300" />
-                    {point}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
-          <Reveal delay={120}>
             <img
-              src="https://images.pexels.com/photos/17749483/pexels-photo-17749483.jpeg?auto=compress&cs=tinysrgb&h=800&w=700"
+              src="/images/youth-entrepreneurs.jpg"
               alt="Young livestock entrepreneurs tending cattle in Kenya"
-              className="aspect-[4/5] w-full rounded-3xl object-cover shadow-2xl"
+              className="aspect-[3/2] w-full rounded-3xl object-cover shadow-2xl"
               loading="lazy"
             />
           </Reveal>

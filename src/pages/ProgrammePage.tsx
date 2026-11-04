@@ -2,17 +2,24 @@ import { ArrowRight, ArrowLeft, Check, AlertCircle, Link2 } from 'lucide-react';
 import { navigate } from '@/components/Router';
 import { PageHero, Section, Reveal, SectionHeading, CTASection } from '@/components/Section';
 import { DynamicForm } from '@/components/DynamicForm';
-import { PROGRAMMES } from '@/data/programmes';
-import { LIVESTOCK_SYSTEMS } from '@/data/livestockSystems';
-import { YOUTH_OPPORTUNITIES } from '@/data/partners';
-import { OPPORTUNITIES, OPPORTUNITY_CATEGORIES } from '@/data/opportunities';
+import { getIcon } from '@/lib/iconRegistry';
+import { useLivestockSystems, useOpportunities, useProgramme, useYouthOpportunities } from '@/lib/useDatabaseData';
 
 interface ProgrammePageProps {
   slug: string;
 }
 
 export function ProgrammePage({ slug }: ProgrammePageProps) {
-  const programme = PROGRAMMES.find((p) => p.slug === slug);
+  const { programme, loading } = useProgramme(slug);
+  const { livestockSystems } = useLivestockSystems();
+
+  if (loading) {
+    return (
+      <Section className="bg-ivory">
+        <p className="text-center text-muted-text">Loading programme...</p>
+      </Section>
+    );
+  }
 
   if (!programme) {
     return (
@@ -124,8 +131,8 @@ export function ProgrammePage({ slug }: ProgrammePageProps) {
         />
 
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {LIVESTOCK_SYSTEMS.map((system) => {
-            const SysIcon = system.icon;
+          {livestockSystems.map((system) => {
+            const SysIcon = getIcon(system.iconKey);
             return (
               <Reveal key={system.slug}>
                 <button
@@ -343,6 +350,7 @@ function PassportContent() {
 }
 
 function YouthContent() {
+  const { youthOpportunities } = useYouthOpportunities();
   return (
     <Section className="bg-forest-50/60">
       <SectionHeading
@@ -351,7 +359,7 @@ function YouthContent() {
         description="The Youth Launchpad supports enterprises across the livestock value chain — from fodder to processing."
       />
       <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {YOUTH_OPPORTUNITIES.map((opp, i) => (
+        {youthOpportunities.map((opp, i) => (
           <Reveal key={opp.title} delay={i * 50}>
             <div className="card h-full p-5">
               <h3 className="font-display text-[15px] font-bold text-dark-text">{opp.title}</h3>
@@ -360,18 +368,6 @@ function YouthContent() {
           </Reveal>
         ))}
       </div>
-      <Reveal>
-        <div className="mt-8 rounded-2xl border border-gold-200 bg-gold-50/60 p-5">
-          <div className="flex items-start gap-3">
-            <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-gold-600" />
-            <p className="text-sm text-dark-text/80">
-              <span className="font-semibold">Honest expectations:</span> The programme does not
-              promise financing, guaranteed business success or jobs. Applications and referral
-              opportunities reflect actual programme arrangements.
-            </p>
-          </div>
-        </div>
-      </Reveal>
     </Section>
   );
 }
@@ -439,6 +435,8 @@ function DemoContent() {
 }
 
 function ExchangeContent() {
+  const { opportunities } = useOpportunities();
+  const opportunityCategories = Array.from(new Set(opportunities.map((o) => o.category)));
   const needs = [
     'Buyers seeking reliable livestock products',
     'Farmers seeking breeding or technical services',
@@ -505,7 +503,7 @@ function ExchangeContent() {
           </p>
 
           <div className="mt-5 grid gap-3 md:grid-cols-2">
-            {OPPORTUNITIES.slice(0, 4).map((opp) => (
+            {opportunities.slice(0, 4).map((opp) => (
               <div key={opp.id} className="card p-5">
                 <div className="flex items-start justify-between gap-3">
                   <div>
@@ -523,7 +521,7 @@ function ExchangeContent() {
           </div>
 
           <div className="mt-5 flex flex-wrap gap-2">
-            {OPPORTUNITY_CATEGORIES.slice(0, 6).map((cat) => (
+            {opportunityCategories.slice(0, 6).map((cat) => (
               <span key={cat} className="rounded-full border border-forest-100 bg-white px-3 py-1 text-xs font-medium text-muted-text">{cat}</span>
             ))}
           </div>

@@ -1,9 +1,8 @@
 import { ArrowRight, Calendar, MapPin, Clock, Sparkles, Users, Dna, Wheat, Stethoscope, Cpu, Factory, Banknote, Building2, GraduationCap, FlaskConical, Handshake, Rocket, ClipboardCheck, TrendingUp, CircleAlert as AlertCircle, Check } from 'lucide-react';
 import { navigate } from '@/components/Router';
 import { Section, Reveal, SectionHeading } from '@/components/Section';
-import { EMBU_EVENT } from '@/data/programmes';
-import { LIVESTOCK_SYSTEMS } from '@/data/livestockSystems';
-import { PARTNER_CATEGORIES } from '@/data/partners';
+import { getIcon } from '@/lib/iconRegistry';
+import { useCountyEvents, useLivestockSystems, usePartnerCategories } from '@/lib/useDatabaseData';
 import type { LucideIcon } from 'lucide-react';
 
 export function HomePage() {
@@ -120,7 +119,7 @@ function NeedsToSolutionsSection() {
       <SectionHeading
         eyebrow="The Meeting Point"
         title="What Farmers Need. What the Livestock Ecosystem Can Provide."
-        description="The exhibition creates a structured meeting point between real needs and relevant solutions — not a casual walk through stalls. These are examples of potential connections, not confirmed participants or guaranteed services."
+        description="The exhibition creates a structured meeting point between real needs and relevant solutions — not a casual walk through stalls."
         align="center"
       />
 
@@ -163,19 +162,6 @@ function NeedsToSolutionsSection() {
           </Reveal>
         </div>
 
-        <Reveal delay={300}>
-          <div className="mt-8 rounded-2xl border border-gold-200 bg-gold-50/60 p-5">
-            <div className="flex items-start gap-3">
-              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-gold-600" />
-              <p className="text-sm text-dark-text/80">
-                <span className="font-semibold">These are examples of potential connections.</span> We do
-                not present them as confirmed participating organisations, signed partnerships or
-                guaranteed services. Actual connections depend on the specific edition, exhibitors
-                present and farmer needs identified.
-              </p>
-            </div>
-          </div>
-        </Reveal>
       </div>
     </Section>
   );
@@ -288,6 +274,7 @@ function EcosystemSection() {
 /* ─── 4. FIVE LIVESTOCK SYSTEMS ─── */
 
 function LivestockSystemsSection() {
+  const { livestockSystems } = useLivestockSystems();
   return (
     <Section className="bg-white">
       <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
@@ -303,8 +290,8 @@ function LivestockSystemsSection() {
       </div>
 
       <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {LIVESTOCK_SYSTEMS.map((system, i) => {
-          const Icon = system.icon;
+        {livestockSystems.map((system, i) => {
+          const Icon = getIcon(system.iconKey);
           const isLarge = i === 0;
           return (
             <Reveal key={system.slug} delay={i * 80}>
@@ -493,6 +480,8 @@ const EDITIONS = [
 ];
 
 function ScheduleSection() {
+  const { events } = useCountyEvents();
+  const featuredEvent = events[0];
   return (
     <Section className="bg-ivory">
       <SectionHeading
@@ -528,19 +517,20 @@ function ScheduleSection() {
       </div>
 
       {/* Featured upcoming event */}
+      {featuredEvent && (
       <Reveal>
         <div className="mt-10 overflow-hidden rounded-3xl border border-forest-100/70 bg-white shadow-sm">
           <div className="grid gap-8 p-7 sm:p-10 lg:grid-cols-[1.2fr_1fr] lg:items-center">
             <div>
               <div className="inline-flex items-center gap-2 rounded-full bg-forest-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-forest-700">
-                <Sparkles className="h-3.5 w-3.5" /> Featured · {EMBU_EVENT.county}
+                <Sparkles className="h-3.5 w-3.5" /> Featured · {featuredEvent.county}
               </div>
-              <h3 className="mt-4 font-display text-2xl font-extrabold text-dark-text text-balance">{EMBU_EVENT.title}</h3>
-              <p className="mt-3 text-lg italic text-forest-600 text-pretty">“{EMBU_EVENT.theme}”</p>
+              <h3 className="mt-4 font-display text-2xl font-extrabold text-dark-text text-balance">{featuredEvent.title}</h3>
+              <p className="mt-3 text-lg italic text-forest-600 text-pretty">“{featuredEvent.theme}”</p>
               <div className="mt-6 grid gap-3 sm:grid-cols-2">
-                <ScheduleDetail icon={Calendar} label="Date" value={EMBU_EVENT.date} />
-                <ScheduleDetail icon={Clock} label="Time" value={EMBU_EVENT.time} />
-                <ScheduleDetail icon={MapPin} label="Venue" value={EMBU_EVENT.venue} />
+                <ScheduleDetail icon={Calendar} label="Date" value={featuredEvent.date} />
+                <ScheduleDetail icon={Clock} label="Time" value={featuredEvent.time} />
+                <ScheduleDetail icon={MapPin} label="Venue" value={featuredEvent.venue} />
                 <ScheduleDetail icon={Sparkles} label="Status" value="Confirmed details" />
               </div>
               <div className="mt-6 flex flex-col gap-3 sm:flex-row">
@@ -562,13 +552,14 @@ function ScheduleSection() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-forest-900/50 to-transparent" />
               <div className="absolute bottom-4 left-4 rounded-xl border border-white/20 bg-forest-900/70 px-4 py-2.5 backdrop-blur-md">
-                <p className="text-xs font-semibold uppercase tracking-wider text-gold-300">{EMBU_EVENT.county}</p>
-                <p className="font-display text-sm font-bold text-white">{EMBU_EVENT.venue}</p>
+                <p className="text-xs font-semibold uppercase tracking-wider text-gold-300">{featuredEvent.county}</p>
+                <p className="font-display text-sm font-bold text-white">{featuredEvent.venue}</p>
               </div>
             </div>
           </div>
         </div>
       </Reveal>
+      )}
     </Section>
   );
 }
@@ -599,6 +590,7 @@ const PARTICIPATION_ROUTES = [
 ];
 
 function ParticipationSection() {
+  const { partnerCategories } = usePartnerCategories();
   return (
     <Section className="bg-white">
       <SectionHeading
@@ -637,8 +629,8 @@ function ParticipationSection() {
             Partner categories we work with
           </p>
           <div className="mt-5 flex flex-wrap justify-center gap-2">
-            {PARTNER_CATEGORIES.map((cat) => {
-              const Icon = cat.icon;
+            {partnerCategories.map((cat) => {
+              const Icon = getIcon(cat.iconKey);
               return (
                 <span
                   key={cat.name}
