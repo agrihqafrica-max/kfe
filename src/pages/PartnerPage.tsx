@@ -109,7 +109,7 @@ Event Sponsors & Partners
               {logoStatus === 'ready' && logos.length > 0 && (
                 <div className="grid grid-cols-3 gap-px bg-forest-100 sm:grid-cols-4 lg:grid-cols-6">
                   {logos.map((partner) => {
-                    const isNameOnly = partner.name.trim().toLowerCase() === 'jostar';
+                    const isNameOnly = !partner.logo_url || partner.name.trim().toLowerCase().startsWith('jostar');
                     const logo = (
                       <>
                         {isNameOnly ? (
