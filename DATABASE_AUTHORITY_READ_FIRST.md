@@ -118,10 +118,26 @@ No edge functions are currently deployed. Any new function must send its own COR
 
 Checks performed when this document was written:
 
-- The authoritative database is reachable through the Supabase tooling and returns the tables listed in section 6 with data present.
+- The authoritative database is reachable through the Supabase tooling and returns the tables listed in section 6. See section 12 for the current live data and administrator status.
 - Storage buckets `event-images` and `partner-logos` exist and are public.
 - The application's only database client is `src/lib/supabase.ts`, configured from `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`. No second database client, local database (such as PGlite), or alternate connection configuration was found in the source.
 - No edge functions are deployed.
 - No `.env` file exists in the working copy. Values come from the Bolt environment.
 
 If any of these facts change, update this document in the same change.
+
+
+## 12. Live verification update — 2026-12-19
+
+The live project was rechecked against this document.
+
+- Project is reachable and healthy on PostgreSQL 17.
+- The 11 public application tables exist and all have RLS enabled.
+- The event-recap migration is applied: `events` now includes `slug`, `summary`, `description`, `highlights`, `video_url`, and `published`.
+- The RLS/index optimisation migration is also applied. The performance advisor no longer reports the auth RLS initialisation-plan warnings or the missing event-gallery foreign-key index; the new gallery index is naturally unused until gallery records exist.
+- Public storage buckets `event-images` and `partner-logos` exist.
+- Public content tables are currently empty; `site_profile` has its single profile row. No content seed has been imported yet.
+- The admin allowlist currently has no member. An Auth account exists, but it does not match the pending invitation email, so no admin membership has been granted. Confirm the intended administrator email before changing the invitation.
+- `private.site_admin_invites` has RLS disabled, but the `private` schema has no USAGE grant to `anon` or `authenticated`, and the table grants are limited to `postgres`. The Supabase advisor still flags the missing RLS setting. Review and remediate this warning with a deliberate private-schema policy design; do not expose this table to browser roles.
+- The source code now checks the `site_admins` allowlist on login/dashboard access and does not report form success when Supabase is unavailable.
+- The old setup instructions claiming forms are local-only have been replaced by this guide.

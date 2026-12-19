@@ -29,10 +29,10 @@ const TABS: { id: Tab; label: string; icon: typeof Calendar }[] = [
 ];
 
 export function AdminPage() {
-  const { user, loading, signOut } = useAuth();
+  const { user, loading, isAdmin, adminCheckLoading, signOut } = useAuth();
   const [tab, setTab] = useState<Tab>('overview');
 
-  if (loading) {
+  if (loading || adminCheckLoading) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-forest-900">
         <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/20 border-t-gold-300" />
@@ -40,7 +40,7 @@ export function AdminPage() {
     );
   }
 
-  if (!user) {
+  if (!user || !isAdmin) {
     navigate('/admin/login');
     return null;
   }
@@ -236,7 +236,7 @@ interface EventRow {
 interface GalleryImage { id: string; event_id: string; image_url: string; caption: string; sort_order: number; }
 
 function EventsPanel() {
-  const { rows, loading, save, remove } = useTable<EventRow>('events');
+  const { rows, loading, save, remove, error } = useTable<EventRow>('events');
   const [editing, setEditing] = useState<EventRow | null>(null);
   const [busy, setBusy] = useState(false);
   const [gallery, setGallery] = useState<GalleryImage[]>([]);
@@ -309,6 +309,7 @@ function EventsPanel() {
   return (
     <div>
       <PanelHeader title="Events" desc="Manage county exhibition events, posters and galleries." onAdd={() => { setEditing(blank()); setGallery([]); }} />
+      {error && <p role="alert" className="mb-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
       {loading ? <p className="text-muted-text">Loading…</p> : (
         <div className="space-y-3">
           {rows.map((r) => (
@@ -427,7 +428,7 @@ interface ProgrammeRow {
   sort_order: number;
 }
 function ProgrammesPanel() {
-  const { rows, loading, save, remove } = useTable<ProgrammeRow>('programmes');
+  const { rows, loading, save, remove, error } = useTable<ProgrammeRow>('programmes');
   const [editing, setEditing] = useState<ProgrammeRow | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -440,14 +441,16 @@ function ProgrammesPanel() {
   const handleSave = async () => {
     if (!editing) return;
     setBusy(true);
-    await save({ ...editing, steps: editing.steps as unknown as Record<string, unknown>[], key_points: editing.key_points, cta_primary: editing.cta_primary, cta_secondary: editing.cta_secondary, linked_programmes: editing.linked_programmes } as unknown as Partial<ProgrammeRow>);
+    const error = await save({ ...editing, steps: editing.steps as unknown as Record<string, unknown>[], key_points: editing.key_points, cta_primary: editing.cta_primary, cta_secondary: editing.cta_secondary, linked_programmes: editing.linked_programmes } as unknown as Partial<ProgrammeRow>);
     setBusy(false);
+    if (error) return;
     setEditing(null);
   };
 
   return (
     <div>
       <PanelHeader title="Programmes" desc="Manage the five structured programmes." onAdd={() => setEditing(blank())} />
+      {error && <p role="alert" className="mb-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
       {loading ? <p className="text-muted-text">Loading…</p> : (
         <div className="space-y-3">
           {rows.map((r) => (
@@ -497,7 +500,7 @@ interface LivestockRow {
   business: string; markets: string; programmes: string[]; sort_order: number;
 }
 function LivestockPanel() {
-  const { rows, loading, save, remove } = useTable<LivestockRow>('livestock_systems');
+  const { rows, loading, save, remove, error } = useTable<LivestockRow>('livestock_systems');
   const [editing, setEditing] = useState<LivestockRow | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -510,14 +513,16 @@ function LivestockPanel() {
   const handleSave = async () => {
     if (!editing) return;
     setBusy(true);
-    await save({ ...editing, challenges: editing.challenges, programmes: editing.programmes } as unknown as Partial<LivestockRow>);
+    const error = await save({ ...editing, challenges: editing.challenges, programmes: editing.programmes } as unknown as Partial<LivestockRow>);
     setBusy(false);
+    if (error) return;
     setEditing(null);
   };
 
   return (
     <div>
       <PanelHeader title="Livestock Systems" desc="Manage livestock system pages." onAdd={() => setEditing(blank())} />
+      {error && <p role="alert" className="mb-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
       {loading ? <p className="text-muted-text">Loading…</p> : (
         <div className="space-y-3">
           {rows.map((r) => (
@@ -563,7 +568,7 @@ interface PartnerRow {
   id: string; name: string; role: string; pathway: string; icon_name: string; sort_order: number;
 }
 function PartnersPanel() {
-  const { rows, loading, save, remove } = useTable<PartnerRow>('partners');
+  const { rows, loading, save, remove, error } = useTable<PartnerRow>('partners');
   const [editing, setEditing] = useState<PartnerRow | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -572,14 +577,16 @@ function PartnersPanel() {
   const handleSave = async () => {
     if (!editing) return;
     setBusy(true);
-    await save(editing);
+    const error = await save(editing);
     setBusy(false);
+    if (error) return;
     setEditing(null);
   };
 
   return (
     <div>
       <PanelHeader title="Partners" desc="Manage partner categories." onAdd={() => setEditing(blank())} />
+      {error && <p role="alert" className="mb-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
       {loading ? <p className="text-muted-text">Loading…</p> : (
         <div className="space-y-3">
           {rows.map((r) => (
@@ -614,7 +621,7 @@ interface OppRow {
   location: string; status: string; description: string; sample: boolean; sort_order: number;
 }
 function OpportunitiesPanel() {
-  const { rows, loading, save, remove } = useTable<OppRow>('opportunities');
+  const { rows, loading, save, remove, error } = useTable<OppRow>('opportunities');
   const [editing, setEditing] = useState<OppRow | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -631,6 +638,7 @@ function OpportunitiesPanel() {
   return (
     <div>
       <PanelHeader title="Opportunities" desc="Manage deal and opportunity listings." onAdd={() => setEditing(blank())} />
+      {error && <p role="alert" className="mb-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
       {loading ? <p className="text-muted-text">Loading…</p> : (
         <div className="space-y-3">
           {rows.map((r) => (
@@ -674,7 +682,7 @@ function OpportunitiesPanel() {
 // ── Youth Opportunities ──
 interface YouthRow { id: string; title: string; description: string; sort_order: number; }
 function YouthPanel() {
-  const { rows, loading, save, remove } = useTable<YouthRow>('youth_opportunities');
+  const { rows, loading, save, remove, error } = useTable<YouthRow>('youth_opportunities');
   const [editing, setEditing] = useState<YouthRow | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -691,6 +699,7 @@ function YouthPanel() {
   return (
     <div>
       <PanelHeader title="Youth Opportunities" desc="Manage youth enterprise opportunity cards." onAdd={() => setEditing(blank())} />
+      {error && <p role="alert" className="mb-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
       {loading ? <p className="text-muted-text">Loading…</p> : (
         <div className="space-y-3">
           {rows.map((r) => (
@@ -718,7 +727,7 @@ function YouthPanel() {
 // ── Form Submissions ──
 interface SubmissionRow { id: string; form_slug: string; data: Record<string, string>; reviewed: boolean; created_at: string; }
 function SubmissionsPanel() {
-  const { rows, loading, remove, reload } = useTable<SubmissionRow>('form_submissions');
+  const { rows, loading, remove, reload, error } = useTable<SubmissionRow>('form_submissions');
   const [expanded, setExpanded] = useState<string | null>(null);
 
   const markReviewed = async (id: string, reviewed: boolean) => {
@@ -730,6 +739,7 @@ function SubmissionsPanel() {
   return (
     <div>
       <PanelHeader title="Form Submissions" desc="Review submissions from website forms." />
+      {error && <p role="alert" className="mb-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
       {loading ? <p className="text-muted-text">Loading…</p> : (
         <div className="space-y-3">
           {rows.length === 0 && <p className="text-sm text-muted-text">No submissions yet.</p>}

@@ -5,35 +5,60 @@ import { supabase } from '@/lib/supabase';
 export function useTable<T>(table: string) {
   const [rows, setRows] = useState<T[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   const load = useCallback(async () => {
-    if (!supabase) return;
+    if (!supabase) {
+      setError('The database is not configured.');
+      setRows([]);
+      setLoading(false);
+      return;
+    }
     setLoading(true);
-    const { data } = await supabase.from(table).select('*').order('sort_order', { ascending: true });
-    setRows((data ?? []) as T[]);
+    const { data, error: loadError } = await supabase.from(table).select('*').order('sort_order', { ascending: true });
+    if (loadError) {
+      setError(loadError.message);
+    } else {
+      setError(null);
+      setRows((data ?? []) as T[]);
+    }
     setLoading(false);
   }, [table]);
 
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => { void load(); }, [load]);
 
   const save = useCallback(async (row: Partial<T> & { id?: string }): Promise<string | null> => {
-    if (!supabase) return 'The database is not connected.';
+    if (!supabase) {
+      const message = 'The database is not connected.';
+      setError(message);
+      return message;
+    }
     const { id, ...fields } = row;
-    const { error } = id
+    const { error: saveError } = id
       ? await supabase.from(table).update(fields).eq('id', id)
       : await supabase.from(table).insert(fields);
-    if (error) return error.message;
+    if (saveError) {
+      setError(saveError.message);
+      return saveError.message;
+    }
     await load();
     return null;
   }, [table, load]);
 
   const remove = useCallback(async (id: string) => {
-    if (!supabase) return;
-    await supabase.from(table).delete().eq('id', id);
+    if (!supabase) {
+      setError('The database is not connected.');
+      return;
+    }
+    const { error: removeError } = await supabase.from(table).delete().eq('id', id);
+    if (removeError) {
+      setError(removeError.message);
+      return;
+    }
     await load();
   }, [table, load]);
 
-  return { rows, loading, save, remove, reload: load };
+  return { rows, loading, error, save, remove, reload: load };
 }
 
 export function PanelHeader({ title, desc, onAdd }: { title: string; desc: string; onAdd?: () => void }) {

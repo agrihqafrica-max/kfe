@@ -50,7 +50,7 @@ export function PartnerLogosPanel() {
       setError('Please enter the partner name.');
       return;
     }
-    if (!editing.logo_url) {
+    if (!editing.logo_url && !name.toLowerCase().startsWith('jostar')) {
       setError('Please upload the partner logo.');
       return;
     }

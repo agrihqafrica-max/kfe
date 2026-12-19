@@ -1,91 +1,60 @@
-# Kenyan Farmers Exhibition — Setup Guide
+# Kenyan Farmers Exhibition — Setup & Operations
 
-## Current state
+## Authoritative backend
 
-The website is fully functional on the front end. All forms validate input,
-show honest loading and success states, and include consent and privacy
-statements. Forms do **not** currently persist data — they show a local
-confirmation that the submission was received.
-
-## Enabling data persistence (Supabase)
-
-A Supabase project is provisioned and credentials are pre-populated in `.env`.
-To start saving form submissions, create the database tables and enable
-Row Level Security.
-
-### Required tables
-
-One table per form type is recommended. All tables should use `gen_random_uuid()`
-primary keys, a `created_at` timestamp, and RLS enabled with insert-only access
-for the `anon` role (public visitors can submit, but cannot read other people's
-submissions).
-
-1. `farmer_registrations` — Performance Passport / farmer registration form
-2. `youth_applications` — Youth Launchpad applications
-3. `solution_submissions` — Demonstration Lab solution submissions
-4. `opportunity_listings` — Opportunities Exchange listings
-5. `exhibitor_registrations` — Exhibition exhibitor sign-ups
-6. `partner_enquiries` — Partner & sponsor enquiries
-7. `general_contacts` — General contact form submissions
-
-### Example migration (farmer_registrations)
-
-```sql
-CREATE TABLE IF NOT EXISTS farmer_registrations (
-  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  full_name text NOT NULL,
-  phone text NOT NULL,
-  email text,
-  county text NOT NULL,
-  farm_name text,
-  livestock_type text,
-  herd_size text,
-  priority text,
-  message text,
-  created_at timestamptz DEFAULT now()
-);
-
-ALTER TABLE farmer_registrations ENABLE ROW LEVEL SECURITY;
-
-CREATE POLICY "anon_insert_farmer_registrations"
-  ON farmer_registrations FOR INSERT
-  TO anon, authenticated WITH CHECK (true);
-```
-
-Repeat the same pattern for each table, adjusting columns to match the form
-fields defined in `src/data/forms.ts`.
-
-### Wiring the forms to Supabase
-
-In `src/components/DynamicForm.tsx`, replace the simulated submit block:
-
-```typescript
-await new Promise((resolve) => setTimeout(resolve, 900));
-```
-
-with a real insert:
-
-```typescript
-const { error } = await supabase.from(tableName).insert(values);
-if (error) throw error;
-```
-
-Map each form slug to its table name. Admin review of submissions should be
-done through an authenticated Supabase dashboard or a protected admin route —
-never through the anon-key client.
-
-## Admin / staff access
-
-Farm-level information, private contacts, applications and sensitive records
-must not be publicly exposed. When staff access is needed, create an
-authenticated admin route with Supabase Auth (email/password) and policies
-scoped to the `authenticated` role for SELECT/UPDATE.
-
-## Environment variables
-
-Already configured in `.env` — do not modify:
+The live KFE application uses the existing Supabase project configured by the Bolt environment. The browser client in `src/lib/supabase.ts` reads only:
 
 - `VITE_SUPABASE_URL`
 - `VITE_SUPABASE_ANON_KEY`
 
-The service role key must never be used in browser code.
+Never put a service-role key or database password in browser code, public files, or Git commits. Do not create a second Supabase project or reset the existing database.
+
+## Database model
+
+The public content tables are:
+
+- `site_profile`
+- `events` and `event_gallery`
+- `programmes`
+- `livestock_systems`
+- `partners` and `partner_logos`
+- `opportunities`
+- `youth_opportunities`
+- `form_submissions`
+- `site_admins`
+
+The public website can read published content. Public visitors can insert form submissions but cannot read or manage them. Content writes and Storage uploads/deletes require a signed-in user whose ID is present in `site_admins`.
+
+## Forms
+
+All website forms write to `form_submissions` with a `form_slug` and JSON `data` payload. The form UI must show success only after Supabase confirms the insert. If Supabase is not configured or the insert fails, the visitor must see a submission error and be invited to try again later.
+
+## Administrator access
+
+Self-registration is disabled. An administrator must first exist in Supabase Auth and then be explicitly authorised through the trusted invitation workflow. A normal authenticated user is not an administrator. The application checks `site_admins` before allowing access to the admin dashboard.
+
+Do not manually add an administrator based only on a display name or an unverified email. Confirm the intended admin email with the project owner.
+
+## Storage
+
+- `event-images`: public reads for event posters, event gallery, and approved site images.
+- `partner-logos`: public reads for partner logos.
+- Upload, update, and delete policies require KFE admin membership.
+
+## Migrations
+
+Migration files live in `supabase/migrations/`. Inspect the live schema and migration history before applying any migration. Never re-run an existing migration under a different name. Prefer additive changes and include explicit RLS, grants, and policies for every new exposed table.
+
+## Operational checks
+
+Before release:
+
+1. Confirm the browser environment points to the authoritative Supabase project.
+2. Verify public reads and form submission with the anon client.
+3. Verify non-admin authenticated users cannot access the admin dashboard or write content.
+4. Verify an approved admin can create/update/delete content and upload images.
+5. Verify form submissions are visible only to administrators.
+6. Run `npm run typecheck`, `npm run lint`, and `npm run build`.
+7. Check Supabase security and performance advisors and review all remaining warnings.
+
+Do not claim an admin login or production release is verified until the matching admin account and end-to-end flows have been tested.
