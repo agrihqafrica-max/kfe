@@ -111,9 +111,35 @@ export function useProgramme(slug: string) {
 
 /* ── County Events ── */
 
+interface DbEvent extends Omit<CountyEvent, 'highlights'> {
+  highlights: string[] | null;
+}
+
+function mapEvent(e: DbEvent): CountyEvent {
+  return { ...e, highlights: e.highlights ?? [] };
+}
+
 export function useCountyEvents() {
-  const { items, loading } = useTableRows<CountyEvent, CountyEvent>('events', 'sort_order', (e) => e);
+  const { items, loading } = useTableRows<DbEvent, CountyEvent>('events', 'sort_order', mapEvent);
   return { events: items, loading };
+}
+
+export function useEvent(slug: string) {
+  const { item, loading } = useTableRow<DbEvent, CountyEvent>('events', 'slug', slug, mapEvent);
+  return { event: item, loading };
+}
+
+export function useEventGallery(eventId: string) {
+  const { items, loading } = useTableRows<GalleryImageRow, GalleryImageRow>('event_gallery', 'sort_order', (g) => g);
+  return { images: eventId ? items.filter((g) => g.event_id === eventId) : [], loading };
+}
+
+export interface GalleryImageRow {
+  id: string;
+  event_id: string;
+  image_url: string;
+  caption: string;
+  sort_order: number;
 }
 
 /* ── Livestock Systems ── */

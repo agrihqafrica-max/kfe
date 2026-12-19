@@ -33,7 +33,9 @@ export interface ConnectStep {
 }
 
 export interface CountyEvent {
+  id: string;
   title: string;
+  slug: string;
   date: string;
   time: string;
   venue: string;
@@ -41,4 +43,10 @@ export interface CountyEvent {
   theme: string;
   status: string;
   confirmed: boolean;
+  poster_url: string | null;
+  summary: string;
+  description: string;
+  highlights: string[];
+  video_url: string | null;
+  published: boolean;
 }

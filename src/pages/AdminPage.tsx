@@ -228,9 +228,10 @@ function ProfilePanel() {
 // ── Generic helpers ──
 // ── Events ──
 interface EventRow {
-  id: string; title: string; date: string; time: string; venue: string;
+  id: string; title: string; slug: string; date: string; time: string; venue: string;
   county: string; theme: string; status: string; confirmed: boolean; sort_order: number;
-  poster_url: string | null;
+  poster_url: string | null; summary: string; description: string;
+  highlights: string[]; video_url: string | null; published: boolean;
 }
 interface GalleryImage { id: string; event_id: string; image_url: string; caption: string; sort_order: number; }
 
@@ -243,8 +244,9 @@ function EventsPanel() {
   const [galleryCaption, setGalleryCaption] = useState('');
   const [uploadingPoster, setUploadingPoster] = useState(false);
   const [uploadingGallery, setUploadingGallery] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
 
-  const blank = (): EventRow => ({ id: '', title: '', date: '', time: '', venue: '', county: '', theme: '', status: 'Date announced', confirmed: false, sort_order: rows.length + 1, poster_url: null });
+  const blank = (): EventRow => ({ id: '', title: '', slug: '', date: '', time: '', venue: '', county: '', theme: '', status: 'Date announced', confirmed: false, sort_order: rows.length + 1, poster_url: null, summary: '', description: '', highlights: [], video_url: null, published: true });
 
   const loadGallery = useCallback(async (eventId: string) => {
     if (!supabase || !eventId) return;
@@ -263,7 +265,16 @@ function EventsPanel() {
   const handleSave = async () => {
     if (!editing) return;
     setBusy(true);
-    await save(editing);
+    const rowToSave = {
+      ...editing,
+      slug: editing.slug || editing.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''),
+    };
+    const error = await save(rowToSave);
+    if (error) {
+      setSaveError(error);
+      setBusy(false);
+      return;
+    }
     setBusy(false);
     setEditing(null);
   };
@@ -301,7 +312,11 @@ function EventsPanel() {
       {loading ? <p className="text-muted-text">Loading…</p> : (
         <div className="space-y-3">
           {rows.map((r) => (
-            <RowCard key={r.id} title={r.title} subtitle={`${r.county} · ${r.date}`} onEdit={() => handleEdit(r)} onDelete={() => remove(r.id)}>
+            <RowCard key={r.id} title={r.title} subtitle={`${r.county} · ${r.date}${r.published ? '' : ' · Unpublished'}`} onEdit={() => handleEdit(r)} onDelete={() => remove(r.id)}>
+              <div className="mt-2 flex flex-wrap items-center gap-2">
+                <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${r.status === 'Completed' ? 'bg-forest-50 text-forest-700' : 'bg-gold-100 text-gold-800'}`}>{r.status}</span>
+                {!r.published && <span className="rounded-full bg-red-50 px-2.5 py-0.5 text-xs font-bold text-red-600">Hidden from public</span>}
+              </div>
               {r.poster_url && <img src={r.poster_url} alt={r.title} className="mt-3 h-24 w-auto rounded-lg object-cover" />}
             </RowCard>
           ))}
@@ -312,6 +327,11 @@ function EventsPanel() {
         <Modal title={editing.id ? 'Edit Event' : 'New Event'} onClose={() => setEditing(null)}>
           <div className="space-y-4">
             <Field label="Title"><input className={inputClass} value={editing.title} onChange={(e) => setEditing({ ...editing, title: e.target.value })} /></Field>
+            <Field label="Web address (slug)"><input className={inputClass} value={editing.slug} onChange={(e) => setEditing({ ...editing, slug: e.target.value })} placeholder="auto-generated from title if left empty" /></Field>
+            <Field label="Short summary (shown on cards)"><textarea className={textareaClass} value={editing.summary} onChange={(e) => setEditing({ ...editing, summary: e.target.value })} /></Field>
+            <Field label="Full description (what happened / what to expect)"><textarea className={textareaClass + ' min-h-[120px]'} value={editing.description} onChange={(e) => setEditing({ ...editing, description: e.target.value })} /></Field>
+            <Field label="Highlights & key activities (one per line)"><textarea className={textareaClass} value={editing.highlights.join('\n')} onChange={(e) => setEditing({ ...editing, highlights: e.target.value.split('\n').filter(Boolean) })} /></Field>
+            <Field label="YouTube video link"><input className={inputClass} value={editing.video_url ?? ''} onChange={(e) => setEditing({ ...editing, video_url: e.target.value || null })} placeholder="https://www.youtube.com/watch?v=..." /></Field>
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label="Date"><input className={inputClass} value={editing.date} onChange={(e) => setEditing({ ...editing, date: e.target.value })} /></Field>
               <Field label="Time"><input className={inputClass} value={editing.time} onChange={(e) => setEditing({ ...editing, time: e.target.value })} /></Field>
@@ -320,12 +340,23 @@ function EventsPanel() {
             </div>
             <Field label="Theme"><input className={inputClass} value={editing.theme} onChange={(e) => setEditing({ ...editing, theme: e.target.value })} /></Field>
             <div className="grid gap-4 sm:grid-cols-2">
-              <Field label="Status"><input className={inputClass} value={editing.status} onChange={(e) => setEditing({ ...editing, status: e.target.value })} /></Field>
+              <Field label="Status">
+                <select className={inputClass} value={editing.status} onChange={(e) => setEditing({ ...editing, status: e.target.value })}>
+                  <option>Date announced</option>
+                  <option>Upcoming</option>
+                  <option>Completed</option>
+                  <option>Postponed</option>
+                </select>
+              </Field>
               <Field label="Sort order"><input type="number" className={inputClass} value={editing.sort_order} onChange={(e) => setEditing({ ...editing, sort_order: Number(e.target.value) })} /></Field>
             </div>
             <label className="flex items-center gap-2 text-sm font-semibold text-dark-text">
+              <input type="checkbox" checked={editing.published} onChange={(e) => setEditing({ ...editing, published: e.target.checked })} />
+              Published (visible to the public)
+            </label>
+            <label className="flex items-center gap-2 text-sm font-semibold text-dark-text">
               <input type="checkbox" checked={editing.confirmed} onChange={(e) => setEditing({ ...editing, confirmed: e.target.checked })} />
-              Confirmed
+              Venue confirmed
             </label>
 
             {/* Poster upload */}
@@ -373,6 +404,7 @@ function EventsPanel() {
               </div>
             )}
 
+            {saveError && <p className="rounded-lg bg-red-50 px-3 py-2.5 text-sm font-semibold text-red-700">{saveError}</p>}
             <div className="flex justify-end gap-3 pt-2">
               <button onClick={() => setEditing(null)} className="rounded-xl bg-forest-50 px-4 py-2.5 text-sm font-semibold text-forest-700 hover:bg-forest-100">Cancel</button>
               <SaveButton onClick={handleSave} busy={busy} />

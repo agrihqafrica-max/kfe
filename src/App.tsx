@@ -14,6 +14,7 @@ const LivestockSystemsIndexPage = lazy(() => import('@/pages/LivestockSystemsInd
 const LivestockSystemPage = lazy(() => import('@/pages/LivestockSystemPage').then((m) => ({ default: m.LivestockSystemPage })));
 const YouthEnterprisePage = lazy(() => import('@/pages/YouthEnterprisePage').then((m) => ({ default: m.YouthEnterprisePage })));
 const EventsPage = lazy(() => import('@/pages/EventsPage').then((m) => ({ default: m.EventsPage })));
+const EventDetailPage = lazy(() => import('@/pages/EventDetailPage').then((m) => ({ default: m.EventDetailPage })));
 const ResultsPage = lazy(() => import('@/pages/ResultsPage').then((m) => ({ default: m.ResultsPage })));
 const PartnerPage = lazy(() => import('@/pages/PartnerPage').then((m) => ({ default: m.PartnerPage })));
 const ContactPage = lazy(() => import('@/pages/ContactPage').then((m) => ({ default: m.ContactPage })));
@@ -43,6 +44,7 @@ function renderPage(path: string) {
 
   if (path === '/youth-enterprise') return <YouthEnterprisePage />;
   if (path === '/events') return <EventsPage />;
+  if (path.startsWith('/events/')) return <EventDetailPage slug={path.split('/')[2]} />;
   if (path === '/results') return <ResultsPage />;
   if (path === '/partner') return <PartnerPage />;
   if (path === '/contact') return <ContactPage />;
@@ -81,6 +83,7 @@ function pageTitle(path: string): string {
     '/livestock-systems': `Livestock Systems | ${BRAND.name}`,
     '/youth-enterprise': `Youth Livestock Enterprise Launchpad | ${BRAND.name}`,
     '/events': `Events & County Programmes | ${BRAND.name}`,
+    '/events/fke-2026': `FKE 2026 | ${BRAND.name}`,
     '/results': `Results & Evidence | ${BRAND.name}`,
     '/partner': `Partner With Us | ${BRAND.name}`,
     '/contact': `Contact | ${BRAND.name}`,

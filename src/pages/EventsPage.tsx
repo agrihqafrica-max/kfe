@@ -3,6 +3,7 @@ import {
   ArrowRight,
   Calendar,
   Check,
+  CheckCircle2,
   ChevronRight,
   Clock,
   Film,
@@ -15,7 +16,7 @@ import {
   Users,
   Wheat,
 } from 'lucide-react';
-import { navigate } from '@/components/Router';
+import { Link, navigate } from '@/components/Router';
 import { CTASection, Reveal, Section } from '@/components/Section';
 import { DynamicForm } from '@/components/DynamicForm';
 import type { CountyEvent } from '@/data/programmes';
@@ -65,15 +66,18 @@ const MOTION_SCENES = [
 ];
 
 export function EventsPage() {
-  const { events: dbEvents } = useCountyEvents();
+  const { events, loading } = useCountyEvents();
 
-  const allEvents: CountyEvent[] = dbEvents;
-  const chronologicalEvents = useMemo(
-    () => [...allEvents].sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime()),
-    [allEvents],
+  const visibleEvents = useMemo(() => events.filter((e) => e.published !== false), [events]);
+  const chronological = useMemo(
+    () => [...visibleEvents].sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime()),
+    [visibleEvents],
   );
-  const nextEvent = chronologicalEvents[0];
-  const nextEventPoster = null;
+  const upcomingEvents = chronological.filter((e) => e.status !== 'Completed');
+  const pastEvents = [...chronological].reverse().filter((e) => e.status === 'Completed');
+  const nextEvent = upcomingEvents[0];
+  const latestPast = pastEvents[0];
+
   const [isPlaying, setIsPlaying] = useState(true);
   const [elapsed, setElapsed] = useState(0);
   const sceneIndex = Math.min(MOTION_SCENES.length - 1, Math.floor(elapsed / 15));
@@ -92,7 +96,6 @@ export function EventsPage() {
       {/* ── Two-panel landing: information left, event poster right ── */}
       <section className="bg-forest-900 text-ivory">
         <div className="container-content grid gap-10 py-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-start lg:gap-16 lg:py-16">
-          {/* Left: information panel */}
           <Reveal>
             <div>
               <p className="eyebrow-gold">
@@ -108,53 +111,116 @@ export function EventsPage() {
                 farmer knowledge, youth enterprise, value-chain connections and measured follow-up.
               </p>
 
-              <div className="mt-7 grid gap-3 sm:grid-cols-3">
-                <EventFact icon={Calendar} label="Date" value={nextEvent.date.replace('Friday, ', '')} />
-                <EventFact icon={Clock} label="Time" value={nextEvent.time} />
-                <EventFact icon={MapPin} label="County" value={nextEvent.county} />
-              </div>
-
-              <button onClick={() => navigate('/get-involved')} className="btn-gold mt-7">
-                Register your interest <ArrowRight className="h-4 w-4" />
-              </button>
+              {nextEvent ? (
+                <>
+                  <div className="mt-7 grid gap-3 sm:grid-cols-3">
+                    <EventFact icon={Calendar} label="Date" value={nextEvent.date.replace('Friday, ', '')} />
+                    <EventFact icon={Clock} label="Time" value={nextEvent.time} />
+                    <EventFact icon={MapPin} label="County" value={nextEvent.county} />
+                  </div>
+                  <button onClick={() => navigate('/get-involved')} className="btn-gold mt-7">
+                    Register your interest <ArrowRight className="h-4 w-4" />
+                  </button>
+                </>
+              ) : (
+                <p className="mt-7 rounded-xl border border-white/10 bg-white/5 p-4 text-sm text-ivory/80">
+                  No upcoming events are scheduled yet. Browse our past events below to see what the
+                  programme has delivered.
+                </p>
+              )}
             </div>
           </Reveal>
 
-          {/* Right: standalone poster card — no text overlaid on image */}
           <Reveal delay={120}>
             <div className="mx-auto w-full max-w-[440px] overflow-hidden rounded-[1.75rem] bg-white shadow-2xl shadow-black/40">
-              {/* Poster image — clean, no overlay */}
               <div className="bg-forest-50">
                 <img
-                  src={nextEventPoster || '/images/exhibitions.webp'}
-                  alt={`${nextEvent.title} poster`}
+                  src={(nextEvent ?? latestPast)?.poster_url || '/images/exhibitions.webp'}
+                  alt={`${(nextEvent ?? latestPast)?.title ?? 'KFE'} poster`}
                   className="block max-h-[560px] w-full object-contain"
                   loading="lazy"
                 />
               </div>
 
-              {/* Event details below the image, in their own section */}
               <div className="border-t border-forest-100 p-6">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-gold-100 px-3 py-1 text-xs font-bold uppercase tracking-wider text-gold-800">
-                  <span className="h-1.5 w-1.5 rounded-full bg-gold-500" />
-                  Upcoming Event
-                </span>
+                {nextEvent ? (
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-gold-100 px-3 py-1 text-xs font-bold uppercase tracking-wider text-gold-800">
+                    <span className="h-1.5 w-1.5 rounded-full bg-gold-500" />
+                    Upcoming Event
+                  </span>
+                ) : (
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-forest-100 px-3 py-1 text-xs font-bold uppercase tracking-wider text-forest-800">
+                    <CheckCircle2 className="h-3.5 w-3.5" />
+                    Completed
+                  </span>
+                )}
                 <h2 className="mt-3 font-display text-xl font-extrabold leading-snug text-dark-text text-balance">
-                  {nextEvent.title}
+                  {(nextEvent ?? latestPast)?.title ?? 'Kenyan Farmers & Exhibition'}
                 </h2>
-                <p className="mt-2 text-sm leading-relaxed text-muted-text">{nextEvent.theme}</p>
+                <p className="mt-2 text-sm leading-relaxed text-muted-text">{(nextEvent ?? latestPast)?.theme}</p>
 
-                <button
-                  onClick={() => navigate('/get-involved')}
-                  className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-forest-700 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-forest-600"
-                >
-                  Register for this event <ArrowRight className="h-4 w-4" />
-                </button>
+                {nextEvent ? (
+                  <button
+                    onClick={() => navigate('/get-involved')}
+                    className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-forest-700 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-forest-600"
+                  >
+                    Register for this event <ArrowRight className="h-4 w-4" />
+                  </button>
+                ) : (
+                  latestPast && (
+                    <Link
+                      to={`/events/${latestPast.slug}`}
+                      className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-forest-700 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-forest-600"
+                    >
+                      See what happened <ArrowRight className="h-4 w-4" />
+                    </Link>
+                  )
+                )}
               </div>
             </div>
           </Reveal>
         </div>
       </section>
+
+      {pastEvents.length > 0 && (
+        <Section className="bg-forest-50">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="eyebrow justify-center"><span className="h-px w-6 bg-current opacity-40" /> Past events</p>
+            <h2 className="mt-4 font-display text-3xl font-extrabold text-dark-text sm:text-4xl text-balance">Where we have been.</h2>
+            <p className="mt-4 text-muted-text text-pretty">Explore completed editions: what happened, who took part and what followed.</p>
+          </div>
+          <div className="mx-auto mt-12 grid max-w-5xl gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {pastEvents.map((event, index) => (
+              <Reveal key={event.id} delay={index * 80}>
+                <Link
+                  to={`/events/${event.slug}`}
+                  className="group flex h-full flex-col overflow-hidden rounded-2xl border border-forest-100 bg-white shadow-sm transition-shadow hover:shadow-md"
+                >
+                  <div className="relative aspect-[16/10] overflow-hidden bg-forest-50">
+                    <img
+                      src={event.poster_url || '/images/exhibitions.webp'}
+                      alt={`${event.title} poster`}
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      loading="lazy"
+                    />
+                    <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-forest-900/85 px-2.5 py-1 text-xs font-bold text-white">
+                      <CheckCircle2 className="h-3 w-3" /> Completed
+                    </span>
+                  </div>
+                  <div className="flex flex-1 flex-col p-5">
+                    <h3 className="font-display text-lg font-extrabold leading-snug text-dark-text">{event.title}</h3>
+                    <p className="mt-1 text-sm text-muted-text">{event.date} · {event.county}</p>
+                    {event.summary && <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-muted-text">{event.summary}</p>}
+                    <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-bold text-forest-700">
+                      View event recap <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    </span>
+                  </div>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+        </Section>
+      )}
 
       <Section className="bg-ivory">
         <div className="mx-auto max-w-3xl text-center">
@@ -248,9 +314,13 @@ export function EventsPage() {
         <div className="relative mx-auto mt-12 max-w-5xl">
           <div className="absolute bottom-8 left-5 top-8 w-px bg-forest-200 sm:left-1/2" />
           <div className="space-y-8">
-            {chronologicalEvents.map((event, index) => {
-              return <TimelineEvent key={event.title} event={event} index={index} gallery={[]} />;
-            })}
+            {loading && <p className="text-center text-sm text-muted-text">Loading events…</p>}
+            {!loading && chronological.length === 0 && (
+              <p className="text-center text-sm text-muted-text">No events have been published yet.</p>
+            )}
+            {chronological.map((event, index) => (
+              <TimelineEvent key={event.id} event={event} index={index} />
+            ))}
           </div>
         </div>
       </Section>
@@ -281,14 +351,37 @@ function ImpactCard({ icon: Icon, title, text }: { icon: typeof Users; title: st
   return <div className="rounded-2xl border border-white/10 bg-white/5 p-5"><Icon className="h-5 w-5 text-gold-300" /><h3 className="mt-4 font-display text-base font-bold text-white">{title}</h3><p className="mt-2 text-base leading-relaxed text-ivory/80">{text}</p></div>;
 }
 
-interface GalleryImage {
-  id: string;
-  image_url: string;
-  caption: string;
-}
-
-function TimelineEvent({ event, index, gallery }: { event: CountyEvent; index: number; gallery: GalleryImage[] }) {
+function TimelineEvent({ event, index }: { event: CountyEvent; index: number }) {
   const isLeft = index % 2 === 0;
-  const [lightbox, setLightbox] = useState<string | null>(null);
-  return <Reveal delay={index * 100}><div className={`relative flex items-start gap-5 sm:grid sm:grid-cols-2 sm:gap-12 ${isLeft ? '' : 'sm:text-right'}`}><div className={isLeft ? 'sm:pr-12' : 'sm:order-2 sm:pl-12'}><div className="rounded-2xl border border-forest-100 bg-white p-5 shadow-sm sm:p-6"><div className={`flex items-center gap-3 ${isLeft ? '' : 'sm:justify-end'}`}><span className="rounded-full bg-forest-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-forest-700">{event.county}</span><span className="text-sm font-semibold text-gold-700">{event.status}</span></div><h3 className="mt-4 font-display text-xl font-extrabold text-dark-text">{event.title}</h3><p className="mt-2 text-sm text-muted-text">{event.date} · {event.venue}</p><p className="mt-4 flex items-center gap-2 text-sm font-semibold text-forest-600 sm:justify-start"><Check className="h-3.5 w-3.5" /> 180-day follow-up cycle</p>{gallery.length > 0 && <div className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-4">{gallery.slice(0, 8).map((g) => <button key={g.id} onClick={() => setLightbox(g.image_url)} className="overflow-hidden rounded-lg"><img src={g.image_url} alt={g.caption || ''} className="aspect-square w-full object-cover transition-transform hover:scale-105" /></button>)}</div>}</div></div><div className={`absolute left-2.5 top-6 z-10 h-5 w-5 rounded-full border-4 border-ivory bg-gold-300 sm:left-auto sm:right-[-10px] ${isLeft ? '' : 'sm:left-[-10px] sm:right-auto'}`} /></div>{lightbox && <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4" onClick={() => setLightbox(null)}><img src={lightbox} alt="" className="max-h-[85vh] max-w-full rounded-xl" /></div>}</Reveal>;
+  const isPast = event.status === 'Completed';
+  return (
+    <Reveal delay={index * 100}>
+      <div className={`relative flex items-start gap-5 sm:grid sm:grid-cols-2 sm:gap-12 ${isLeft ? '' : 'sm:text-right'}`}>
+        <div className={isLeft ? 'sm:pr-12' : 'sm:order-2 sm:pl-12'}>
+          <div className="rounded-2xl border border-forest-100 bg-white p-5 shadow-sm sm:p-6">
+            <div className={`flex flex-wrap items-center gap-3 ${isLeft ? '' : 'sm:justify-end'}`}>
+              <span className="rounded-full bg-forest-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-forest-700">{event.county}</span>
+              <span className={`text-sm font-semibold ${isPast ? 'text-forest-600' : 'text-gold-700'}`}>{event.status}</span>
+            </div>
+            <h3 className="mt-4 font-display text-xl font-extrabold text-dark-text">{event.title}</h3>
+            <p className="mt-2 text-sm text-muted-text">{event.date} · {event.venue}</p>
+            {event.summary && <p className="mt-3 text-sm leading-relaxed text-muted-text">{event.summary}</p>}
+            {isPast ? (
+              <Link
+                to={`/events/${event.slug}`}
+                className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-forest-700 px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-forest-600"
+              >
+                View event recap <ArrowRight className="h-4 w-4" />
+              </Link>
+            ) : (
+              <p className="mt-4 flex items-center gap-2 text-sm font-semibold text-forest-600 sm:justify-start">
+                <Check className="h-3.5 w-3.5" /> 180-day follow-up cycle
+              </p>
+            )}
+          </div>
+        </div>
+        <div className={`absolute left-2.5 top-6 z-10 h-5 w-5 rounded-full border-4 border-ivory sm:left-auto sm:right-[-10px] ${isPast ? 'bg-forest-600' : 'bg-gold-300'} ${isLeft ? '' : 'sm:left-[-10px] sm:right-auto'}`} />
+      </div>
+    </Reveal>
+  );
 }
