@@ -113,7 +113,7 @@ Event Sponsors & Partners
                     const logo = (
                       <>
                         {isNameOnly ? (
-                          <span className="px-2 text-center text-lg font-extrabold tracking-wide text-forest-800">Jostar</span>
+                          <span className="px-2 text-center text-lg font-extrabold tracking-wide text-forest-800">{partner.name}</span>
                         ) : (
                           <img src={partner.logo_url} alt={`${partner.name} logo`} className="h-9 max-w-full object-contain" loading="lazy" />
                         )}
