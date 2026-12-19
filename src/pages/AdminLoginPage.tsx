@@ -5,13 +5,13 @@ import { navigate } from '@/components/Router';
 import { BRAND } from '@/lib/brand';
 
 export function AdminLoginPage() {
-  const { signIn, user, loading } = useAuth();
+  const { signIn, user, loading, isAdmin, adminCheckLoading, signOut } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
-  if (loading) {
+  if (loading || (user && adminCheckLoading)) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
         <div className="h-8 w-8 animate-spin rounded-full border-2 border-forest-200 border-t-forest-600" />
@@ -19,7 +19,7 @@ export function AdminLoginPage() {
     );
   }
 
-  if (user) {
+  if (user && isAdmin) {
     navigate('/admin');
     return null;
   }
@@ -49,6 +49,12 @@ export function AdminLoginPage() {
         </div>
 
         <div className="rounded-2xl border border-white/10 bg-white/5 p-6 shadow-2xl sm:p-8">
+          {user && !isAdmin && !adminCheckLoading && (
+            <p className="mb-4 rounded-lg bg-red-500/15 px-4 py-2.5 text-sm text-red-300">
+              This signed-in account is not authorised for the KFE admin area. Sign out and use an approved administrator account.
+              <button type="button" onClick={() => void signOut()} className="ml-1 underline">Sign out</button>
+            </p>
+          )}
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
               <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-ivory/60">Email</label>
