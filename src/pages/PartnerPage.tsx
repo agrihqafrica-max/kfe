@@ -109,9 +109,14 @@ Event Sponsors & Partners
               {logoStatus === 'ready' && logos.length > 0 && (
                 <div className="grid grid-cols-3 gap-px bg-forest-100 sm:grid-cols-4 lg:grid-cols-6">
                   {logos.map((partner) => {
+                    const isNameOnly = partner.name.trim().toLowerCase() === 'jostar';
                     const logo = (
                       <>
-                        <img src={partner.logo_url} alt={`${partner.name} logo`} className="h-9 max-w-full object-contain" loading="lazy" />
+                        {isNameOnly ? (
+                          <span className="px-2 text-center text-lg font-extrabold tracking-wide text-forest-800">Jostar</span>
+                        ) : (
+                          <img src={partner.logo_url} alt={`${partner.name} logo`} className="h-9 max-w-full object-contain" loading="lazy" />
+                        )}
                         <span className="w-full truncate text-center text-xs font-semibold leading-tight text-dark-text/80">{partner.name}</span>
                       </>
                     );
