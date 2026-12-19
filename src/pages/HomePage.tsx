@@ -117,7 +117,6 @@ function NeedsToSolutionsSection() {
   return (
     <Section className="bg-ivory">
       <SectionHeading
-        eyebrow="The Meeting Point"
         title="What Farmers Need. What the Livestock Ecosystem Can Provide."
         description="The exhibition creates a structured meeting point between real needs and relevant solutions — not a casual walk through stalls."
         align="center"
@@ -191,10 +190,6 @@ function EcosystemSection() {
   return (
     <Section className="bg-forest-700 text-ivory">
       <div className="mx-auto max-w-2xl text-center">
-        <p className="eyebrow-gold">
-          <span className="h-px w-6 bg-current opacity-40" />
-          The Connected Ecosystem
-        </p>
         <h2 className="mt-4 font-display text-3xl font-extrabold text-white sm:text-4xl text-balance">
           Value flows in every direction.
         </h2>
@@ -279,7 +274,6 @@ function LivestockSystemsSection() {
     <Section className="bg-white">
       <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
         <SectionHeading
-          eyebrow="Five Livestock Systems"
           title="Five systems. Species-specific needs."
           description="Each livestock system has its own genetics, feeding, health and market requirements. We do not treat them as identical — we connect each to the right exhibition themes, needs and solutions."
         />
@@ -372,10 +366,6 @@ function FollowUpSection() {
   return (
     <Section className="bg-navy-500 text-ivory">
       <div className="mx-auto max-w-2xl text-center">
-        <p className="eyebrow-gold">
-          <span className="h-px w-6 bg-current opacity-40" />
-          The 180-Day Follow-Up
-        </p>
         <h2 className="mt-4 font-display text-3xl font-extrabold text-white sm:text-4xl text-balance">
           The exhibition is the starting point. Follow-up is where progress happens.
         </h2>
@@ -485,7 +475,6 @@ function ScheduleSection() {
   return (
     <Section className="bg-ivory">
       <SectionHeading
-        eyebrow="County Exhibition Schedule"
         title="Two major editions every year. Six months of follow-up."
         description="June and December. Each edition is the starting point for a 180-day results and follow-up cycle — not a one-day event with no follow-through."
         align="center"
@@ -594,7 +583,6 @@ function ParticipationSection() {
   return (
     <Section className="bg-white">
       <SectionHeading
-        eyebrow="Participation Pathways"
         title="Multiple ways to take part."
         description="Whether you raise livestock, sell solutions, buy products, invest in enterprises or support development — there is a route into the programme for you."
         align="center"

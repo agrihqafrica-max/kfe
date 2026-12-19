@@ -10,7 +10,6 @@ export function ProgrammesIndexPage() {
   return (
     <>
       <PageHero
-        eyebrow="The Five Programmes"
         title="Five connected programmes. One operating system for results."
         description="The heart of Kenyan Farmers & Exhibition. Five connected programmes that diagnose, develop, demonstrate, connect and verify — so July and December editions lead into measurable livestock-sector progress."
         image="https://images.pexels.com/photos/15835848/pexels-photo-15835848.jpeg?auto=compress&cs=tinysrgb&h=900&w=1600"
@@ -23,7 +22,6 @@ export function ProgrammesIndexPage() {
 
       <Section className="bg-white">
         <SectionHeading
-          eyebrow="Explore Each Programme"
           title="Five programmes, each with its own purpose."
         />
 

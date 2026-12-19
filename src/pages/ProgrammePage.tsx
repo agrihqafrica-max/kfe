@@ -40,7 +40,6 @@ export function ProgrammePage({ slug }: ProgrammePageProps) {
   return (
     <>
       <PageHero
-        eyebrow={`Programme ${programme.number}`}
         title={programme.headline}
         description={programme.tagline}
         image={programme.image}
@@ -63,10 +62,6 @@ export function ProgrammePage({ slug }: ProgrammePageProps) {
         <div className="grid gap-12 lg:grid-cols-2">
           <Reveal>
             <div>
-              <p className="eyebrow">
-                <span className="h-px w-6 bg-current opacity-40" />
-                The Problem
-              </p>
               <h2 className="mt-4 font-display text-2xl font-extrabold text-dark-text sm:text-3xl text-balance">
                 Exhibitions alone don{"\u2019"}t change livestock outcomes.
               </h2>
@@ -79,10 +74,6 @@ export function ProgrammePage({ slug }: ProgrammePageProps) {
           </Reveal>
           <Reveal delay={120}>
             <div>
-              <p className="eyebrow-gold">
-                <span className="h-px w-6 bg-current opacity-40" />
-                What We Offer
-              </p>
               <h2 className="mt-4 font-display text-2xl font-extrabold text-dark-text sm:text-3xl text-balance">
                 {programme.shortName}
               </h2>
@@ -95,7 +86,6 @@ export function ProgrammePage({ slug }: ProgrammePageProps) {
       {/* How it works — steps */}
       <Section className="bg-white">
         <SectionHeading
-          eyebrow="How It Works"
           title={`The ${programme.shortName} journey.`}
           description="A clear, structured process — not a one-off event."
         />
@@ -125,7 +115,6 @@ export function ProgrammePage({ slug }: ProgrammePageProps) {
       {/* Relevant livestock systems */}
       <Section className="bg-white">
         <SectionHeading
-          eyebrow="Relevant Livestock Systems"
           title="Which livestock systems does this involve?"
           description="Each system has species-specific needs. This programme adjusts its approach accordingly."
         />
@@ -159,10 +148,6 @@ export function ProgrammePage({ slug }: ProgrammePageProps) {
         <div className="grid gap-12 lg:grid-cols-2">
           <Reveal>
             <div>
-              <p className="eyebrow">
-                <span className="h-px w-6 bg-current opacity-40" />
-                Expected Outputs
-              </p>
               <h2 className="mt-4 font-display text-2xl font-extrabold text-dark-text text-balance">
                 What the programme produces.
               </h2>
@@ -178,10 +163,6 @@ export function ProgrammePage({ slug }: ProgrammePageProps) {
           </Reveal>
           <Reveal delay={120}>
             <div>
-              <p className="eyebrow-gold">
-                <span className="h-px w-6 bg-current opacity-40" />
-                Outcomes We Measure
-              </p>
               <h2 className="mt-4 font-display text-2xl font-extrabold text-dark-text text-balance">
                 What we follow up on.
               </h2>
@@ -203,7 +184,6 @@ export function ProgrammePage({ slug }: ProgrammePageProps) {
       {/* Linked programmes */}
       <Section className="bg-white">
         <SectionHeading
-          eyebrow="Connected Programmes"
           title="No programme operates in isolation."
           description="This programme connects to others to form the full system."
         />
@@ -228,10 +208,6 @@ export function ProgrammePage({ slug }: ProgrammePageProps) {
         <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr]">
           <Reveal>
             <div>
-              <p className="eyebrow">
-                <span className="h-px w-6 bg-current opacity-40" />
-                Take Part
-              </p>
               <h2 className="mt-4 font-display text-2xl font-extrabold text-dark-text sm:text-3xl text-balance">
                 Register your interest in {programme.shortName}.
               </h2>
@@ -310,7 +286,6 @@ function PassportContent() {
   return (
     <Section className="bg-forest-50/60">
       <SectionHeading
-        eyebrow="Species-Specific Records"
         title="Each livestock type is measured differently."
         description="The Performance Passport adapts to the species. These are examples of the information recorded — not an identical checklist for every farm."
       />
@@ -354,7 +329,6 @@ function YouthContent() {
   return (
     <Section className="bg-forest-50/60">
       <SectionHeading
-        eyebrow="Enterprise Opportunities"
         title="Real business areas young people can build."
         description="The Youth Launchpad supports enterprises across the livestock value chain — from fodder to processing."
       />
@@ -384,7 +358,6 @@ function DemoContent() {
   return (
     <Section className="bg-forest-50/60">
       <SectionHeading
-        eyebrow="What We Investigate"
         title="Real questions, tested under real conditions."
         description="Demonstrations address practical questions — with costs and evidence clearly stated."
       />
@@ -555,7 +528,6 @@ function LedgerContent() {
   return (
     <Section className="bg-forest-50/60">
       <SectionHeading
-        eyebrow="Follow-Up Timeline"
         title="Five milestones. From baseline to beyond 180 days."
       />
 

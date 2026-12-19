@@ -9,7 +9,6 @@ export function AboutPage() {
   return (
     <>
       <PageHero
-        eyebrow="About KFE"
         title={profile.name}
         description={profile.tagline}
         image={profile.logo_url}
@@ -20,7 +19,6 @@ export function AboutPage() {
         <div className="mx-auto max-w-4xl">
           <Reveal>
             <div className="rounded-3xl border border-forest-100 bg-white p-7 shadow-sm sm:p-10">
-              <p className="eyebrow"><span className="h-px w-6 bg-current opacity-40" /> Who we are</p>
               <h2 className="mt-4 font-display text-3xl font-extrabold text-dark-text sm:text-4xl">A practical platform for Kenya's agricultural future.</h2>
               <p className="mt-5 text-lg leading-relaxed text-muted-text text-pretty">{profile.about}</p>
             </div>
@@ -31,8 +29,6 @@ export function AboutPage() {
       {/* 2 — Vision & Mission */}
       <Section className="bg-white">
         <SectionHeading
-          eyebrow="Our Direction"
-          eyebrowGold
           title="The vision and mission driving everything we do."
           description="Two clear statements guide KFE — what we are working toward, and how we get there."
           align="center"
@@ -50,7 +46,6 @@ export function AboutPage() {
       {/* 3 — Our Approach */}
       <Section className="bg-forest-700 text-ivory">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="eyebrow-gold"><span className="h-px w-6 bg-current opacity-40" /> Our Approach</p>
           <h2 className="mt-4 font-display text-3xl font-extrabold text-white sm:text-4xl text-balance">More than an exhibition day.</h2>
           <p className="mt-4 text-lg text-ivory/80 text-pretty">KFE is built around three principles that turn a one-day event into lasting agricultural progress.</p>
         </div>
@@ -72,7 +67,6 @@ export function AboutPage() {
       {/* 4 — The KFE Difference */}
       <Section className="bg-ivory">
         <SectionHeading
-          eyebrow="Why KFE"
           title="What makes KFE different."
           description="We connect real needs to real solutions and stay engaged long after the exhibition tents come down."
           align="center"

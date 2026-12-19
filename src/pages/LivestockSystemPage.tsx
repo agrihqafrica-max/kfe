@@ -49,7 +49,6 @@ export function LivestockSystemPage({ slug }: LivestockSystemPageProps) {
   return (
     <>
       <PageHero
-        eyebrow="Livestock System"
         title={system.name}
         description={system.tagline}
         image={system.image}
@@ -65,10 +64,6 @@ export function LivestockSystemPage({ slug }: LivestockSystemPageProps) {
         <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr]">
           <Reveal>
             <div>
-              <p className="eyebrow">
-                <span className="h-px w-6 bg-current opacity-40" />
-                Overview
-              </p>
               <h2 className="mt-4 font-display text-2xl font-extrabold text-dark-text sm:text-3xl text-balance">
                 {system.shortName} in Kenya.
               </h2>
@@ -99,7 +94,6 @@ export function LivestockSystemPage({ slug }: LivestockSystemPageProps) {
       {/* Technical sections */}
       <Section className="bg-white">
         <SectionHeading
-          eyebrow="Technical Detail"
           title={`What matters for ${system.shortName}.`}
           description="Accurate, species-specific content — not a generic checklist applied to every animal."
         />
@@ -119,7 +113,6 @@ export function LivestockSystemPage({ slug }: LivestockSystemPageProps) {
       {/* Programmes */}
       <Section className="bg-forest-50/60">
         <SectionHeading
-          eyebrow="Programme Activities"
           title={`How the programmes apply to ${system.shortName}.`}
           description="These programme activities are most relevant to this livestock system."
         />

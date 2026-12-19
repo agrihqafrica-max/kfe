@@ -19,10 +19,6 @@ export function YouthEnterprisePage() {
         <div className="container-content grid gap-10 py-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-16 lg:py-16">
           <Reveal>
             <div className="max-w-xl">
-              <p className="eyebrow-gold">
-                <span className="h-px w-6 bg-current opacity-40" />
-                Youth Livestock Enterprise Launchpad
-              </p>
               <h1 className="mt-5 font-display text-4xl font-extrabold leading-[1.08] text-white sm:text-5xl text-balance">
                 The next generation of livestock businesses starts here.
               </h1>
@@ -60,7 +56,6 @@ export function YouthEnterprisePage() {
 
       <Section className="bg-ivory">
         <SectionHeading
-          eyebrow="The Journey"
           title="From idea to operating business."
           description="A structured pathway — not a one-off training event."
         />
@@ -85,7 +80,6 @@ export function YouthEnterprisePage() {
 
       <Section className="bg-white">
         <SectionHeading
-          eyebrow="Enterprise Opportunities"
           title="Real business areas young people can build."
           description="The Launchpad supports enterprises across the entire livestock value chain."
         />
@@ -118,10 +112,6 @@ export function YouthEnterprisePage() {
         <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr]">
           <Reveal>
             <div>
-              <p className="eyebrow">
-                <span className="h-px w-6 bg-current opacity-40" />
-                Apply Now
-              </p>
               <h2 className="mt-4 font-display text-2xl font-extrabold text-dark-text sm:text-3xl text-balance">
                 Apply for the Youth Livestock Enterprise Launchpad.
               </h2>

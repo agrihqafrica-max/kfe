@@ -32,10 +32,6 @@ export function GetInvolvedPage() {
         <div className="grid gap-4 lg:h-[calc(100vh-192px)] lg:min-h-[650px] lg:grid-cols-[0.78fr_1.05fr_1.35fr]">
           <div className="flex flex-col justify-between rounded-2xl border border-white/10 bg-forest-700 p-6 text-ivory shadow-xl sm:p-8">
             <div>
-              <p className="eyebrow-gold">
-                <span className="h-px w-6 bg-current opacity-40" />
-                Get Involved
-              </p>
               <h1 className="mt-5 font-display text-3xl font-extrabold leading-tight text-white sm:text-4xl text-balance">
                 Be part of livestock progress.
               </h1>

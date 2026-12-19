@@ -54,10 +54,6 @@ export function PartnerPage() {
         <div className="container-content relative py-16 lg:py-24">
           <Reveal>
             <div className="max-w-3xl">
-              <p className="eyebrow-gold">
-                <span className="h-px w-6 bg-current opacity-40" />
-                Partner With Us
-              </p>
               <h1 className="mt-5 font-display text-4xl font-extrabold leading-tight text-white sm:text-5xl text-balance">
                 Partner with Kenya's livestock-sector platform.
               </h1>
@@ -141,7 +137,6 @@ Examples of Potential Connections
 
       <Section className="bg-ivory">
         <SectionHeading
-          eyebrow="Partner Categories"
           title="Ten ways to partner."
           description="Each partner category plays a defined role. Find the one that fits your organisation."
         />
@@ -174,10 +169,6 @@ Examples of Potential Connections
         <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr]">
           <Reveal>
             <div>
-              <p className="eyebrow">
-                <span className="h-px w-6 bg-current opacity-40" />
-                Partner Enquiry
-              </p>
               <h2 className="mt-4 font-display text-2xl font-extrabold text-dark-text sm:text-3xl text-balance">
                 Tell us how you would like to partner.
               </h2>

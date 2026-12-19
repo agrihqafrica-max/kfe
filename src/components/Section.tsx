@@ -38,8 +38,6 @@ export function Reveal({ children, className = '', delay = 0 }: RevealProps) {
 }
 
 interface SectionHeadingProps {
-  eyebrow?: string;
-  eyebrowGold?: boolean;
   title: string;
   description?: string;
   align?: 'left' | 'center';
@@ -47,8 +45,6 @@ interface SectionHeadingProps {
 }
 
 export function SectionHeading({
-  eyebrow,
-  eyebrowGold = false,
   title,
   description,
   align = 'left',
@@ -56,12 +52,6 @@ export function SectionHeading({
 }: SectionHeadingProps) {
   return (
     <div className={`${align === 'center' ? 'mx-auto max-w-2xl text-center' : 'max-w-2xl'} ${className}`}>
-      {eyebrow && (
-        <p className={eyebrowGold ? 'eyebrow-gold' : 'eyebrow'}>
-          <span className="h-px w-6 bg-current opacity-40" />
-          {eyebrow}
-        </p>
-      )}
       <h2 className="mt-4 font-display text-3xl font-extrabold text-dark-text sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1] text-balance">
         {title}
       </h2>
@@ -73,7 +63,6 @@ export function SectionHeading({
 }
 
 interface PageHeroProps {
-  eyebrow?: string;
   title: string;
   description?: string;
   image: string;
@@ -81,7 +70,7 @@ interface PageHeroProps {
   children?: ReactNode;
 }
 
-export function PageHero({ eyebrow, title, description, image, align = 'left', children }: PageHeroProps) {
+export function PageHero({ title, description, image, align = 'left', children }: PageHeroProps) {
   return (
     <section className="relative overflow-hidden bg-forest-700">
       <div className="absolute inset-0">
@@ -96,12 +85,6 @@ export function PageHero({ eyebrow, title, description, image, align = 'left', c
       </div>
       <div className="container-content relative py-16 lg:py-20">
         <div className={align === 'center' ? 'mx-auto max-w-3xl text-center' : 'max-w-3xl'}>
-          {eyebrow && (
-            <p className="eyebrow-gold">
-              <span className="h-px w-6 bg-current opacity-40" />
-              {eyebrow}
-            </p>
-          )}
           <h1 className="mt-4 font-display text-4xl font-extrabold text-white sm:text-5xl lg:text-[3.25rem] lg:leading-[1.08] text-balance">
             {title}
           </h1>

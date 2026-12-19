@@ -129,8 +129,7 @@ export function DynamicForm({ slug, compact = false }: DynamicFormProps) {
     <form onSubmit={handleSubmit} noValidate className={`${compact ? '' : 'card p-6 sm:p-8'} relative`}>
       {!compact && (
         <div className="mb-6 border-b border-forest-100 pb-5">
-          <p className="eyebrow"><span className="h-px w-6 bg-current opacity-40" /> Secure enquiry</p>
-          <h3 className="mt-2 font-display text-xl font-bold text-dark-text">{config.title}</h3>
+          <h3 className="font-display text-xl font-bold text-dark-text">{config.title}</h3>
           <p className="mt-1.5 text-sm text-muted-text">{config.subtitle}</p>
         </div>
       )}

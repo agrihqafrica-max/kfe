@@ -32,7 +32,6 @@ export function ResultsPage() {
   return (
     <>
       <PageHero
-        eyebrow="Results & Evidence"
         title="The Exhibition Ends. The Follow-Up Continues."
         description="July and December editions each begin a structured 180-day cycle. We track commitments, referrals, opportunities, support and outcomes for attendees and the wider communities reached — and publish results only when evidence is ready."
         image="https://images.pexels.com/photos/33567125/pexels-photo-33567125.jpeg?auto=compress&cs=tinysrgb&h=900&w=1600"
@@ -41,7 +40,6 @@ export function ResultsPage() {
       {/* Measurement principles */}
       <Section className="bg-ivory">
         <SectionHeading
-          eyebrow="How We Measure"
           title="Four principles behind our results."
           description="Results are only useful if they are honest. These principles guide the 180-Day County Results Ledger after every July and December edition."
         />
@@ -66,7 +64,6 @@ export function ResultsPage() {
       {/* Timeline */}
       <Section className="bg-white">
         <SectionHeading
-          eyebrow="Follow-Up Timeline"
           title="From each edition's baseline to beyond 180 days."
         />
         <div className="mt-10">
@@ -94,7 +91,6 @@ export function ResultsPage() {
       {/* Dashboard empty state */}
       <Section className="bg-forest-50/60">
         <SectionHeading
-          eyebrow="County Results Ledger"
           title="Embu County — 2026."
           description="Results will appear here after the July or December programme cycle has been assessed and verified."
           align="center"

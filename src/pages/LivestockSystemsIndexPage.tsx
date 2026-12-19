@@ -10,7 +10,6 @@ export function LivestockSystemsIndexPage() {
   return (
     <>
       <PageHero
-        eyebrow="Livestock Systems"
         title="Five systems. Species-specific needs."
         description="Each livestock system has its own genetics, feeding, health and market requirements. We do not treat them as identical — we adapt each programme to the species."
         image="https://images.pexels.com/photos/15835799/pexels-photo-15835799.jpeg?auto=compress&cs=tinysrgb&h=900&w=1600"

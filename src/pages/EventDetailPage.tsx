@@ -148,7 +148,6 @@ export function EventDetailPage({ slug }: { slug: string }) {
           <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
             <Reveal>
               <div>
-                <p className="eyebrow"><span className="h-px w-6 bg-current opacity-40" /> {isPast ? 'What happened' : 'About this event'}</p>
                 <h2 className="mt-4 font-display text-3xl font-extrabold text-dark-text text-balance">
                   {isPast ? 'A look back at the day.' : 'What to expect.'}
                 </h2>
@@ -186,7 +185,6 @@ export function EventDetailPage({ slug }: { slug: string }) {
       {embedUrl && (
         <Section className="bg-white">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="eyebrow justify-center"><span className="h-px w-6 bg-current opacity-40" /> Event film</p>
             <h2 className="mt-4 font-display text-3xl font-extrabold text-dark-text sm:text-4xl text-balance">Watch the event.</h2>
           </div>
           <Reveal delay={100}>
@@ -221,7 +219,6 @@ export function EventDetailPage({ slug }: { slug: string }) {
       {images.length > 0 && (
         <Section className={embedUrl ? 'bg-ivory' : 'bg-white'}>
           <div className="mx-auto max-w-3xl text-center">
-            <p className="eyebrow justify-center"><span className="h-px w-6 bg-current opacity-40" /> Photo gallery</p>
             <h2 className="mt-4 font-display text-3xl font-extrabold text-dark-text sm:text-4xl text-balance">Moments from the day.</h2>
             <p className="mt-4 text-muted-text text-pretty">{images.length} {images.length === 1 ? 'photograph' : 'photographs'} from {event.title}. Tap any photo to view it full size.</p>
           </div>

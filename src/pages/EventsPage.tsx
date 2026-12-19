@@ -98,10 +98,6 @@ export function EventsPage() {
         <div className="container-content grid gap-10 py-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-start lg:gap-16 lg:py-16">
           <Reveal>
             <div>
-              <p className="eyebrow-gold">
-                <span className="h-px w-6 bg-current opacity-40" />
-                Events &amp; County Programmes
-              </p>
               <h1 className="mt-5 font-display text-4xl font-extrabold leading-[1.08] text-white sm:text-5xl lg:text-[3.4rem] text-balance">
                 A one-day exhibition designed for 180 days of progress.
               </h1>
@@ -185,7 +181,6 @@ export function EventsPage() {
       {pastEvents.length > 0 && (
         <Section className="bg-forest-50">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="eyebrow justify-center"><span className="h-px w-6 bg-current opacity-40" /> Past events</p>
             <h2 className="mt-4 font-display text-3xl font-extrabold text-dark-text sm:text-4xl text-balance">Where we have been.</h2>
             <p className="mt-4 text-muted-text text-pretty">Explore completed editions: what happened, who took part and what followed.</p>
           </div>
@@ -224,7 +219,6 @@ export function EventsPage() {
 
       <Section className="bg-ivory">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="eyebrow justify-center"><span className="h-px w-6 bg-current opacity-40" /> The event day</p>
           <h2 className="mt-4 font-display text-3xl font-extrabold text-dark-text sm:text-4xl text-balance">Designed around how Kenyan farmers actually make decisions.</h2>
           <p className="mt-4 text-muted-text text-pretty">The programme moves from needs, to knowledge, to connection, to a follow-up commitment. It is not a walk past unrelated stalls.</p>
         </div>
@@ -246,7 +240,6 @@ export function EventsPage() {
 
       <Section className="bg-white">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="eyebrow justify-center"><span className="h-px w-6 bg-current opacity-40" /> The atmosphere we are building</p>
           <h2 className="mt-4 font-display text-3xl font-extrabold text-dark-text sm:text-4xl text-balance">A serious agricultural event should feel useful from the first conversation.</h2>
           <p className="mt-4 text-muted-text text-pretty">These reference visuals show the kind of farmer-centred atmosphere, livestock learning and value-chain energy the county editions are designed to create.</p>
         </div>
@@ -262,7 +255,6 @@ export function EventsPage() {
         <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
           <Reveal>
             <div>
-              <p className="eyebrow"><span className="h-px w-6 bg-current opacity-40" /> Event film · 01:00</p>
               <h2 className="mt-4 font-display text-3xl font-extrabold text-dark-text sm:text-4xl text-balance">A motion poster for the work beyond the show.</h2>
               <p className="mt-4 text-muted-text text-pretty">This one-minute preview turns the exhibition message into a simple story: gather, learn, connect and track what changes.</p>
               <div className="mt-6 flex items-center gap-3 text-sm font-semibold text-forest-700"><Film className="h-5 w-5 text-gold-500" /> Built from the exhibition story and programme themes</div>
@@ -293,7 +285,6 @@ export function EventsPage() {
 
       <Section className="bg-navy-500 text-ivory">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="eyebrow-gold"><span className="h-px w-6 bg-current opacity-40" /> What success will look like</p>
           <h2 className="mt-4 font-display text-3xl font-extrabold text-white sm:text-4xl text-balance">People should be able to see progress, not just attendance.</h2>
           <p className="mt-4 text-ivory/75 text-pretty">These are the outcomes the programme is designed to track honestly from its first edition.</p>
         </div>
@@ -307,7 +298,6 @@ export function EventsPage() {
 
       <Section className="bg-ivory">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="eyebrow justify-center"><span className="h-px w-6 bg-current opacity-40" /> County timeline</p>
           <h2 className="mt-4 font-display text-3xl font-extrabold text-dark-text sm:text-4xl text-balance">One programme, in chronological order.</h2>
           <p className="mt-4 text-muted-text text-pretty">Every edition starts with a date and a county context. Venue details remain clearly marked until confirmed.</p>
         </div>
@@ -329,7 +319,6 @@ export function EventsPage() {
         <div className="grid gap-8 lg:grid-cols-[1fr_1.2fr]">
           <Reveal>
             <div>
-              <p className="eyebrow"><span className="h-px w-6 bg-current opacity-40" /> Join the next edition</p>
               <h2 className="mt-4 font-display text-3xl font-extrabold text-dark-text text-balance">Bring a need, a solution or a partnership.</h2>
               <p className="mt-4 text-muted-text text-pretty">Register your interest as a farmer, exhibitor, young entrepreneur, buyer, expert or partner. The right place to start is with the real problem or opportunity you want to move forward.</p>
             </div>

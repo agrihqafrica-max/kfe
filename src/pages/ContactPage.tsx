@@ -9,7 +9,6 @@ export function ContactPage() {
   return (
     <>
       <PageHero
-        eyebrow="Contact"
         title="Get in touch with the programme."
         description="Have a question, want to learn more, or ready to take part? Send us a message and we will respond using the details you provide."
         image="https://images.pexels.com/photos/16678079/pexels-photo-16678079.jpeg?auto=compress&cs=tinysrgb&h=900&w=1600"
@@ -23,10 +22,6 @@ export function ContactPage() {
               <div className="relative bg-gradient-to-br from-forest-700 to-forest-800 p-7 text-ivory">
                 <div className="absolute -right-12 -top-12 h-40 w-40 rounded-full bg-gold-300/10 blur-2xl" />
                 <div className="relative">
-                  <p className="eyebrow-gold">
-                    <span className="h-px w-6 bg-current opacity-40" />
-                    Reach Us
-                  </p>
                   <h2 className="mt-4 font-display text-2xl font-extrabold text-white text-balance">
                     Let's talk about livestock progress.
                   </h2>
