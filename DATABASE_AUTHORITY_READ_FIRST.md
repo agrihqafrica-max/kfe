@@ -134,6 +134,7 @@ The live project was rechecked against this document.
 - Project is reachable and healthy on PostgreSQL 17.
 - The 11 public application tables exist and all have RLS enabled.
 - The event-recap migration is applied: `events` now includes `slug`, `summary`, `description`, `highlights`, `video_url`, and `published`.
+- The RLS/index optimisation migration is also applied. The performance advisor no longer reports the auth RLS initialisation-plan warnings or the missing event-gallery foreign-key index; the new gallery index is naturally unused until gallery records exist.
 - Public storage buckets `event-images` and `partner-logos` exist.
 - Public content tables are currently empty; `site_profile` has its single profile row. No content seed has been imported yet.
 - The admin allowlist currently has no member. An Auth account exists, but it does not match the pending invitation email, so no admin membership has been granted. Confirm the intended administrator email before changing the invitation.
