@@ -87,7 +87,7 @@ export function PartnerPage() {
             <div className="flex items-center justify-center gap-4 text-center">
               <span className="hidden h-px flex-1 bg-gold-300/50 sm:block" />
               <h2 className="font-display text-xl font-extrabold uppercase tracking-[0.12em] text-white sm:text-2xl">
-Examples of Potential Connections
+Event Sponsors & Partners
               </h2>
               <span className="hidden h-px flex-1 bg-gold-300/50 sm:block" />
             </div>
