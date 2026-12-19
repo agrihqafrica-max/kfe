@@ -105,7 +105,7 @@ export function DynamicForm({ slug, compact = false }: DynamicFormProps) {
         const { error } = await supabase.from('form_submissions').insert({ form_slug: slug, data: submissionData });
         if (error) throw error;
       } else {
-        await new Promise((resolve) => setTimeout(resolve, 900));
+        throw new Error('The submission service is not configured. Please try again later.');
       }
       setStatus('success');
     } catch (error) {
