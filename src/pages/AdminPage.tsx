@@ -29,10 +29,10 @@ const TABS: { id: Tab; label: string; icon: typeof Calendar }[] = [
 ];
 
 export function AdminPage() {
-  const { user, loading, signOut } = useAuth();
+  const { user, loading, isAdmin, adminCheckLoading, signOut } = useAuth();
   const [tab, setTab] = useState<Tab>('overview');
 
-  if (loading) {
+  if (loading || adminCheckLoading) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-forest-900">
         <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/20 border-t-gold-300" />
@@ -40,7 +40,7 @@ export function AdminPage() {
     );
   }
 
-  if (!user) {
+  if (!user || !isAdmin) {
     navigate('/admin/login');
     return null;
   }
